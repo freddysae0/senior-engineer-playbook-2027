@@ -12,6 +12,10 @@ Actualizado a diciembre de 2026.
 2. Elige tu ruta en la [ruta de estudio](00-mentalidad/01-ruta-de-estudio.md): de cero a primer trabajo, de mid a senior, entrevista en 4 semanas o recién llegado a una empresa.
 3. Al final de cada capítulo hay una **autoevaluación**. Úsala para saber qué te falta.
 
+## Diccionario
+
+¿Te has encontrado una palabra que no entiendes? Búscala en el **[Diccionario](DICCIONARIO/)**: los 2.755 términos técnicos que aparecen en el playbook (siglas, conceptos, herramientas, patrones), ordenados de la A a la Z y explicados en pocas frases. Entra en la letra por la que empieza la palabra, búscala con Ctrl+F y vuelve a lo que estabas leyendo. Cada entrada te dice en qué capítulos se explica a fondo.
+
 ## Capítulos
 
 | # | Capítulo | Qué aprendes |
