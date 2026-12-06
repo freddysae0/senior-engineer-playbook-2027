@@ -134,7 +134,13 @@ Usar una opción sobre acciones: pagar el precio de strike y convertirla en acci
 
 Aparece en: [10 · Negociar la oferta](../10-carrera-y-entrevistas/06-negociacion-de-oferta.md)
 
-*ejercicio para casa* → [Take-home](T.md#take-home)
+### Ejercicio para casa
+
+También: take-home, prueba para casa, pruebas para casa
+
+Proyecto pequeño que haces en casa (de 2 a 8 horas) y luego defiendes en una entrevista. Con IA, el código demuestra poco; lo que cuenta es explicar tus decisiones y ampliarlo en vivo.
+
+Aparece en: [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md), [08 · Entrevistas, habilidades y cuándo no usar IA](../08-ingenieria-con-ia/08-entrevistas-y-carrera.md), [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Plan de preparación: 4 u 8 semanas](../10-carrera-y-entrevistas/10-plan-de-preparacion.md)
 
 *EKS* → [Kubernetes gestionado](K.md#kubernetes-gestionado)
 
@@ -148,7 +154,7 @@ Motor de búsqueda y analítica basado en un índice invertido, con búsqueda de
 
 Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md), [06 · System design](../06-system-design/README.md), [08 · Construir productos con LLMs](../08-ingenieria-con-ia/07-productos-con-llms.md)
 
-*elementos personalizados* → [Web components](W.md#web-components)
+*elementos personalizados* → [Web Components](W.md#web-components)
 
 *elementos terminados* → [Throughput](T.md#throughput)
 
@@ -424,8 +430,6 @@ Aparece en: [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [09 · 
 
 *env* → [Variables de entorno](V.md#variables-de-entorno)
 
-*.env* → [Variables de entorno](V.md#variables-de-entorno)
-
 *env var* → [Variable de entorno](V.md#variable-de-entorno)
 
 *.env.example* → [Variables de entorno](V.md#variables-de-entorno)
@@ -668,7 +672,7 @@ Aparece en: [08 · Verificar el trabajo de la IA](../08-ingenieria-con-ia/04-ver
 
 ### Escaneo de secretos
 
-También: Gitleaks, TruffleHog
+También: secret scanning, Gitleaks, TruffleHog
 
 Comprobación automática que busca contraseñas, claves de API y tokens metidos por error en el código o en el historial de Git, para bloquearlos antes de que se publiquen.
 
@@ -792,13 +796,17 @@ Aparece en: [07 · Design tokens a fondo](../07-frontend-y-design-systems/02-des
 
 *espacio de usuario* → [Modo kernel](M.md#modo-kernel)
 
+### Especificación
+
+También: spec, especificar, especificación para agentes, specs
+
+Descripción escrita y precisa de lo que hay que construir. Un agente de IA ejecuta muy bien una especificación, también una mala, así que la calidad de la spec importa más que nunca.
+
+Aparece en: [00 · Mentalidad: programar sin teclear](../00-mentalidad/README.md), [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [01 · Herramientas para leer código](../01-leer-codigo/02-herramientas-de-lectura.md), [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md)
+
 *especificación DTCG 2025.10* → [DTCG](D.md#dtcg)
 
-*especificación para agentes* → [Spec](S.md#spec)
-
 *especificación por ejemplos* → [Specification by Example](S.md#specification-by-example)
-
-*especificar* → [Spec](S.md#spec)
 
 ### Especificidad
 
@@ -928,7 +936,7 @@ Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/0
 
 *estampida de caché* → [Cache stampede](C.md#cache-stampede)
 
-*estar de guardia* → [On-call](O.md#on-call)
+*estar de guardia* → [Guardia](G.md#guardia)
 
 ### Estilo de arquitectura
 
@@ -1038,7 +1046,7 @@ Directiva europea aplicable desde el 28 de junio de 2025 que exige accesibilidad
 
 Aparece en: [07 · Accesibilidad](../07-frontend-y-design-systems/05-accesibilidad.md), [07 · Frontend y design systems](../07-frontend-y-design-systems/README.md)
 
-### eval
+### Eval
 
 También: evals, evaluaciones, new Function, document.write, evaluación
 

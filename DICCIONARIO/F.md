@@ -194,6 +194,8 @@ Servicio de Google para enviar notificaciones push a Android, iOS y web.
 
 Aparece en: [06 · Problemas clásicos resueltos en resumen](../06-system-design/06-problemas-clasicos.md)
 
+*fd* → [Descriptor de fichero](D.md#descriptor-de-fichero)
+
 ### feat
 
 También: fix, chore, docs, refactor, perf
@@ -488,7 +490,13 @@ Aparece en: [04 · Arquitectura evolutiva y trade-offs](../04-arquitectura/07-ar
 
 *fixed time, variable scope* → [Tiempo fijo, alcance variable](T.md#tiempo-fijo-alcance-variable)
 
-*fixed window* → [Ventana fija](V.md#ventana-fija)
+### Fixed window
+
+También: ventana deslizante, sliding window, ventana fija
+
+Algoritmo de rate limiting con un contador por ventana de tiempo (por minuto). Es simple, pero en el borde entre dos ventanas deja pasar hasta el doble del límite.
+
+Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [06 · Fiabilidad](../06-system-design/04-fiabilidad.md), [06 · System design](../06-system-design/README.md)
 
 ### Fixture
 
@@ -497,6 +505,8 @@ También: fixtures
 Código o datos que preparan el estado que un test necesita (una base de datos con registros, un usuario autenticado) y lo limpian después. En pytest se declaran con @pytest.fixture.
 
 Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md)
+
+*FK* → [Clave foránea](C.md#clave-foránea)
 
 ### Flagger
 
@@ -524,11 +534,7 @@ Microframework web de Python, pequeño y con código muy legible. `flask routes`
 
 Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [01 · Plan de práctica](../01-leer-codigo/11-plan-de-practica.md), [03 · Frameworks del ecosistema](../03-backend/12-frameworks.md)
 
-### Flink
-
-Motor open source de procesamiento de streams con estado, ventanas de tiempo y garantías exactly-once internas.
-
-Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md), [06 · Problemas clásicos resueltos en resumen](../06-system-design/06-problemas-clasicos.md)
+*Flink* → [Apache Flink](A.md#apache-flink)
 
 *float* → [Dinero en float](D.md#dinero-en-float)
 
@@ -644,7 +650,7 @@ Aparece en: [07 · El navegador: lo mínimo para leer código frontend](../07-fr
 
 *--force-with-lease* → [git push --force](G.md#git-push---force)
 
-### forces replacement
+### Forces replacement
 
 También: reemplazo, -/+, replace
 
@@ -703,6 +709,8 @@ Capa base de un design system: color, tipografía, espaciado, elevación, movimi
 Aparece en: [07 · Qué es un design system (y qué no es)](../07-frontend-y-design-systems/01-que-es-un-design-system.md), [07 · Design tokens a fondo](../07-frontend-y-design-systems/02-design-tokens.md), [07 · Design systems públicos de referencia](../07-frontend-y-design-systems/07-design-systems-de-referencia.md)
 
 *four keys* → [DORA](D.md#dora)
+
+*FP* → [Programación funcional](P.md#programación-funcional)
 
 *fragile base class* → [Clase base frágil](C.md#clase-base-frágil)
 

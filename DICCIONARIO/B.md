@@ -186,7 +186,7 @@ Aparece en: [09 · Infraestructura como código y cloud básico](../09-calidad-o
 
 ### Base de datos relacional
 
-*Structured Query Language* · También: relacional, datos relacionales
+*Structured Query Language* · También: relacional, SQL, datos relacionales
 
 Base de datos que organiza los datos en tablas con esquema y relaciones, consultadas con SQL, con transacciones ACID y joins. Postgres y MySQL son las más usadas; es la opción por defecto.
 
@@ -246,7 +246,7 @@ Aparece en: [02 · Representación de datos: texto, números, fechas y serializa
 
 ### Batch
 
-También: en lotes, lotes, procesamiento por lotes
+También: en lotes, por lotes, lotes, procesamiento por lotes
 
 Procesar datos acumulados en bloques grandes de una vez, en lugar de uno a uno a medida que llegan. Es más barato y exacto, pero con más retraso.
 
@@ -498,7 +498,7 @@ Estructura probabilística que responde "seguro que no está" o "probablemente e
 
 Aparece en: [06 · Problemas clásicos resueltos en resumen](../06-system-design/06-problemas-clasicos.md)
 
-*bloque location* → [location](L.md#location)
+*bloque location* → [Location](L.md#location)
 
 ### Bloque moved
 
@@ -516,7 +516,7 @@ En una revisión, comentario que debe resolverse antes de aprobar el PR. Los no 
 
 Aparece en: [01 · Arqueología con git: leer el porqué](../01-leer-codigo/03-arqueologia-con-git.md), [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md), [01 · Leer código en lenguajes que no dominas](../01-leer-codigo/07-leer-lenguajes-que-no-dominas.md), [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md)
 
-*bloqueo* → [Lock](L.md#lock)
+*bloqueo* → [Contención de locks](C.md#contención-de-locks)
 
 ### Bloqueo a nivel de fila
 
@@ -528,7 +528,7 @@ Aparece en: [10 · Behavioral: historias que demuestran nivel](../10-carrera-y-e
 
 ### Bloqueo de cabeza de línea
 
-También: HOL blocking
+También: HOL blocking, head-of-line blocking
 
 Problema en el que un elemento retrasado bloquea a todos los que vienen detrás. En TCP, un paquete perdido detiene toda la conexión; HTTP/3 lo evita con flujos independientes.
 
@@ -690,7 +690,7 @@ Aparece en: [02 · Paradigmas de programación y sistemas de tipos](../02-fundam
 
 ### Breaking change
 
-También: cambio que rompe, breaking changes, BREAKING CHANGE:
+También: cambio que rompe, cambio incompatible, breaking changes, BREAKING CHANGE:
 
 Cambio que rompe a quien ya usa tu API o librería: eliminar o renombrar un campo, cambiar un tipo o hacer obligatorio algo opcional. En Conventional Commits se marca con `!` tras el tipo o con un pie `BREAKING CHANGE:` y obliga a subir la versión mayor.
 
@@ -822,9 +822,15 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 
 *build once, deploy many* → [Promoción de artefactos](P.md#promoción-de-artefactos)
 
-*build or buy* → [Construir o comprar](C.md#construir-o-comprar)
-
 *build secrets* → [ARG y ENV](A.md#arg-y-env)
+
+### Build vs buy
+
+También: construir o comprar, build or buy
+
+Decisión entre desarrollar algo internamente o usar un producto o servicio ya existente. En DDD se apoya en la clasificación de subdominios: construyes el core y compras lo genérico.
+
+Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md), [10 · Comunicar en una entrevista técnica](../10-carrera-y-entrevistas/04-comunicar-en-la-entrevista-tecnica.md)
 
 *build.gradle* → [Fichero de dependencias](F.md#fichero-de-dependencias)
 

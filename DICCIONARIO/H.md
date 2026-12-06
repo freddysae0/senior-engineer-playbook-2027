@@ -58,9 +58,9 @@ Balanceador de carga y proxy de alto rendimiento, muy usado delante de servidore
 
 Aparece en: [03 · El viaje de una petición](../03-backend/01-viaje-de-una-peticion.md), [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md)
 
-### Harness engineering
+### Harness
 
-También: arnés
+También: arnés, harness engineering
 
 Marco de Birgitta Böckeler (2026) para lo que rodea a un agente y lo hace fiable: specs, contexto, tests y sensores (typecheck, linters) que le dan feedback.
 
@@ -83,6 +83,8 @@ Función que convierte una entrada de cualquier tamaño en un valor de tamaño f
 Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-complejidad-y-estructuras-de-datos.md), [02 · Fundamentos de criptografía para ingenieros](../02-fundamentos/10-seguridad-fundamentos.md), [03 · Autenticación y autorización](../03-backend/04-autenticacion-y-autorizacion.md), [03 · Datos sensibles](../03-backend/05-datos-sensibles.md)
 
 *hash collision* → [Colisión](C.md#colisión)
+
+*hash consistente* → [Consistent hashing](C.md#consistent-hashing)
 
 *Hash Join* → [Nested Loop](N.md#nested-loop)
 
@@ -150,6 +152,8 @@ Referencia de Git que apunta a la rama (o al commit) en el que estás trabajando
 
 Aparece en: [01 · Arqueología con git: leer el porqué](../01-leer-codigo/03-arqueologia-con-git.md), [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md), [02 · Terminal, Linux y Git por dentro](../02-fundamentos/08-terminal-linux-y-git.md)
 
+*head-of-line blocking* → [Bloqueo de cabeza de línea](B.md#bloqueo-de-cabeza-de-línea)
+
 *header* → [Cabecera HTTP](C.md#cabecera-http)
 
 *headers* → [Cabecera HTTP](C.md#cabecera-http)
@@ -198,7 +202,7 @@ Mensaje periódico ('ping' y respuesta 'pong') para comprobar que una conexión 
 
 Aparece en: [02 · Redes](../02-fundamentos/06-redes.md), [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [03 · Trabajo asíncrono](../03-backend/07-trabajo-asincrono.md), [03 · Stateless, stateful y escalado horizontal](../03-backend/10-stateless-y-escalado.md)
 
-*heavy hitters* → [Top-K](T.md#top-k)
+*heavy hitters* → [Top K](T.md#top-k)
 
 ### Helm
 
@@ -290,7 +294,7 @@ Aparece en: [06 · Recursos para estudiar system design](../06-system-design/08-
 
 *highest random weight* → [Rendezvous hashing](R.md#rendezvous-hashing)
 
-*higuera estranguladora* → [Strangler fig](S.md#strangler-fig)
+*higuera estranguladora* → [Strangler Fig](S.md#strangler-fig)
 
 ### Hill chart
 
@@ -448,7 +452,7 @@ Aparece en: [01 · Plan de práctica](../01-leer-codigo/11-plan-de-practica.md),
 
 ### Hook
 
-También: use*
+También: use*, hooks
 
 Script que la herramienta del agente ejecuta automáticamente en ciertos momentos (antes de usar una herramienta, al terminar). Sirve para hacer cumplir reglas de forma determinista, por ejemplo bloquear la edición de tests.
 
@@ -542,7 +546,7 @@ Usar cada elemento HTML para lo que significa (`<button>`, `<nav>`, `<main>`, `<
 
 Aparece en: [07 · Accesibilidad](../07-frontend-y-design-systems/05-accesibilidad.md)
 
-*{@html}* → [innerHTML](I.md#innerhtml)
+*{@html}* → [dangerouslySetInnerHTML](D.md#dangerouslysetinnerhtml)
 
 *htop* → [ps](P.md#ps)
 

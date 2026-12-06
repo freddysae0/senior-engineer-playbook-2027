@@ -1,0 +1,484 @@
+"""Genera la web del playbook (estilo cuaderno de estudio) a partir de los markdown del repo.
+
+Uso:  python site/build.py            -> escribe la web en _site/
+Requisitos: pip install -r site/requirements.txt
+"""
+import html
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+OUT = ROOT / "_site"
+REPO_URL = "https://github.com/freddysae0/senior-engineer-playbook-2027"
+FONTS = ("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500"
+         "&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500"
+         "&family=Patrick+Hand&display=swap")
+
+CHAPTER_NAMES = {
+    "00": "Mentalidad", "01": "Leer código", "02": "Fundamentos", "03": "Backend",
+    "04": "Arquitectura", "05": "Metodologías", "06": "System design",
+    "07": "Frontend y design systems", "08": "Ingeniería con IA",
+    "09": "Calidad, operaciones y seguridad", "10": "Carrera y entrevistas",
+}
+
+# ---------------------------------------------------------------------------
+# Inventario de páginas
+# ---------------------------------------------------------------------------
+
+def md_title(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return path.stem
+
+
+def strip_num(title):
+    """'01 · Entrar en un repo' -> ('01', 'Entrar en un repo')."""
+    m = re.match(r"^(\d+)\s*·\s*(.+)$", title)
+    return (m.group(1), m.group(2)) if m else ("", title)
+
+
+def out_path(rel):
+    """Ruta del markdown (posix, relativa al repo) -> ruta del html."""
+    p = Path(rel)
+    if p.name.lower() == "readme.md":
+        return (p.parent / "index.html").as_posix()
+    return p.with_suffix(".html").as_posix()
+
+
+chapters = []  # [{num, dir, name, pages:[{rel, out, title, short}]}]
+for d in sorted(ROOT.glob("[0-9][0-9]-*")):
+    if not d.is_dir():
+        continue
+    num = d.name[:2]
+    files = [d / "README.md"] + sorted(f for f in d.glob("[0-9][0-9]-*.md"))
+    pages = []
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix()
+        title = md_title(f)
+        n, short = strip_num(title)
+        pages.append({"rel": rel, "out": out_path(rel), "title": title,
+                      "short": "Introducción" if f.name == "README.md" else short,
+                      "num": "" if f.name == "README.md" else f.name[:2],
+                      "chapter": num})
+    chapters.append({"num": num, "dir": d.name, "name": CHAPTER_NAMES.get(num, d.name), "pages": pages})
+
+dict_pages = []
+DICT = ROOT / "DICCIONARIO"
+letters = sorted((p for p in DICT.glob("*.md") if p.name != "README.md"),
+                 key=lambda p: (p.stem != "0-9", p.stem))
+for f in [DICT / "README.md"] + letters:
+    rel = f.relative_to(ROOT).as_posix()
+    dict_pages.append({"rel": rel, "out": out_path(rel), "title": md_title(f),
+                       "short": "Índice" if f.name == "README.md" else f.stem, "chapter": "dic"})
+
+extra_pages = [{"rel": "CONTRIBUTING.md", "out": "CONTRIBUTING.html",
+                "title": md_title(ROOT / "CONTRIBUTING.md"), "short": "Contribuir", "chapter": "extra"}]
+
+book = [p for c in chapters for p in c["pages"]]          # orden de lectura
+all_pages = book + dict_pages + extra_pages
+by_rel = {p["rel"]: p for p in all_pages}
+
+# ---------------------------------------------------------------------------
+# Markdown -> HTML con el lenguaje visual del cuaderno
+# ---------------------------------------------------------------------------
+
+def gh_slug(value, separator="-"):
+    """Mismo algoritmo que GitHub para los ids de los títulos (las anclas del repo siguen valiendo)."""
+    s = re.sub(r"<[^>]+>", "", value)
+    s = html.unescape(s).strip().lower()
+    s = re.sub(r"[^\w\- ]", "", s)
+    return s.replace(" ", "-")
+
+
+def rewrite_links(body, src_rel):
+    src_dir = Path(src_rel).parent
+
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r"^(https?:|mailto:|#|data:)", url):
+            return m.group(0)
+        path, _, frag = url.partition("#")
+        target = (src_dir / path).as_posix() if path else src_rel
+        target = os.path.normpath(target).replace("\\", "/")
+        fs = ROOT / target
+        if fs.is_dir():
+            target = target.rstrip("/") + "/README.md"
+        if target == "README.md":
+            new = "index.html"
+        elif target.endswith(".md") and target in by_rel:
+            new = by_rel[target]["out"]
+        elif target.endswith(".md"):
+            return f'{attr}="{REPO_URL}/blob/main/{target}' + (f"#{frag}" if frag else "") + '"'
+        else:
+            return f'{attr}="{REPO_URL}/blob/main/{target}"'
+        rel = os.path.relpath(new, Path(src_rel).parent.as_posix() or ".").replace("\\", "/")
+        return f'{attr}="{rel}' + (f"#{frag}" if frag else "") + '"'
+
+    return re.sub(r'(href)="([^"]+)"', fix, body)
+
+
+LABELS = {
+    "Qué es": "", "Por qué importa": "hl--orange",
+    "Cómo reconocerlo en el código": "hl--blue", "Cómo reconocerlo en el repo": "hl--blue",
+    "Cómo reconocerlo en un equipo": "hl--blue", "Cómo reconocerlo": "hl--blue",
+    "Dónde estudiarlo": "hl--green", "Cuándo sí y cuándo no": "hl--pink",
+    "Cuándo sí": "hl--green", "Cuándo no": "hl--pink", "El flujo genérico": "hl--blue",
+    "El flujo": "hl--blue", "Con agentes de IA": "hl--orange", "Cómo hacerlo": "hl--blue",
+}
+STICKIES = ["", " sticky--pink", " sticky--blue"]
+
+
+def notebookify(body, kind):
+    # Separadores de tema: línea roja ondulada.
+    body = body.replace("<hr />", '<hr class="topic-divider">')
+
+    # Etiquetas de nivel en los títulos.
+    def levels(m):
+        tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+        has = re.search(r"<code>(Junior|Mid|Senior)</code>", inner)
+        inner = re.sub(r"\s*\|\s*(?=<code>(?:Junior|Mid|Senior))", " ", inner)
+        inner = re.sub(r"<code>(Junior|Mid|Senior)</code>",
+                       lambda x: f'<span class="level level--{x.group(1).lower()}">{x.group(1)}</span>', inner)
+        if has and tag == "h3":
+            attrs += ' class="topic"'
+        return f"<{tag}{attrs}>{inner}</{tag}>"
+    body = re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", levels, body)
+
+    # "Lo que te preguntan" -> nota adhesiva con preguntas y respuestas.
+    counter = {"n": 0}
+
+    def asked(m):
+        inline, ul = m.group(1).strip(), m.group(2) or ""
+        items = re.findall(r"<li>(.*?)</li>", ul, flags=re.S) if ul else []
+        parts = []
+        if inline:
+            parts.append(f"<p>{inline}</p>")
+        for it in items:
+            it = it.strip()
+            it = re.sub(r"^<p>(.*)</p>$", r"\1", it, flags=re.S)
+            if "→" in it:
+                q, a = it.split("→", 1)
+                parts.append(f'<p><span class="q">{q.strip()}</span><span class="a">{a.strip()}</span></p>')
+            else:
+                parts.append(f"<p>{it}</p>")
+        cls = STICKIES[counter["n"] % 3]
+        counter["n"] += 1
+        return (f'<div class="sticky taped asked{cls}"><h4>Lo que te preguntan</h4>'
+                + "".join(parts) + "</div>")
+    body = re.sub(r"<p><strong>Lo que te preguntan\.?</strong>(.*?)</p>\s*(<ul>(?:(?!<ul>).)*?</ul>)?",
+                  asked, body, flags=re.S)
+
+    # Apartados de cada tema -> títulos con rotulador.
+    def label(m):
+        name, rest = m.group(1), m.group(2).strip()
+        cls = LABELS[name]
+        h = f'<h4><span class="hl {cls}">{name}</span></h4>'.replace('class="hl "', 'class="hl"')
+        return h + (f"\n<p>{rest}</p>" if rest else "")
+    names = "|".join(re.escape(k) for k in sorted(LABELS, key=len, reverse=True))
+    body = re.sub(rf"<p><strong>({names})\.?</strong>(.*?)</p>", label, body, flags=re.S)
+
+    # Lista de fuentes tras "Dónde estudiarlo".
+    body = re.sub(r'(Dónde estudiarlo</span></h4>\s*)<ul>', r'\1<ul class="sources">', body)
+    body = body.replace("(gratis)", '<span class="price price--free">gratis</span>')
+    body = body.replace("(de pago)", '<span class="price price--paid">de pago</span>')
+
+    # Código: la pizarra.
+    def chalk(m):
+        lang = m.group(1)
+        cap = f'<figcaption class="chalkboard__label">{lang}</figcaption>' if lang else ""
+        return f'<figure class="chalkboard">{cap}<pre tabindex="0"><code>'
+    body = re.sub(r'<pre><code(?: class="language-([\w+-]+)")?>', chalk, body)
+    body = body.replace("</code></pre>", "</code></pre></figure>")
+
+    # Tablas con desplazamiento propio en móvil.
+    body = body.replace("<table>", '<div class="table-wrap"><table class="nb-table">').replace("</table>", "</table></div>")
+
+    # Citas como nota a lápiz.
+    body = body.replace("<blockquote>", '<blockquote class="pencil-note">')
+    return body
+
+
+LIST_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+")
+
+
+def gfm_lists(text):
+    """Python-Markdown exige una línea en blanco antes de una lista y 4 espacios por nivel;
+    GitHub no. Adapta el markdown del repo sin tocar los bloques de código."""
+    out, in_code, prev = [], False, ""
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            out.append(line)
+            prev = line
+            continue
+        if not in_code:
+            m = LIST_RE.match(line)
+            if m:
+                indent = len(m.group(1).replace("\t", "    "))
+                line = " " * ((indent + 1) // 2 * 4) + line.lstrip()
+                if prev.strip() and not LIST_RE.match(prev) and not prev.startswith(" "):
+                    out.append("")
+            elif prev and LIST_RE.match(prev) and line.startswith("  ") and not line.startswith("    "):
+                line = "    " + line.lstrip()        # continuación de un elemento de lista
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
+def render_md(page):
+    text = (ROOT / page["rel"]).read_text(encoding="utf-8")
+    text = re.sub(r"^# .+\n", "", text, count=1)          # el h1 lo pone la plantilla
+    text = gfm_lists(text)
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
+                           extension_configs={"toc": {"slugify": gh_slug}})
+    body = md.convert(text)
+    body = rewrite_links(body, page["rel"])
+    body = notebookify(body, page["chapter"])
+    if page["chapter"] == "dic":
+        # La barra de letras del markdown sobra: la web la tiene en el lateral.
+        body = re.sub(r'<p>(?:(?!</p>).)*?>Índice</a> ·.*?</p>', "", body, flags=re.S)
+        body = body.replace('<p><a href="../README.html">Volver al playbook</a></p>', "")
+    # Primer párrafo: entradilla.
+    body = re.sub(r"^\s*<p>", '<p class="intro">', body, count=1)
+    return body
+
+# ---------------------------------------------------------------------------
+# Plantillas
+# ---------------------------------------------------------------------------
+
+def up(page_out):
+    depth = page_out.count("/")
+    return "../" * depth
+
+
+def head(title, desc, root):
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{FONTS}" rel="stylesheet">
+  <link rel="stylesheet" href="{root}assets/cuaderno.css">
+  <link rel="stylesheet" href="{root}assets/site.css">
+</head>"""
+
+
+def header(root, current):
+    def item(href, label, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    return f"""<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{root}index.html" aria-label="Playbook Software Engineer Senior en 2027, inicio">
+        Playbook senior <span class="brand__year" aria-hidden="true">2027</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <ul>
+          {item(root + "index.html", "Inicio", "home")}
+          {item(root + "index.html#capitulos", "Capítulos", "chapters")}
+          {item(root + "00-mentalidad/01-ruta-de-estudio.html", "Rutas", "routes")}
+          {item(root + "DICCIONARIO/index.html", "Diccionario", "dict")}
+          {item(REPO_URL, "GitHub", "gh")}
+        </ul>
+      </nav>
+    </div>
+  </header>"""
+
+
+def footer(root):
+    return f"""  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Playbook: Software Engineer Senior en 2027. Actualizado a diciembre de 2026.</p>
+      <ul>
+        <li><a href="{root}index.html">Inicio</a></li>
+        <li><a href="{root}DICCIONARIO/index.html">Diccionario</a></li>
+        <li><a href="{REPO_URL}">GitHub</a></li>
+        <li><a href="{root}CONTRIBUTING.html">Contribuir</a></li>
+      </ul>
+    </div>
+  </footer>"""
+
+
+SIDEBAR_JS = """  <script>
+    (function () {
+      var d = document.getElementById('chapter-index');
+      if (!d) return;
+      var mq = window.matchMedia('(max-width: 1000px)');
+      function sync() { d.open = !mq.matches; }
+      sync();
+      mq.addEventListener('change', sync);
+    })();
+  </script>"""
+
+
+def link(from_out, to_out):
+    return os.path.relpath(to_out, Path(from_out).parent.as_posix() or ".").replace("\\", "/")
+
+
+def sidebar(page):
+    me = page["out"]
+    if page["chapter"] == "dic":
+        title = "Diccionario A-Z"
+        items = dict_pages
+        label = "Letras del diccionario"
+    elif page["chapter"] == "extra":
+        title, items, label = "Playbook", [], ""
+    else:
+        ch = next(c for c in chapters if c["num"] == page["chapter"])
+        title = f"Capítulo {ch['num']} · {ch['name']}"
+        items = ch["pages"]
+        label = f"Archivos del capítulo {ch['num']}"
+
+    lis = []
+    for it in items:
+        cur = it["out"] == me
+        here = ' <span class="chapter-nav__here">estás aquí</span>' if cur else ""
+        num = it.get("num", "") or ("·" if it["short"] in ("Introducción", "Índice") else "")
+        lis.append(f'<li><a href="{link(me, it["out"])}"' + (' aria-current="page"' if cur else "")
+                   + f'><span>{num}</span><span>{html.escape(it["short"])}{here}</span></a></li>')
+    own = (f'<p class="chapter-nav__title">{title}</p><nav aria-label="{label}"><ol>' + "".join(lis) + "</ol></nav>") if lis else ""
+
+    others = []
+    for c in chapters:
+        cur = ' aria-current="page"' if c["num"] == page["chapter"] else ""
+        others.append(f'<li><a href="{link(me, c["pages"][0]["out"])}"{cur}><span>{c["num"]}</span><span>{c["name"]}</span></a></li>')
+    dcur = ' aria-current="page"' if page["chapter"] == "dic" else ""
+    others.append(f'<li><a href="{link(me, "DICCIONARIO/index.html")}"{dcur}><span>A-Z</span><span>Diccionario</span></a></li>')
+
+    toggle = f"Índice · {title}"
+    return f"""    <aside class="chapter-nav" aria-label="Navegación">
+      <details id="chapter-index" open>
+        <summary class="chapter-nav__toggle">{toggle}</summary>
+        {own}
+        <p class="chapter-nav__sub">Capítulos</p>
+        <nav aria-label="Capítulos del playbook"><ol class="others">{''.join(others)}</ol></nav>
+      </details>
+    </aside>"""
+
+
+def pager(page):
+    seq = dict_pages if page["chapter"] == "dic" else book
+    if page not in seq:
+        return ""
+    i = seq.index(page)
+    out = ['<nav class="pager" aria-label="Anterior y siguiente">']
+    if i > 0:
+        p = seq[i - 1]
+        out.append(f'<a class="pager__prev" href="{link(page["out"], p["out"])}"><span class="pager__dir">&larr; Anterior</span>'
+                   f'<span class="pager__title">{html.escape(label_of(p))}</span></a>')
+    if i < len(seq) - 1:
+        p = seq[i + 1]
+        out.append(f'<a class="pager__next" href="{link(page["out"], p["out"])}"><span class="pager__dir">Siguiente &rarr;</span>'
+                   f'<span class="pager__title">{html.escape(label_of(p))}</span></a>')
+    out.append("</nav>")
+    return "".join(out)
+
+
+def label_of(p):
+    if p["chapter"] in CHAPTER_NAMES:
+        return f"{p['chapter']} · {p['short'] if p['short'] != 'Introducción' else CHAPTER_NAMES[p['chapter']]}"
+    return p["title"]
+
+
+def content_page(page):
+    root = up(page["out"])
+    body = render_md(page)
+    num, title = strip_num(page["title"])
+    if page["chapter"] in CHAPTER_NAMES:
+        ch = CHAPTER_NAMES[page["chapter"]]
+        kicker = f"Capítulo {page['chapter']}" if page["short"] == "Introducción" else f"{page['chapter']} · {ch}"
+        crumbs = [("Playbook", root + "index.html"),
+                  (f"Capítulo {page['chapter']} · {ch}", link(page["out"], f"{page['out'].split('/')[0]}/index.html"))]
+        current = "routes" if page["rel"].endswith("01-ruta-de-estudio.md") else "chapters"
+    elif page["chapter"] == "dic":
+        kicker = "Diccionario"
+        crumbs = [("Playbook", root + "index.html"), ("Diccionario", link(page["out"], "DICCIONARIO/index.html"))]
+        current = "dict"
+        title = title.replace("Diccionario · ", "Letra ")
+    else:
+        kicker, crumbs, current = "Playbook", [("Playbook", root + "index.html")], ""
+    crumb_html = "".join(f'<li><a href="{h}">{html.escape(t)}</a></li>' for t, h in crumbs)
+    crumb_html += f'<li aria-current="page">{html.escape(title)}</li>'
+    desc = re.sub(r"<[^>]+>", "", re.search(r"<p[^>]*>(.*?)</p>", body, re.S).group(1))[:155] if "<p" in body else title
+    kind = {"dic": "page--dict", "extra": "page--extra"}.get(page["chapter"], "page--lesson")
+    edit = f'{REPO_URL}/blob/main/{page["rel"]}'
+
+    return f"""{head(f"{title} · {kicker} · Playbook senior 2027", desc, root)}
+{header(root, current)}
+  <div class="lesson-layout {kind}">
+{sidebar(page)}
+    <main id="main">
+      <article class="lesson">
+        <nav class="breadcrumbs" aria-label="Estás en"><ol>{crumb_html}</ol></nav>
+        <h1><span class="chapter-no">{html.escape(kicker)}</span>{html.escape(title)}</h1>
+        {body}
+        <p class="edit-link"><a href="{edit}">Corregir esta página en GitHub</a></p>
+        {pager(page)}
+      </article>
+    </main>
+  </div>
+{footer(root)}
+{SIDEBAR_JS}
+</body>
+</html>
+"""
+
+
+def landing():
+    s = (SITE / "landing.html").read_text(encoding="utf-8")
+    first = "00-mentalidad/index.html"
+    s = s.replace('href="styles.css"', 'href="assets/cuaderno.css">\n  <link rel="stylesheet" href="assets/site.css"')
+    s = s.replace('href="leccion.html"', f'href="{first}"')
+    s = s.replace(f'<li><a href="{REPO_URL}">GitHub</a></li>',
+                  f'<li><a href="DICCIONARIO/index.html">Diccionario</a></li>\n          <li><a href="{REPO_URL}">GitHub</a></li>', 1)
+    s = re.sub(re.escape(REPO_URL) + r"/tree/main/([\w-]+)", r"\1/index.html", s)
+    s = re.sub(re.escape(REPO_URL) + r"/blob/main/([\w/-]+)\.md", r"\1.html", s)
+    # Diccionario: las pestañas A-Z pasan a ser enlaces reales.
+    tabs = "".join(f'<li><a href="DICCIONARIO/{p.stem}.html">{p.stem}</a></li>' for p in letters if p.stem != "0-9")
+    s = re.sub(r'<ul class="az-tabs" aria-hidden="true">.*?</ul>',
+               f'<ul class="az-tabs az-tabs--links" aria-label="Letras del diccionario">{tabs}</ul>', s, flags=re.S)
+    n_terms = sum(len(re.findall(r"^### ", p.read_text(encoding="utf-8"), re.M)) for p in letters)
+    s = s.replace('<p class="dictionary__quote">',
+                  f'<p class="dictionary__count"><a href="DICCIONARIO/index.html">{n_terms:,} términos</a>'.replace(",", ".")
+                  + ', de la A a la Z.</p>\n        <p class="dictionary__quote">', 1)
+    s = s.replace("<head>", '<head>\n  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', 1)
+    return s
+
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#fffdf5"/><path d="M14 0v64" stroke="#c43a3a" stroke-opacity=".6" stroke-width="3"/><path d="M22 40c8-3 16-4 30-5" stroke="#ffe84a" stroke-width="10" stroke-linecap="round"/><text x="22" y="44" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1a47a3">27</text></svg>"""
+
+
+def main():
+    # Vaciar sin borrar la carpeta (en Windows un servidor de vista previa puede tenerla abierta).
+    OUT.mkdir(exist_ok=True)
+    for child in OUT.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
+    (OUT / "assets").mkdir()
+    for f in (SITE / "assets").iterdir():
+        shutil.copy(f, OUT / "assets" / f.name)
+    (OUT / "assets" / "favicon.svg").write_text(FAVICON, encoding="utf-8")
+    (OUT / "index.html").write_text(landing(), encoding="utf-8")
+    for p in all_pages:
+        dest = OUT / p["out"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content_page(p), encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"{len(all_pages) + 1} páginas en {OUT}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

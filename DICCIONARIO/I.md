@@ -298,6 +298,8 @@ Riesgo de usar la salida del modelo sin validarla, insertándola en HTML, SQL o 
 
 Aparece en: [08 · Seguridad con agentes y código generado](../08-ingenieria-con-ia/05-seguridad.md)
 
+*in* → [typeof](T.md#typeof)
+
 *in place* → [En el sitio](E.md#en-el-sitio)
 
 *in-order* → [Recorrido in-order](R.md#recorrido-in-order)
@@ -512,7 +514,7 @@ Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-c
 
 ### Infraestructura como código
 
-*Infrastructure as Code* · También: IaC
+*Infrastructure as Code*
 
 Describir servidores, redes, bases de datos y permisos en ficheros versionados, y que una herramienta los cree y modifique. Así la infraestructura se revisa en PRs y se puede reproducir.
 
@@ -570,23 +572,19 @@ Aparece en: [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codig
 
 *inmersión* → [Deep dive](D.md#deep-dive)
 
-### Inmutable
+### Inmutabilidad
 
-También: immutability, immutable
+También: inmutable, immutability, immutable
 
 Que no se puede modificar después de crearse: para "cambiarlo" creas un objeto nuevo. Hace que compartirlo sea seguro, porque nadie puede alterarlo a tus espaldas.
 
 Aparece en: [02 · Paradigmas de programación y sistemas de tipos](../02-fundamentos/09-paradigmas-y-tipos.md), [02 · Fundamentos de computación que sigues necesitando](../02-fundamentos/README.md), [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md)
 
+*inmutable* → [Append-only](A.md#append-only)
+
 *INNER JOIN* → [Join](J.md#join)
 
-### innerHTML
-
-También: v-html, {@html}
-
-Formas de insertar HTML crudo en la página: `dangerouslySetInnerHTML` en React, `v-html` en Vue, `{@html}` en Svelte e `innerHTML` en el DOM. Son vías de XSS si el contenido no se sanea antes.
-
-Aparece en: [07 · Rendimiento y seguridad en el frontend](../07-frontend-y-design-systems/12-rendimiento-y-seguridad.md), [07 · Frontend y design systems](../07-frontend-y-design-systems/README.md), [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.md)
+*innerHTML* → [dangerouslySetInnerHTML](D.md#dangerouslysetinnerhtml)
 
 *InnoDB* → [MySQL](M.md#mysql)
 
@@ -826,7 +824,7 @@ Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/0
 
 ### Inyección de prompt
 
-También: inyección de instrucciones
+También: inyección de instrucciones, prompt injection
 
 Ataque en el que texto controlado por un tercero (un issue, una web, un PDF, la salida de una herramienta) llega al modelo y este lo obedece como si fueran instrucciones. Hoy no tiene defensa completa: se limita el daño.
 
@@ -839,6 +837,8 @@ También: SQL injection, inyección, SQLi
 Ataque en el que se mete código SQL en un dato de entrada que la aplicación concatena en una consulta, para leer o modificar la base de datos. Prompt injection toma su nombre por analogía.
 
 Aparece en: [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md), [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [03 · Bases de datos](../03-backend/08-bases-de-datos.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md)
+
+*IO* → [E/S](E.md#es)
 
 ### IoC
 

@@ -32,6 +32,8 @@
 
 *A10* → [Mishandling of Exceptional Conditions](M.md#mishandling-of-exceptional-conditions)
 
+*AA* → [Niveles A, AA y AAA](N.md#niveles-a-aa-y-aaa)
+
 *AAA* → [Niveles A, AA y AAA](N.md#niveles-a-aa-y-aaa)
 
 *AAAA* → [Registro DNS](R.md#registro-dns)
@@ -216,7 +218,7 @@ Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-c
 
 *actores* → [Modelo de actores](M.md#modelo-de-actores)
 
-*actores virtuales* → [Orleans](O.md#orleans)
+*actores virtuales* → [Microsoft Orleans](M.md#microsoft-orleans)
 
 *actualización perdida* → [Leer-modificar-escribir](L.md#leer-modificar-escribir)
 
@@ -352,7 +354,7 @@ Aparece en: [08 · Niveles de uso y herramientas](../08-ingenieria-con-ia/01-niv
 
 ### Agente de IA
 
-También: agente, agentes, AI agent, agente de código, agentes de código, agente que abre PRs
+También: agente, agentes, AI agent, coding agent, agentes de código, agente que abre PRs
 
 Programa en el que un modelo de lenguaje no solo responde, sino que actúa en bucle: lee archivos, ejecuta comandos, llama a herramientas y edita código hasta terminar una tarea. Por eso hay que darle permisos, contexto y revisar lo que hace.
 
@@ -402,7 +404,7 @@ Aparece en: [04 · Comparativa de estilos y cómo leer la arquitectura de un rep
 
 ### AGPL
 
-*GNU Affero General Public License* · También: licencia BSD, BSD
+*GNU Affero General Public License* · También: licencia BSD, BSD, AGPLv3
 
 Licencia open source que obliga a publicar el código modificado incluso si solo ofreces el software como servicio por red. La adoptaron Redis 8 y Elasticsearch en 2024-2025.
 
@@ -626,8 +628,6 @@ Guardar las sesiones en Redis o en la base de datos para que cualquier instancia
 
 Aparece en: [03 · Stateless, stateful y escalado horizontal](../03-backend/10-stateless-y-escalado.md)
 
-*almacenamiento de objetos* → [S3](S.md#s3)
-
 ### Alpine
 
 También: Alpine Linux
@@ -683,8 +683,6 @@ Aparece en: [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codig
 *Amazon Kinesis* → [Kinesis](K.md#kinesis)
 
 *Amazon S3* → [S3](S.md#s3)
-
-*Amazon SQS* → [SQS](S.md#sqs)
 
 *ambient mode* → [Istio](I.md#istio)
 
@@ -854,6 +852,8 @@ Técnica de red en la que la misma dirección IP se anuncia desde muchos sitios 
 
 Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md)
 
+*AP* → [CP / AP](C.md#cp--ap)
+
 ### Apache Beam
 
 También: Beam
@@ -863,6 +863,14 @@ Modelo de programación unificado para pipelines de datos por lotes y en streami
 Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md)
 
 *Apache Cassandra* → [Cassandra](C.md#cassandra)
+
+### Apache Flink
+
+También: Flink
+
+Motor open source de procesamiento de streams con estado, ventanas de tiempo y garantías exactly-once internas.
+
+Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md), [06 · Problemas clásicos resueltos en resumen](../06-system-design/06-problemas-clasicos.md)
 
 *Apache HBase* → [HBase](H.md#hbase)
 
@@ -898,13 +906,13 @@ Contrato que define cómo otros programas se comunican con tu sistema: qué oper
 
 Aparece en: [00 · Ruta de estudio](../00-mentalidad/01-ruta-de-estudio.md), [00 · Mentalidad: programar sin teclear](../00-mentalidad/README.md), [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md)
 
-*API contract* → [Contrato de API](C.md#contrato-de-api)
+*API contract* → [Contrato](C.md#contrato)
 
 *API de lotes* → [Batch API](B.md#batch-api)
 
 ### API gateway
 
-También: gateway de conexiones, pasarela de API
+También: gateway de conexiones, gateway, pasarela de API
 
 Reverse proxy especializado en APIs que centraliza autenticación, rate limiting, enrutado a distintos servicios, versionado y métricas por cliente. Decide quién pasa y a dónde va; la lógica de negocio queda en los servicios.
 
@@ -1204,7 +1212,7 @@ Arquitectura de procesador distinta de x86, usada en móviles, Mac con Apple Sil
 
 Aparece en: [02 · Cómo funciona un ordenador](../02-fundamentos/04-como-funciona-un-ordenador.md)
 
-*arnés* → [Harness engineering](H.md#harness-engineering)
+*arnés* → [Harness](H.md#harness)
 
 ### Arquetipos de Staff
 
@@ -1459,6 +1467,8 @@ Librería estándar de Python para programación asíncrona con async/await y un
 Aparece en: [02 · Concurrencia](../02-fundamentos/05-concurrencia.md), [03 · Trabajo asíncrono](../03-backend/07-trabajo-asincrono.md)
 
 *asyncio.gather* → [Promise.all](P.md#promiseall)
+
+*AT* → [Tecnologías de asistencia](T.md#tecnologías-de-asistencia)
 
 ### At-least-once
 
@@ -1809,6 +1819,8 @@ También: Axon Framework
 Framework de Java para CQRS y event sourcing.
 
 Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md)
+
+*AZ* → [Zona de disponibilidad](Z.md#zona-de-disponibilidad)
 
 ### Azúcar sintáctico
 

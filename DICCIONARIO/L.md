@@ -2,6 +2,14 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*-L* → [git log](G.md#git-log)
+
+*L1* → [Caché de CPU](C.md#caché-de-cpu)
+
+*L2* → [Caché de CPU](C.md#caché-de-cpu)
+
+*L3* → [Caché de CPU](C.md#caché-de-cpu)
+
 ### L4
 
 También: capa 4, capa de transporte, balanceador L4
@@ -9,6 +17,8 @@ También: capa 4, capa de transporte, balanceador L4
 Capa de transporte del modelo OSI (TCP/UDP). Un balanceador L4 decide solo con IP y puerto, sin mirar el contenido: es muy rápido y sirve para cualquier protocolo.
 
 Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md), [06 · System design](../06-system-design/README.md)
+
+*L7* → [Capa 4 y capa 7](C.md#capa-4-y-capa-7)
 
 *la lección amarga* → [Bitter lesson](B.md#bitter-lesson)
 
@@ -490,7 +500,7 @@ Licencia open source que usa OpenTofu: permite usar y modificar el código, exig
 
 Aparece en: [09 · Infraestructura como código y cloud básico](../09-calidad-operaciones-seguridad/05-infraestructura-como-codigo-y-cloud.md)
 
-*líder técnico* → [Tech lead](T.md#tech-lead)
+*líder técnico* → [Tech Lead](T.md#tech-lead)
 
 ### Líder y seguidores
 
@@ -634,7 +644,7 @@ Aparece en: [02 · Cómo funciona un ordenador](../02-fundamentos/04-como-funcio
 
 *lineHeight* → [Interlineado](I.md#interlineado)
 
-*<link rel="preload">* → [preload](P.md#preload)
+*`<link rel="preload">`* → [preload](P.md#preload)
 
 ### LinkedIn
 
@@ -650,7 +660,7 @@ Aparece en: [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04
 
 ### Linter
 
-También: lint, linters, reglas de lint, linting
+También: linters, reglas de lint, linting
 
 Análisis automático del código que detecta errores o incumplimientos de reglas sin ejecutarlo, por ejemplo colores literales donde debería haber un token. Un linter es la herramienta que lo hace.
 
@@ -698,7 +708,7 @@ Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-comp
 
 *lista de libres* → [Allocator](A.md#allocator)
 
-*lista de revocación* → [Revocar](R.md#revocar)
+*lista de revocación* → [Revocación](R.md#revocación)
 
 ### Lista de tests
 
@@ -762,7 +772,7 @@ Aparece en: [09 · Contenedores y orquestación](../09-calidad-operaciones-segur
 
 *llamadas síncronas* → [Síncrono y asíncrono](S.md#síncrono-y-asíncrono)
 
-*llave de acceso* → [Passkeys](P.md#passkeys)
+*llave de acceso* → [Passkey](P.md#passkey)
 
 ### Llave de seguridad
 
@@ -860,7 +870,7 @@ Almacén del navegador accesible desde cualquier JavaScript de la página. No es
 
 Aparece en: [01 · Leer tipos (con TypeScript como ejemplo)](../01-leer-codigo/06-leer-tipos-typescript.md), [03 · HTTP](../03-backend/02-http.md), [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.md)
 
-### location
+### Location
 
 También: server, bloque location, cabecera Location
 
@@ -870,7 +880,7 @@ Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/0
 
 ### Lock
 
-También: locks, cerrojo, mutex, bloqueo, bloqueo exclusivo, bloqueos
+También: locks, cerrojo, mutex, bloqueo exclusivo, bloqueos
 
 Mecanismo de la base de datos que impide que otras operaciones toquen una tabla o fila mientras se modifica. Un bloqueo largo en una tabla crítica deja la aplicación esperando.
 
@@ -1038,7 +1048,7 @@ Bloque de tres a cinco entrevistas seguidas (código, diseño, behavioral...) qu
 
 Aparece en: [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Qué significa ser Mid, Senior o Staff](../10-carrera-y-entrevistas/02-niveles-mid-senior-staff.md), [10 · Plan de preparación: 4 u 8 semanas](../10-carrera-y-entrevistas/10-plan-de-preparacion.md)
 
-*los K mayores* → [Top-K](T.md#top-k)
+*los K mayores* → [Top K](T.md#top-k)
 
 *los nueves* → [Nueves](N.md#nueves)
 

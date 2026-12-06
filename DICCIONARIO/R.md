@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*R2* → [Cloudflare R2](C.md#cloudflare-r2)
+
 ### RabbitMQ
 
 Broker de mensajes de código abierto con colas, enrutado flexible y confirmaciones. Recomienda quorum queues para durabilidad y también ofrece streams tipo log.
@@ -396,7 +398,7 @@ Persona de selección que busca candidatos, hace la primera llamada y lleva el p
 
 Aparece en: [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Comunicar en una entrevista técnica](../10-carrera-y-entrevistas/04-comunicar-en-la-entrevista-tecnica.md), [10 · CV, LinkedIn, GitHub y portfolio en 2026](../10-carrera-y-entrevistas/05-cv-linkedin-github.md), [10 · Negociar la oferta](../10-carrera-y-entrevistas/06-negociacion-de-oferta.md)
 
-*recuperación contextual* → [Contextual retrieval](C.md#contextual-retrieval)
+*recuperación contextual* → [Contextual Retrieval](C.md#contextual-retrieval)
 
 ### Recuperación justo a tiempo
 
@@ -562,7 +564,7 @@ Librería de estado global con un store único y cambios mediante acciones. No e
 
 Aparece en: [07 · Estado, routing y frameworks en 2026](../07-frontend-y-design-systems/10-estado-routing-y-frameworks.md)
 
-*reemplazo* → [forces replacement](F.md#forces-replacement)
+*reemplazo* → [Forces replacement](F.md#forces-replacement)
 
 ### Reescritura
 
@@ -592,7 +594,7 @@ Aparece en: [07 · Design tokens a fondo](../07-frontend-y-design-systems/02-des
 
 ### Refactor
 
-También: refactorizar, refactorización
+También: refactorizar, refactorización, refactoring
 
 Cambio en la estructura del código que no cambia su comportamiento observable, hecho en pasos pequeños y verificables. Un PR de refactor no debería cambiar las aserciones de los tests.
 
@@ -694,7 +696,7 @@ Registro o proxy interno de paquetes que solo deja instalar dependencias aprobad
 
 Aparece en: [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md)
 
-*registro de cambios* → [Changelog](C.md#changelog)
+*registro de cambios* → [CHANGELOG](C.md#changelog)
 
 ### Registro de contenedores
 
@@ -944,7 +946,7 @@ Aparece en: [01 · Code smells y refactoring como vocabulario](../01-leer-codigo
 
 *repintado* → [Paint](P.md#paint)
 
-*replace* → [forces replacement](F.md#forces-replacement)
+*replace* → [Forces replacement](F.md#forces-replacement)
 
 ### Replace Conditional with Polymorphism
 
@@ -1204,13 +1206,13 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 
 ### Result
 
-También: Result<T, E>, Either, Result/Either
+También: `Result<T, E>`, Either, Result/Either
 
 Tipo que representa "éxito con un valor o error con un motivo", usado en lugar de excepciones para errores esperados. Obliga a quien llama a gestionar el error.
 
 Aparece en: [01 · Leer código en lenguajes que no dominas](../01-leer-codigo/07-leer-lenguajes-que-no-dominas.md), [05 · Otras "-Driven Development"](../05-metodologias/06-otras-dd.md)
 
-*Result<T>* → [Genérico](G.md#genérico)
+*`Result<T>`* → [Genérico](G.md#genérico)
 
 *resultados sobre entregables* → [Outcome over output](O.md#outcome-over-output)
 
@@ -1290,13 +1292,7 @@ Entrevista en la que revisas código preparado por el entrevistador con problema
 
 Aparece en: [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md), [01 · Aprender a leer código](../01-leer-codigo/README.md)
 
-### Reverse proxy
-
-También: proxy
-
-Servidor que recibe las peticiones de Internet en nombre de tu aplicación y se las reenvía. Suele descifrar HTTPS, servir estáticos, comprimir, limitar tamaños y aplicar timeouts. Ejemplos: Nginx, Caddy.
-
-Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/08-leer-lo-que-no-es-codigo-de-aplicacion.md), [02 · Redes](../02-fundamentos/06-redes.md), [03 · El viaje de una petición](../03-backend/01-viaje-de-una-peticion.md), [03 · Caché](../03-backend/09-cache.md)
+*reverse proxy* → [Proxy](P.md#proxy)
 
 ### Reversión
 
@@ -1314,9 +1310,9 @@ Aparece en: [01 · Arqueología con git: leer el porqué](../01-leer-codigo/03-a
 
 *revisión de código* → [Code review](C.md#code-review)
 
-### Revocar
+### Revocación
 
-También: lista de revocación, revoke
+También: revocar, lista de revocación, revoke
 
 Invalidar una credencial antes de que caduque (por ejemplo, al cerrar sesión o tras un robo). Con sesiones es trivial; con JWT obliga a mantener una lista de revocados.
 
@@ -1363,6 +1359,8 @@ También: Problem Details, application/problem+json, RFC 7807
 Estándar que define un formato JSON para errores de APIs HTTP, con campos `type`, `title`, `status`, `detail` e `instance`. Sustituye a la RFC 7807.
 
 Aparece en: [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md)
+
+*rg* → [grep](G.md#grep)
 
 ### RGPD
 
@@ -1456,7 +1454,7 @@ Aparece en: [09 · Estrategias de despliegue](../09-calidad-operaciones-segurida
 
 ### Rollback
 
-También: COMMIT, deshacer, revertir, marcha atrás, volver atrás, rollbacks, revert
+También: COMMIT, deshacer, marcha atrás, volver atrás, rollbacks, revert
 
 Volver a la versión anterior conocida como buena. Es la forma más rápida de mitigar un incidente causado por un despliegue, siempre que el cambio sea reversible y esté ensayado.
 
@@ -1599,6 +1597,8 @@ Aparece en: [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [04 · 
 Cantidad máxima de datos que aceptas perder ante un fallo, medida en tiempo: un RPO de 5 minutos significa que puedes perder hasta los últimos 5 minutos de escrituras.
 
 Aparece en: [06 · El framework de la entrevista de system design](../06-system-design/01-framework-de-la-entrevista.md), [06 · Fiabilidad](../06-system-design/04-fiabilidad.md)
+
+*RQ* → [Celery](C.md#celery)
 
 ### RS256
 

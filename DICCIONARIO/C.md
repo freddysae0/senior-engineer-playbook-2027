@@ -2,9 +2,17 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
-*C4 model* → [Modelo C4](M.md#modelo-c4)
+### C4
+
+También: modelo C4, C4 model
+
+Forma de Simon Brown de dibujar la arquitectura en cuatro niveles de zoom: contexto, contenedores, componentes y código. Cada elemento lleva nombre, tecnología y responsabilidad.
+
+Aparece en: [00 · Ruta de estudio](../00-mentalidad/01-ruta-de-estudio.md), [04 · Documentar y comunicar la arquitectura](../04-arquitectura/06-documentar-y-comunicar.md), [04 · Comparativa de estilos y cómo leer la arquitectura de un repo](../04-arquitectura/08-leer-la-arquitectura-de-un-repo.md), [04 · Arquitectura de software](../04-arquitectura/README.md)
 
 *C4-PlantUML* → [PlantUML](P.md#plantuml)
+
+*CA* → [Autoridad de certificación](A.md#autoridad-de-certificación)
 
 ### Cabecera HTTP
 
@@ -14,7 +22,7 @@ Metadato que acompaña a una petición o respuesta HTTP. Tras un proxy, `X-Forwa
 
 Aparece en: [01 · Herramientas para leer código](../01-leer-codigo/02-herramientas-de-lectura.md), [01 · Leer lo que no es código de aplicación](../01-leer-codigo/08-leer-lo-que-no-es-codigo-de-aplicacion.md), [03 · HTTP](../03-backend/02-http.md), [03 · Caché](../03-backend/09-cache.md)
 
-*cabecera Location* → [location](L.md#location)
+*cabecera Location* → [Location](L.md#location)
 
 ### Cabeceras RateLimit
 
@@ -214,6 +222,8 @@ Cambio en un PR que no tiene que ver con la tarea: relajar el compilador, tocar 
 
 Aparece en: [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md), [01 · Plan de práctica](../01-leer-codigo/11-plan-de-practica.md), [01 · Aprender a leer código](../01-leer-codigo/README.md)
 
+*cambio incompatible* → [Breaking change](B.md#breaking-change)
+
 *cambio que rompe* → [Breaking change](B.md#breaking-change)
 
 ### Camino crítico
@@ -282,7 +292,7 @@ Aparece en: [05 · Test-Driven Development (TDD)](../05-metodologias/02-tdd.md),
 
 ### Canvas
 
-También: <canvas>
+También: `<canvas>`
 
 Elemento HTML `<canvas>` donde se dibuja con JavaScript píxel a píxel (gráficos, juegos). No usa CSS, por eso necesita los tokens como constantes JS.
 
@@ -500,6 +510,8 @@ Aparece en: [01 · Herramientas para leer código](../01-leer-codigo/02-herramie
 
 *CBOR* → [MessagePack](M.md#messagepack)
 
+*CD* → [Entrega continua](E.md#entrega-continua)
+
 ### CDC
 
 *Change Data Capture* · También: Debezium
@@ -608,7 +620,7 @@ Aparece en: [05 · Procesos de equipo](../05-metodologias/07-procesos-de-equipo.
 
 *changelist* → [PR](P.md#pr)
 
-### Changelog
+### CHANGELOG
 
 También: registro de cambios, CHANGELOG.md
 
@@ -859,6 +871,8 @@ Aparece en: [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.m
 Extensión de Postgres que lo convierte en una base de datos distribuida con sharding.
 
 Aparece en: [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos.md)
+
+*CL* → [PR](P.md#pr)
 
 ### CL pequeño
 
@@ -1424,6 +1438,8 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 
 *código repetitivo* → [Boilerplate](B.md#boilerplate)
 
+*coding agent* → [Agente de IA](A.md#agente-de-ia)
+
 ### Coding en vivo
 
 También: live coding, entrevista de código, coding interview
@@ -1610,7 +1626,7 @@ Aparece en: [01 · Arqueología con git: leer el porqué](../01-leer-codigo/03-a
 
 *commit de offset* → [Ack](A.md#ack)
 
-*commit en dos fases* → [Two-phase commit](T.md#two-phase-commit)
+*commit en dos fases* → [2PC](0-9.md#2pc)
 
 ### Commit firmado
 
@@ -2026,7 +2042,7 @@ Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arq
 
 ### Consistent hashing
 
-También: hashing consistente, anillo de hash
+También: hash consistente, hashing consistente, anillo de hash
 
 Técnica que coloca nodos y claves en un anillo: cada clave va al primer nodo que encuentra en sentido horario. Al añadir o quitar un nodo solo se mueve ~1/N de las claves, en vez de casi todas como con `hash % N`.
 
@@ -2066,13 +2082,7 @@ Aparece en: [05 · Spec-Driven Development (SDD)](../05-metodologias/04-spec-dri
 
 *constraint* → [Restricción](R.md#restricción)
 
-### Construir o comprar
-
-También: build or buy
-
-Decisión entre desarrollar algo internamente o usar un producto o servicio ya existente. En DDD se apoya en la clasificación de subdominios: construyes el core y compras lo genérico.
-
-Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md), [10 · Comunicar en una entrevista técnica](../10-carrera-y-entrevistas/04-comunicar-en-la-entrevista-tecnica.md)
+*construir o comprar* → [Build vs buy](B.md#build-vs-buy)
 
 *construir una vez* → [Promoción de artefactos](P.md#promoción-de-artefactos)
 
@@ -2086,7 +2096,7 @@ Aparece en: [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos
 
 ### Consulta N+1
 
-También: problema N+1, consultas N+1
+También: problema N+1, N+1, consultas N+1
 
 Fallo de rendimiento en el que haces una consulta para obtener una lista y luego otra por cada elemento (N+1 en total). Con 1.000 elementos son 1.001 viajes a la base de datos en lugar de uno o dos.
 
@@ -2188,7 +2198,7 @@ Aparece en: [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos
 
 ### Contenedor
 
-También: contenedores, container
+También: contenedores, container, Docker
 
 Entorno aislado y ligero que empaqueta un programa con sus dependencias y comparte el núcleo del sistema operativo. Un contenedor desechable es buen sitio para dejar trabajar a un agente con permisos amplios.
 
@@ -2310,7 +2320,7 @@ Aparece en: [06 · Diseñar sistemas con LLMs](../06-system-design/07-disenar-si
 
 *contexts* → [Resolver (módulo DTCG)](R.md#resolver-módulo-dtcg)
 
-### Contextual retrieval
+### Contextual Retrieval
 
 También: recuperación contextual
 
@@ -2358,9 +2368,9 @@ Diferencia de luminosidad entre texto y fondo. WCAG AA pide 4.5:1 para texto nor
 
 Aparece en: [07 · Qué es un design system (y qué no es)](../07-frontend-y-design-systems/01-que-es-un-design-system.md), [07 · Design tokens a fondo](../07-frontend-y-design-systems/02-design-tokens.md), [07 · Accesibilidad](../07-frontend-y-design-systems/05-accesibilidad.md), [07 · Design systems públicos de referencia](../07-frontend-y-design-systems/07-design-systems-de-referencia.md)
 
-### Contrato de API
+### Contrato
 
-También: contratos, API contract
+También: contrato de API, contratos, API contract
 
 Lo que una API o función promete a quien la usa: entradas, salidas, errores y formato. Cambiarlo sin avisar rompe a los clientes.
 
@@ -2564,7 +2574,7 @@ Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-comp
 
 ### Costura
 
-También: seams, costuras
+También: seams, seam, costuras
 
 Punto donde puedes cambiar el comportamiento de un código sin editarlo ahí mismo, por ejemplo inyectando una dependencia falsa en un test. Término de Michael Feathers.
 
@@ -2643,8 +2653,6 @@ Aparece en: [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos
 *CREATE INDEX* → [Índice](I.md#índice)
 
 ### CREATE INDEX CONCURRENTLY
-
-También: CONCURRENTLY
 
 Opción de Postgres para crear un índice sin bloquear las escrituras en la tabla. Más lenta, pero imprescindible en tablas de producción con tráfico.
 
@@ -2950,7 +2958,7 @@ Familia de criptografía asimétrica con claves más cortas y rápidas que RSA. 
 
 Aparece en: [02 · Redes](../02-fundamentos/06-redes.md), [02 · Fundamentos de criptografía para ingenieros](../02-fundamentos/10-seguridad-fundamentos.md)
 
-*custom elements* → [Web components](W.md#web-components)
+*custom elements* → [Web Components](W.md#web-components)
 
 *custom properties* → [Variables CSS](V.md#variables-css)
 

@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*gateway* → [API gateway](A.md#api-gateway)
+
 ### Gateway API
 
 También: HTTPRoute
@@ -88,7 +90,7 @@ Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md), [0
 
 ### Genérico
 
-También: genéricos, generics, Result<T>
+También: genéricos, generics, `Result<T>`
 
 Tipo o función con un parámetro de tipo, como `Array<T>` o `Result<T>`, que funciona igual para cualquier T sin perder la información del tipo.
 
@@ -345,6 +347,14 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 Estrategia de ramas sencilla: ramas cortas que salen de `main`, PR, revisión y merge.
 
 Aparece en: [05 · Prácticas de ingeniería](../05-metodologias/08-practicas-de-ingenieria.md)
+
+### GitHub Spec Kit
+
+También: Spec Kit, spec-kit
+
+Toolkit open source de GitHub (2025) para SDD. Su CLI `specify` prepara el repo con plantillas y comandos para unos cuarenta agentes: constitución, specify, plan, tasks, implement y converge.
+
+Aparece en: [05 · Spec-Driven Development (SDD)](../05-metodologias/04-spec-driven-development.md), [05 · Modos de desarrollo y metodologías](../05-metodologias/README.md), [08 · Flujo de trabajo serio con agentes](../08-ingenieria-con-ia/03-flujo-de-trabajo.md)
 
 ### .github/copilot-instructions.md
 
@@ -720,7 +730,13 @@ Controles automáticos que impiden o frenan errores peligrosos (confirmaciones, 
 
 Aparece en: [09 · SRE: fiabilidad, guardias e incidentes](../09-calidad-operaciones-seguridad/07-sre-e-incidentes.md)
 
-*guardias* → [On-call](O.md#on-call)
+### Guardia
+
+También: on-call, estar de guardia, guardias
+
+Turno en el que una persona es responsable de responder a las alertas de un servicio en un tiempo máximo. Para ser sostenible necesita pocas alertas, todas accionables, y runbooks.
+
+Aparece en: [00 · Ruta de estudio](../00-mentalidad/01-ruta-de-estudio.md), [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md), [05 · Procesos de equipo](../05-metodologias/07-procesos-de-equipo.md), [05 · Tabla resumen: qué resuelve cada metodología y cómo saber que la usas mal](../05-metodologias/09-tabla-resumen.md)
 
 ### Guardrails
 

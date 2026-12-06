@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*\d* → [Clase de caracteres](C.md#clase-de-caracteres)
+
 ### D2
 
 Lenguaje moderno de diagramas como código (.d2).
@@ -39,6 +41,14 @@ También: color blindness, temas para daltonismo
 Dificultad para distinguir ciertos colores, sobre todo rojo y verde. Por eso el color no debe ser el único medio de transmitir información, y algunos sistemas ofrecen temas adaptados.
 
 Aparece en: [07 · Design systems públicos de referencia](../07-frontend-y-design-systems/07-design-systems-de-referencia.md)
+
+### dangerouslySetInnerHTML
+
+También: v-html, {@html}, innerHTML
+
+Formas de insertar HTML crudo en la página: `dangerouslySetInnerHTML` en React, `v-html` en Vue, `{@html}` en Svelte e `innerHTML` en el DOM. Son vías de XSS si el contenido no se sanea antes.
+
+Aparece en: [07 · Rendimiento y seguridad en el frontend](../07-frontend-y-design-systems/12-rendimiento-y-seguridad.md), [07 · Frontend y design systems](../07-frontend-y-design-systems/README.md), [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.md)
 
 ### DAO
 
@@ -382,7 +392,7 @@ Aparece en: [07 · Rendimiento y seguridad en el frontend](../07-frontend-y-desi
 
 ### defer
 
-También: defer f.Close(), async, <script defer>
+También: defer f.Close(), async, `<script defer>`
 
 Atributos de `<script>`. `defer` descarga el script en paralelo y lo ejecuta cuando el HTML terminó de parsearse, en orden; `async` lo ejecuta en cuanto llega. Sin ninguno, el script bloquea el parseo. Los `type="module"` van diferidos por defecto.
 
@@ -633,6 +643,14 @@ Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-comp
 *derecha a izquierda* → [RTL](R.md#rtl)
 
 *derecho al olvido* → [RGPD](R.md#rgpd)
+
+### Deriva
+
+También: drift, divergencia
+
+Diferencia entre lo que dice el código de infraestructura y lo que existe de verdad, causada por cambios manuales hechos fuera de la herramienta. El siguiente apply suele revertirlos.
+
+Aparece en: [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-design-systems/04-componentes.md), [09 · Infraestructura como código y cloud básico](../09-calidad-operaciones-seguridad/05-infraestructura-como-codigo-y-cloud.md)
 
 *$derived* → [Svelte](S.md#svelte)
 
@@ -892,6 +910,8 @@ Forma de recorrer un grafo o árbol yendo lo más hondo posible por una rama ant
 
 Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-complejidad-y-estructuras-de-datos.md), [02 · Algoritmos y patrones que siguen saliendo](../02-fundamentos/02-algoritmos-y-patrones.md), [02 · Terminal, Linux y Git por dentro](../02-fundamentos/08-terminal-linux-y-git.md), [02 · Fundamentos de computación que sigues necesitando](../02-fundamentos/README.md)
 
+*DI* → [Inyección de dependencias](I.md#inyección-de-dependencias)
+
 *DI container* → [Contenedor de DI](C.md#contenedor-de-di)
 
 ### Diagrama de contexto
@@ -926,7 +946,7 @@ Describir diagramas en texto dentro del repo y generarlos automáticamente, para
 
 Aparece en: [04 · Documentar y comunicar la arquitectura](../04-arquitectura/06-documentar-y-comunicar.md), [04 · Arquitectura de software](../04-arquitectura/README.md)
 
-### <dialog>
+### `<dialog>`
 
 También: dialog, modal
 
@@ -1035,8 +1055,6 @@ También: high-level design, HLD
 Diagrama con los componentes principales (cliente, balanceador, servicios, bases de datos, cachés, colas) y el recorrido de cada petición. Debe cumplir los requisitos funcionales de la forma más simple posible.
 
 Aparece en: [06 · El framework de la entrevista de system design](../06-system-design/01-framework-de-la-entrevista.md), [06 · System design](../06-system-design/README.md)
-
-*diseño de sistemas* → [System design](S.md#system-design)
 
 *diseño inseguro* → [Insecure Design](I.md#insecure-design)
 
@@ -1168,6 +1186,14 @@ Cualquier objeto que sustituye a una dependencia real en un test: mocks, stubs (
 
 Aparece en: [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md), [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md)
 
+### Doble de test
+
+También: test double, dobles de test, test doubles
+
+Cualquier objeto que sustituye a una dependencia real durante un test (una base de datos, una API de pagos). Los tipos habituales son dummy, stub, fake, spy y mock.
+
+Aparece en: [05 · Test-Driven Development (TDD)](../05-metodologias/02-tdd.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md), [09 · Calidad, operaciones y seguridad](../09-calidad-operaciones-seguridad/README.md)
+
 ### Doble escritura
 
 También: dual write
@@ -1178,7 +1204,7 @@ Aparece en: [03 · Trabajo asíncrono](../03-backend/07-trabajo-asincrono.md)
 
 *doble factor* → [MFA](M.md#mfa)
 
-*dobles de test* → [Test double](T.md#test-double)
+*Docker* → [Contenedor](C.md#contenedor)
 
 ### Docker Compose
 
@@ -1222,7 +1248,7 @@ Aparece en: [05 · Otras "-Driven Development"](../05-metodologias/06-otras-dd.m
 
 *document database* → [Base de datos documental](B.md#base-de-datos-documental)
 
-*document.write* → [eval](E.md#eval)
+*document.write* → [Eval](E.md#eval)
 
 ### Documentación viva
 
@@ -1366,6 +1392,8 @@ Periodo en que un servicio no está disponible para los usuarios. Las técnicas 
 
 Aparece en: [03 · Bases de datos](../03-backend/08-bases-de-datos.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [09 · Estrategias de despliegue](../09-calidad-operaciones-seguridad/03-estrategias-de-despliegue.md), [09 · SRE: fiabilidad, guardias e incidentes](../09-calidad-operaciones-seguridad/07-sre-e-incidentes.md)
 
+*DP* → [Programación dinámica](P.md#programación-dinámica)
+
 ### Drenar conexiones
 
 También: draining, connection draining, drenado
@@ -1373,14 +1401,6 @@ También: draining, connection draining, drenado
 Dejar de mandar peticiones nuevas a una instancia y esperar a que terminen las que tiene en curso antes de apagarla. Evita cortar peticiones durante un despliegue.
 
 Aparece en: [03 · El viaje de una petición](../03-backend/01-viaje-de-una-peticion.md), [06 · Sistemas con estado en tiempo real](../06-system-design/05-sistemas-con-estado-en-tiempo-real.md)
-
-### Drift
-
-También: divergencia
-
-Diferencia entre lo que dice el código de infraestructura y lo que existe de verdad, causada por cambios manuales hechos fuera de la herramienta. El siguiente apply suele revertirlos.
-
-Aparece en: [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-design-systems/04-componentes.md), [09 · Infraestructura como código y cloud básico](../09-calidad-operaciones-seguridad/05-infraestructura-como-codigo-y-cloud.md)
 
 ### Driver
 

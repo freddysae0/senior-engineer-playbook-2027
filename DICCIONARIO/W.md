@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*%w* → [Error envuelto](E.md#error-envuelto)
+
 ### W3C
 
 *World Wide Web Consortium*
@@ -56,7 +58,7 @@ Aparece en: [07 · Accesibilidad](../07-frontend-y-design-systems/05-accesibilid
 
 *weak typing* → [Tipado fuerte](T.md#tipado-fuerte)
 
-### Web components
+### Web Components
 
 También: custom elements, elementos personalizados
 
@@ -284,9 +286,9 @@ Registro donde se anota cada cambio antes de aplicarlo, para recuperar el estado
 
 Aparece en: [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md)
 
-### Write-behind
+### Write-back
 
-También: write-back
+También: write-behind
 
 Patrón de caché en el que se escribe solo en la caché y se vuelca a la base de datos después. Es rápido, pero si la caché cae antes del volcado se pierden datos.
 
@@ -297,6 +299,8 @@ Aparece en: [03 · Caché](../03-backend/09-cache.md), [03 · Backend: todo lo q
 Estrategia de caché en la que cada escritura va a la caché y a la base de datos a la vez. La caché siempre está al día, a costa de escrituras más lentas.
 
 Aparece en: [03 · Caché](../03-backend/09-cache.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md)
+
+*ws* → [Socket.IO](S.md#socketio)
 
 ### WWW-Authenticate
 

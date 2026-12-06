@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*P3* → [Display P3](D.md#display-p3)
+
 ### p99
 
 También: percentil 99, p50, percentil, latencia p99, p95, percentiles
@@ -86,7 +88,7 @@ Mover páginas de memoria poco usadas de la RAM al disco (y traerlas de vuelta a
 
 Aparece en: [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md), [01 · Leer lo que no es código de aplicación](../01-leer-codigo/08-leer-lo-que-no-es-codigo-de-aplicacion.md), [02 · Cómo funciona un ordenador](../02-fundamentos/04-como-funciona-un-ordenador.md), [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md)
 
-*paginación con OFFSET* → [Offset](O.md#offset)
+*paginación con OFFSET* → [OFFSET](O.md#offset)
 
 ### Paginación por cursor
 
@@ -284,8 +286,6 @@ Fallo en el que la red separa los nodos en grupos que no pueden comunicarse entr
 
 Aparece en: [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos.md)
 
-*particionado* → [Sharding](S.md#sharding)
-
 ### Particionado por rango
 
 También: range partitioning, particionado por hash, hash partitioning
@@ -328,9 +328,9 @@ Métrica que mide la probabilidad de acertar en los k intentos seguidos. Sirve p
 
 Aparece en: [05 · "ODD" y Eval-Driven Development](../05-metodologias/05-odd-y-eval-driven.md), [05 · Modos de desarrollo y metodologías](../05-metodologias/README.md)
 
-### Passkeys
+### Passkey
 
-También: llave de acceso, WebAuthn
+También: passkeys, llave de acceso, WebAuthn
 
 Credencial sin contraseña basada en clave pública: el dispositivo guarda la clave privada y el servidor solo la pública. Resiste el phishing porque va ligada al dominio.
 
@@ -382,11 +382,19 @@ Aparece en: [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codig
 
 *patrón decorator* → [Decorador](D.md#decorador)
 
-*patrón estrangulador* → [Strangler fig](S.md#strangler-fig)
+*patrón estrangulador* → [Strangler Fig](S.md#strangler-fig)
 
 *patrón facade* → [Facade](F.md#facade)
 
 *patrón observer* → [Observer](O.md#observer)
+
+### Patrón outbox
+
+También: outbox, transactional outbox, outbox transaccional
+
+Técnica para publicar eventos de forma fiable: guardas el evento en una tabla dentro de la misma transacción que el cambio de datos y un proceso aparte lo publica. Evita guardar sin publicar o publicar sin guardar.
+
+Aparece en: [03 · Webhooks y pagos](../03-backend/06-webhooks-y-pagos.md), [03 · Trabajo asíncrono](../03-backend/07-trabajo-asincrono.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md)
 
 ### Patrón repositorio
 
@@ -752,6 +760,8 @@ Presentación breve de ti mismo (60-90 segundos): quién eres, tu proyecto más 
 
 Aparece en: [05 · Procesos de equipo](../05-metodologias/07-procesos-de-equipo.md), [05 · Tabla resumen: qué resuelve cada metodología y cómo saber que la usas mal](../05-metodologias/09-tabla-resumen.md), [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Plan de preparación: 4 u 8 semanas](../10-carrera-y-entrevistas/10-plan-de-preparacion.md)
 
+*PK* → [Clave primaria](C.md#clave-primaria)
+
 ### PKCE
 
 *Proof Key for Code Exchange* · También: code_verifier, code_challenge
@@ -882,6 +892,8 @@ Unidad mínima de Kubernetes: uno o varios contenedores que comparten red y vol�
 
 Aparece en: [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md), [09 · Contenedores y orquestación](../09-calidad-operaciones-seguridad/04-contenedores-y-kubernetes.md)
 
+*poison message* → [Mensaje envenenado](M.md#mensaje-envenenado)
+
 ### Polaris
 
 También: @shopify/polaris
@@ -981,6 +993,8 @@ También: popovers
 Panel flotante que aparece junto a un elemento al activarlo (un menú, un selector de fecha) y se superpone al resto del contenido.
 
 Aparece en: [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-design-systems/04-componentes.md)
+
+*por lotes* → [Batch](B.md#batch)
 
 ### Portal
 
@@ -1140,7 +1154,7 @@ Aparece en: [03 · HTTP](../03-backend/02-http.md)
 
 ### preload
 
-También: <link rel="preload">
+También: `<link rel="preload">`
 
 Indicación al navegador (`<link rel="preload">`) para que descargue pronto un recurso crítico, como una fuente o la imagen principal.
 
@@ -1382,6 +1396,8 @@ Aparece en: [04 · Documentar y comunicar la arquitectura](../04-arquitectura/06
 
 *proceso de pago* → [Checkout](C.md#checkout)
 
+*process.env* → [Variables de entorno](V.md#variables-de-entorno)
+
 *process.nextTick* → [setTimeout](S.md#settimeout)
 
 ### Procfile
@@ -1602,6 +1618,8 @@ Buscar la redacción exacta de las instrucciones que da mejores respuestas de un
 
 Aparece en: [08 · Context engineering](../08-ingenieria-con-ia/02-context-engineering.md)
 
+*prompt injection* → [Inyección de prompt](I.md#inyección-de-prompt)
+
 *prompt versioning* → [Versionado de prompts](V.md#versionado-de-prompts)
 
 ### Propagación de contexto
@@ -1686,7 +1704,13 @@ Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/0
 
 *provisioned concurrency* → [Concurrencia aprovisionada](C.md#concurrencia-aprovisionada)
 
-*proxy* → [Reverse proxy](R.md#reverse-proxy)
+### Proxy
+
+También: reverse proxy, proxy inverso
+
+Servidor que recibe las peticiones de Internet en nombre de tu aplicación y se las reenvía. Suele descifrar HTTPS, servir estáticos, comprimir, limitar tamaños y aplicar timeouts. Ejemplos: Nginx, Caddy.
+
+Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/08-leer-lo-que-no-es-codigo-de-aplicacion.md), [02 · Redes](../02-fundamentos/06-redes.md), [03 · El viaje de una petición](../03-backend/01-viaje-de-una-peticion.md), [03 · Caché](../03-backend/09-cache.md)
 
 *proxy de paquetes* → [Registro con lista de permitidos](R.md#registro-con-lista-de-permitidos)
 
@@ -1740,6 +1764,8 @@ Aparece en: [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-de
 
 *prueba de rendimiento* → [Benchmark](B.md#benchmark)
 
+*prueba para casa* → [Ejercicio para casa](E.md#ejercicio-para-casa)
+
 *prueba técnica* → [OA](O.md#oa)
 
 *prueba técnica online* → [OA](O.md#oa)
@@ -1750,7 +1776,7 @@ Aparece en: [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-de
 
 *pruebas de mutación* → [Mutation testing](M.md#mutation-testing)
 
-*pruebas para casa* → [Take-home](T.md#take-home)
+*pruebas para casa* → [Ejercicio para casa](E.md#ejercicio-para-casa)
 
 *pruebas visuales* → [Regresión visual](R.md#regresión-visual)
 

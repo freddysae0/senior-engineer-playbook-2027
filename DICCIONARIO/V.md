@@ -2,7 +2,7 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
-*v-html* → [innerHTML](I.md#innerhtml)
+*v-html* → [dangerouslySetInnerHTML](D.md#dangerouslysetinnerhtml)
 
 ### Valibot
 
@@ -130,7 +130,7 @@ Aparece en: [07 · Design tokens a fondo](../07-frontend-y-design-systems/02-des
 
 ### Variables de entorno
 
-También: env, environment variables, .env, .env.example
+También: env, environment variables, process.env, .env.example
 
 Valores que se pasan al proceso desde fuera del código (`process.env.STRIPE_SECRET_KEY`). Es la forma habitual de inyectar configuración y secretos; el fichero `.env` no debe subirse al repositorio.
 
@@ -248,13 +248,7 @@ Patrón de algoritmos que mantiene un tramo contiguo de un array o string y lo d
 
 Aparece en: [02 · Algoritmos y patrones que siguen saliendo](../02-fundamentos/02-algoritmos-y-patrones.md), [02 · Fundamentos de computación que sigues necesitando](../02-fundamentos/README.md), [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Plan de preparación: 4 u 8 semanas](../10-carrera-y-entrevistas/10-plan-de-preparacion.md)
 
-### Ventana fija
-
-También: fixed window, ventana deslizante, sliding window
-
-Algoritmo de rate limiting con un contador por ventana de tiempo (por minuto). Es simple, pero en el borde entre dos ventanas deja pasar hasta el doble del límite.
-
-Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [06 · Fiabilidad](../06-system-design/04-fiabilidad.md), [06 · System design](../06-system-design/README.md)
+*ventana fija* → [Fixed window](F.md#fixed-window)
 
 *verbo HTTP* → [Método HTTP](M.md#método-http)
 
@@ -312,7 +306,7 @@ Aparece en: [08 · Construir productos con LLMs](../08-ingenieria-con-ia/07-prod
 
 ### Versionado semántico
 
-*Semantic Versioning* · También: SemVer, major, minor, patch
+*Semantic Versioning* · También: major, minor, patch
 
 Convención de versiones MAJOR.MINOR.PATCH: major cuando rompes la API, minor cuando añades algo compatible y patch cuando corriges errores. Así quien consume tu paquete sabe si actualizar es seguro.
 
@@ -434,13 +428,7 @@ Servidor de inferencia open source para modelos propios, optimizado para aprovec
 
 Aparece en: [06 · Diseñar sistemas con LLMs](../06-system-design/07-disenar-sistemas-con-llms.md)
 
-### VM
-
-*Virtual Machine* · También: máquina virtual, máquinas virtuales
-
-Ordenador simulado por software que virtualiza el hardware y lleva su propio sistema operativo y kernel. Aísla más que un contenedor, pero es más pesada y arranca más despacio.
-
-Aparece en: [08 · Niveles de uso y herramientas](../08-ingenieria-con-ia/01-niveles-y-herramientas.md), [08 · Flujo de trabajo serio con agentes](../08-ingenieria-con-ia/03-flujo-de-trabajo.md), [08 · Seguridad con agentes y código generado](../08-ingenieria-con-ia/05-seguridad.md), [09 · Contenedores y orquestación](../09-calidad-operaciones-seguridad/04-contenedores-y-kubernetes.md)
+*VM* → [Máquina virtual](M.md#máquina-virtual)
 
 *vnodes* → [Nodos virtuales](N.md#nodos-virtuales)
 
@@ -474,7 +462,7 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 
 ### Vue
 
-También: Composition API, ref, computed, <script setup>
+También: Composition API, ref, computed, `<script setup>`
 
 Framework de interfaces con componentes en archivos `.vue`. Su Composition API (`<script setup>`) usa reactividad con `ref` (valor reactivo) y `computed` (valor derivado). La 3.5 es la vigente.
 

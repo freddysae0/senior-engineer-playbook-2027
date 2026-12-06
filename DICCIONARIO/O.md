@@ -80,6 +80,8 @@ Borrador del IETF que consolida las buenas prácticas de OAuth: Authorization Co
 
 Aparece en: [03 · Autenticación y autorización](../03-backend/04-autenticacion-y-autorizacion.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md)
 
+*object storage* → [S3](S.md#s3)
+
 ### Object.groupBy
 
 Función reciente de JavaScript que agrupa los elementos de una lista en un objeto según una función.
@@ -162,7 +164,7 @@ Error en el que un bucle o índice se pasa o se queda corto por una posición, c
 
 Aparece en: [01 · Code review: leer para decidir](../01-leer-codigo/04-code-review.md), [02 · Algoritmos y patrones que siguen saliendo](../02-fundamentos/02-algoritmos-y-patrones.md), [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md)
 
-### Offset
+### OFFSET
 
 También: paginación con OFFSET
 
@@ -222,13 +224,7 @@ Cláusula de una clave foránea que dice qué hacer cuando se borra la fila refe
 
 Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md)
 
-### On-call
-
-También: estar de guardia, guardias
-
-Turno en el que una persona es responsable de responder a las alertas de un servicio en un tiempo máximo. Para ser sostenible necesita pocas alertas, todas accionables, y runbooks.
-
-Aparece en: [00 · Ruta de estudio](../00-mentalidad/01-ruta-de-estudio.md), [01 · Leer código generado por IA](../01-leer-codigo/05-leer-codigo-generado-por-ia.md), [05 · Procesos de equipo](../05-metodologias/07-procesos-de-equipo.md), [05 · Tabla resumen: qué resuelve cada metodología y cómo saber que la usas mal](../05-metodologias/09-tabla-resumen.md)
+*on-call* → [Guardia](G.md#guardia)
 
 ### On-CPU
 
@@ -472,7 +468,7 @@ Aparece en: [05 · Prácticas de ingeniería](../05-metodologias/08-practicas-de
 
 ### Optional
 
-También: Optional<T>, Optional[T]
+También: `Optional<T>`, Optional[T]
 
 Tipo contenedor que hace explícito que un valor puede faltar (`Optional<T>` en Java, `Optional[T]` en Python), en vez de usar `null` sin avisar.
 
@@ -550,13 +546,7 @@ Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-comp
 
 *origen* → [Same-origin policy](S.md#same-origin-policy)
 
-### Orleans
-
-También: Grain, actores virtuales
-
-Framework .NET de actores virtuales (grains): el runtime los activa en algún nodo del clúster cuando reciben un mensaje y los desactiva si están inactivos.
-
-Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md), [04 · Comparativa de estilos y cómo leer la arquitectura de un repo](../04-arquitectura/08-leer-la-arquitectura-de-un-repo.md), [06 · Sistemas con estado en tiempo real](../06-system-design/05-sistemas-con-estado-en-tiempo-real.md), [06 · System design](../06-system-design/README.md)
+*Orleans* → [Microsoft Orleans](M.md#microsoft-orleans)
 
 ### ORM
 
@@ -610,9 +600,9 @@ Cuando es el recruiter quien te contacta a ti, en lugar de ser tú quien se post
 
 Aparece en: [10 · CV, LinkedIn, GitHub y portfolio en 2026](../10-carrera-y-entrevistas/05-cv-linkedin-github.md)
 
-*outbox* → [Transactional outbox](T.md#transactional-outbox)
+*outbox* → [Patrón outbox](P.md#patrón-outbox)
 
-*outbox transaccional* → [Transactional outbox](T.md#transactional-outbox)
+*outbox transaccional* → [Patrón outbox](P.md#patrón-outbox)
 
 ### Outcome over output
 

@@ -206,9 +206,13 @@ Modelo en el que algo está siempre en un estado de una lista cerrada y solo pue
 
 Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [03 · Webhooks y pagos](../03-backend/06-webhooks-y-pagos.md), [06 · Problemas clásicos resueltos en resumen](../06-system-design/06-problemas-clasicos.md), [07 · Componentes: arquitectura, API y pruebas](../07-frontend-y-design-systems/04-componentes.md)
 
-*máquina virtual* → [VM](V.md#vm)
+### Máquina virtual
 
-*máquinas virtuales* → [VM](V.md#vm)
+*Virtual Machine* · También: VM, máquinas virtuales
+
+Ordenador simulado por software que virtualiza el hardware y lleva su propio sistema operativo y kernel. Aísla más que un contenedor, pero es más pesada y arranca más despacio.
+
+Aparece en: [08 · Niveles de uso y herramientas](../08-ingenieria-con-ia/01-niveles-y-herramientas.md), [08 · Flujo de trabajo serio con agentes](../08-ingenieria-con-ia/03-flujo-de-trabajo.md), [08 · Seguridad con agentes y código generado](../08-ingenieria-con-ia/05-seguridad.md), [09 · Contenedores y orquestación](../09-calidad-operaciones-seguridad/04-contenedores-y-kubernetes.md)
 
 *marca de tiempo* → [Timestamp](T.md#timestamp)
 
@@ -415,6 +419,8 @@ Aparece en: [01 · Arqueología con git: leer el porqué](../01-leer-codigo/03-a
 *mensaje de sistema* → [Prompt de sistema](P.md#prompt-de-sistema)
 
 ### Mensaje envenenado
+
+También: poison message
 
 Mensaje que provoca un fallo cada vez que se procesa; si no se aparta (a una DLQ), bloquea la cola en reintentos infinitos.
 
@@ -638,7 +644,7 @@ Aparece en: [07 · Qué es un design system (y qué no es)](../07-frontend-y-des
 
 ### Microservicios
 
-También: microservicio, microservices, microservice
+También: microservices, microservice
 
 Arquitectura en la que el sistema se divide en servicios pequeños que se despliegan por separado y se comunican por red. Dan independencia a los equipos a cambio de latencia, fallos parciales y complejidad operativa.
 
@@ -649,6 +655,14 @@ Aparece en: [02 · Representación de datos: texto, números, fechas y serializa
 Adoptar microservicios antes de tener los problemas que resuelven: equipo pequeño, producto sin encaje o dominio sin límites claros.
 
 Aparece en: [04 · Anti-patrones de arquitectura](../04-arquitectura/05-anti-patrones.md), [04 · Arquitectura de software](../04-arquitectura/README.md)
+
+### Microsoft Orleans
+
+También: Orleans, Grain, actores virtuales
+
+Framework .NET de actores virtuales (grains): el runtime los activa en algún nodo del clúster cuando reciben un mensaje y los desactiva si están inactivos.
+
+Aparece en: [04 · Estilos de arquitectura](../04-arquitectura/03-estilos-de-arquitectura.md), [04 · Comparativa de estilos y cómo leer la arquitectura de un repo](../04-arquitectura/08-leer-la-arquitectura-de-un-repo.md), [06 · Sistemas con estado en tiempo real](../06-system-design/05-sistemas-con-estado-en-tiempo-real.md), [06 · System design](../06-system-design/README.md)
 
 *Microsoft Threat Modeling Tool* → [Threat Dragon](T.md#threat-dragon)
 
@@ -824,7 +838,7 @@ Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-en
 
 *mockist* → [Escuela de Londres](E.md#escuela-de-londres)
 
-*modal* → [<dialog>](D.md#dialog)
+*modal* → [`<dialog>`](D.md#dialog)
 
 *model routing* → [Enrutado de modelos](E.md#enrutado-de-modelos)
 
@@ -854,13 +868,7 @@ Antipatrón en el que las entidades son solo bolsas de datos con getters y sette
 
 Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md), [05 · Tabla resumen: qué resuelve cada metodología y cómo saber que la usas mal](../05-metodologias/09-tabla-resumen.md)
 
-### Modelo C4
-
-También: C4 model
-
-Forma de Simon Brown de dibujar la arquitectura en cuatro niveles de zoom: contexto, contenedores, componentes y código. Cada elemento lleva nombre, tecnología y responsabilidad.
-
-Aparece en: [00 · Ruta de estudio](../00-mentalidad/01-ruta-de-estudio.md), [04 · Documentar y comunicar la arquitectura](../04-arquitectura/06-documentar-y-comunicar.md), [04 · Comparativa de estilos y cómo leer la arquitectura de un repo](../04-arquitectura/08-leer-la-arquitectura-de-un-repo.md), [04 · Arquitectura de software](../04-arquitectura/README.md)
+*modelo C4* → [C4](C.md#c4)
 
 ### Modelo centralizado, federado e híbrido
 
@@ -1154,6 +1162,8 @@ Aparece en: [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.m
 
 *MPL* → [Licencia MPL](L.md#licencia-mpl)
 
+*MR* → [PR](P.md#pr)
+
 ### ms (vercel/ms)
 
 También: vercel/ms
@@ -1309,6 +1319,8 @@ Aparece en: [03 · Bases de datos](../03-backend/08-bases-de-datos.md)
 Primera versión de un producto con lo mínimo imprescindible para lanzarlo y aprender de los usuarios reales.
 
 Aparece en: [10 · Behavioral: historias que demuestran nivel](../10-carrera-y-entrevistas/03-behavioral-y-historias.md)
+
+*MX* → [Registro DNS](R.md#registro-dns)
 
 ### mypy
 

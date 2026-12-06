@@ -64,13 +64,7 @@ Archivo de configuración de Tailwind v3 donde se definían los tokens (`theme.e
 
 Aparece en: [07 · Cómo leer un design system en código](../07-frontend-y-design-systems/03-leer-un-design-system-en-codigo.md), [07 · CSS moderno](../07-frontend-y-design-systems/11-css-moderno.md)
 
-### Take-home
-
-También: pruebas para casa, ejercicio para casa
-
-Proyecto pequeño que haces en casa (de 2 a 8 horas) y luego defiendes en una entrevista. Con IA, el código demuestra poco; lo que cuenta es explicar tus decisiones y ampliarlo en vivo.
-
-Aparece en: [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md), [08 · Entrevistas, habilidades y cuándo no usar IA](../08-ingenieria-con-ia/08-entrevistas-y-carrera.md), [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Plan de preparación: 4 u 8 semanas](../10-carrera-y-entrevistas/10-plan-de-preparacion.md)
+*take-home* → [Ejercicio para casa](E.md#ejercicio-para-casa)
 
 ### Talent acquisition
 
@@ -146,6 +140,8 @@ Aparece en: [08 · Qué dice la evidencia sobre productividad](../08-ingenieria-
 
 *tasa de retrabajo* → [Deployment rework rate](D.md#deployment-rework-rate)
 
+*TC* → [Compensación total](C.md#compensación-total)
+
 ### TCP
 
 *Transmission Control Protocol*
@@ -182,7 +178,7 @@ Guía gratuita y abierta para preparar entrevistas técnicas: CV, algoritmos, be
 
 Aparece en: [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Behavioral: historias que demuestran nivel](../10-carrera-y-entrevistas/03-behavioral-y-historias.md), [10 · Comunicar en una entrevista técnica](../10-carrera-y-entrevistas/04-comunicar-en-la-entrevista-tecnica.md), [10 · CV, LinkedIn, GitHub y portfolio en 2026](../10-carrera-y-entrevistas/05-cv-linkedin-github.md)
 
-### Tech lead
+### Tech Lead
 
 También: líder técnico, TL
 
@@ -288,6 +284,8 @@ Punto donde se descifra el tráfico HTTPS (TLS) entrante para que los servicios 
 
 Aparece en: [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md)
 
+*terminal* → [Shell](S.md#shell)
+
 ### Terminar TLS
 
 También: terminación TLS, TLS termination
@@ -392,13 +390,9 @@ Test que da siempre el mismo resultado con el mismo código. Para lograrlo, todo
 
 Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md), [09 · Calidad, operaciones y seguridad](../09-calidad-operaciones-seguridad/README.md)
 
-### Test double
+*test double* → [Doble de prueba](D.md#doble-de-prueba)
 
-También: dobles de test, test doubles
-
-Cualquier objeto que sustituye a una dependencia real durante un test (una base de datos, una API de pagos). Los tipos habituales son dummy, stub, fake, spy y mock.
-
-Aparece en: [05 · Test-Driven Development (TDD)](../05-metodologias/02-tdd.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md), [09 · Calidad, operaciones y seguridad](../09-calidad-operaciones-seguridad/README.md)
+*test doubles* → [Doble de test](D.md#doble-de-test)
 
 ### Test end-to-end
 
@@ -1124,9 +1118,9 @@ Aparece en: [08 · Construir productos con LLMs](../08-ingenieria-con-ia/07-prod
 
 *Top 10:2025* → [OWASP](O.md#owasp)
 
-### Top-K
+### Top K
 
-También: los K mayores, heavy hitters, k mejores
+También: top-k, los K mayores, heavy hitters, k mejores
 
 Problema de obtener los K elementos mayores o más frecuentes de un conjunto. Con un heap de tamaño K cuesta O(n log K), mejor que ordenar todo en O(n log n).
 
@@ -1298,13 +1292,7 @@ Anotación de Spring que abre una transacción alrededor de un método. Solo fun
 
 Aparece en: [03 · Bases de datos](../03-backend/08-bases-de-datos.md), [03 · Frameworks del ecosistema](../03-backend/12-frameworks.md)
 
-### Transactional outbox
-
-También: outbox, outbox transaccional
-
-Técnica para publicar eventos de forma fiable: guardas el evento en una tabla dentro de la misma transacción que el cambio de datos y un proceso aparte lo publica. Evita guardar sin publicar o publicar sin guardar.
-
-Aparece en: [03 · Webhooks y pagos](../03-backend/06-webhooks-y-pagos.md), [03 · Trabajo asíncrono](../03-backend/07-trabajo-asincrono.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md)
+*transactional outbox* → [Patrón outbox](P.md#patrón-outbox)
 
 ### Transcripción
 
@@ -1338,7 +1326,7 @@ Aparece en: [01 · Herramientas para leer código](../01-leer-codigo/02-herramie
 
 ### Traza
 
-También: distributed tracing, trazas, trace, tracing, span, spans
+También: distributed tracing, trazas, trace, tracing, traza distribuida, span, spans
 
 Registro del recorrido completo de una petición por un sistema, dividido en spans (cada operación con su duración). En LLM, cada llamada al modelo o a una herramienta es un span.
 
@@ -1575,14 +1563,6 @@ Aparece en: [01 · Plan de práctica](../01-leer-codigo/11-plan-de-practica.md)
 Problema clásico de entrevista: encontrar dos números de un array que sumen un objetivo. La solución eficiente usa un hash map de valor a índice y es O(n).
 
 Aparece en: [02 · Complejidad y estructuras de datos](../02-fundamentos/01-complejidad-y-estructuras-de-datos.md)
-
-### Two-phase commit
-
-*Two-Phase Commit* · También: 2PC, commit en dos fases
-
-Protocolo en el que un coordinador pregunta a todos los participantes si pueden confirmar y, si todos dicen que sí, ordena confirmar. Da atomicidad real, pero bloquea recursos y se queda colgado si cae el coordinador.
-
-Aparece en: [04 · Patrones de sistemas distribuidos (nivel arquitectura)](../04-arquitectura/04-patrones-de-sistemas-distribuidos.md), [06 · Datos distribuidos](../06-system-design/03-datos-distribuidos.md), [06 · System design](../06-system-design/README.md)
 
 *two-way door* → [Decisiones reversibles e irreversibles](D.md#decisiones-reversibles-e-irreversibles)
 

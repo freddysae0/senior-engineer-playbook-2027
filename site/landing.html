@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Engineer Senior en 2027 · Playbook</title>
+  <meta name="description" content="Todo lo que necesitas saber para entrar a trabajar como ingeniero de software, y crecer hasta senior, cuando la mayor parte del código ya la escribe la IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Playbook Software Engineer Senior en 2027, inicio">
+        Playbook senior <span class="brand__year" aria-hidden="true">2027</span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="#capitulos">Capítulos</a></li>
+          <li><a href="#rutas">Rutas</a></li>
+          <li><a href="leccion.html">Empezar a leer</a></li>
+          <li><a href="https://github.com/freddysae0/senior-engineer-playbook-2027">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Portada -->
+    <section class="sheet" aria-labelledby="titulo">
+      <span class="margin-mark" aria-hidden="true">p. 1</span>
+      <div class="cover">
+        <div>
+          <p class="cover__date">Actualizado a diciembre de 2026</p>
+          <h1 id="titulo">
+            <span class="line">Software Engineer</span>
+            <span class="line"><span class="underlined">Senior<svg class="scribble" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></span> en 2027</span>
+          </h1>
+          <p class="thesis">Ya no necesitas escribir cada línea, pero sí necesitas <strong class="hl">leerla, entenderla y responder por ella</strong>. En una empresa grande tienes que tener el control de lo que haces y saber por qué lo haces.</p>
+          <p class="thesis">Todo lo que necesitas saber para entrar a trabajar como ingeniero de software, y crecer hasta senior, cuando la mayor parte del código ya la escribe la IA.</p>
+          <div class="cta-row">
+            <a class="btn-hand" href="leccion.html">Empezar a leer
+              <svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 12 C 14 9, 26 13, 40 11"/><path d="M31 4 L41 11 L31 18"/></svg>
+            </a>
+            <a class="link-hand" href="https://github.com/freddysae0/senior-engineer-playbook-2027">Ver en GitHub</a>
+          </div>
+        </div>
+
+        <aside class="cover__aside" aria-label="La tesis en cuatro puntos">
+          <div class="sticky taped cover__note">
+            <p class="note-text">Escribir una función de memoria ya no es lo difícil. Lo difícil es:</p>
+            <ol class="note-text">
+              <li>Saber <span class="hl hl--pink">qué</span> hay que construir.</li>
+              <li>Elegir <span class="hl hl--pink">cómo</span>.</li>
+              <li><span class="hl hl--pink">Leer</span> lo que se ha escrito.</li>
+              <li><span class="hl hl--pink">Responder</span> por ello.</li>
+            </ol>
+          </div>
+          <svg class="cover__arrow draw draw--late" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M14 6 C 6 40, 40 70, 104 62"/><path pathLength="1" d="M92 52 L105 62 L90 72"/></svg>
+          <p class="cover__arrow-label">Nadie va a aprobar tu PR porque "la IA dijo que funcionaba".</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pierde peso / gana peso -->
+    <section class="sheet" aria-labelledby="cambia">
+      <span class="margin-mark" aria-hidden="true">p. 2</span>
+      <h2 class="section-title" id="cambia">Lo que cambia y lo que no</h2>
+      <p class="section-lead">En 2026 la mayor parte del código nuevo la escribe un agente de IA. Eso no hace inútil al ingeniero; cambia dónde está su valor.</p>
+
+      <div class="ledger">
+        <div class="ledger__col ledger--lose">
+          <h3>Pierde peso</h3>
+          <ul>
+            <li>Recordar la sintaxis y las APIs de memoria</li>
+            <li>Escribir <em>boilerplate</em></li>
+            <li>Velocidad tecleando</li>
+            <li>Conocer un framework concreto</li>
+            <li>Trabajar solo en tu tarea</li>
+          </ul>
+        </div>
+        <div class="ledger__col ledger--gain">
+          <h3>Gana peso</h3>
+          <ul>
+            <li><span class="hl">Leer rápido código que no escribiste</span></li>
+            <li>Revisar, detectar errores sutiles y pedir cambios con argumentos</li>
+            <li>Partir un problema y escribir especificaciones claras</li>
+            <li>Conocer los patrones que hay debajo de todos los frameworks</li>
+            <li>Comunicar decisiones por escrito (design docs, ADRs, PRs)</li>
+            <li>Saber verificar: tests, observabilidad, depuración en producción</li>
+            <li>Seguridad: lo que un agente puede romper o filtrar</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="ledger__footnote">Lo que <strong>no</strong> cambia: los fundamentos. Un agente que no sabe por qué una consulta en bucle es lenta te escribirá un N+1, y si tú tampoco lo sabes, lo aprobarás.</p>
+    </section>
+
+    <!-- Capítulos -->
+    <section class="sheet" id="capitulos" aria-labelledby="capitulos-titulo">
+      <span class="margin-mark" aria-hidden="true">p. 3</span>
+      <h2 class="section-title" id="capitulos-titulo">Índice: 11 capítulos</h2>
+      <p class="section-lead">No lo leas de corrido. Empieza por la ruta de estudio y salta a lo que te falte.</p>
+
+      <ol class="toc">
+        <li>
+          <span class="toc__num" aria-hidden="true">00</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/00-mentalidad"><span class="sr-only">00 · </span>Mentalidad</a></h3>
+            <p class="toc__desc">La tesis del playbook, qué pierde y qué gana peso, y la ruta de estudio.</p>
+          </div>
+        </li>
+        <li class="toc--central">
+          <svg class="scribble toc__ring" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M14 7 C 120 2, 280 4, 393 6 C 398 36, 397 66, 392 95 C 260 99, 120 97, 6 93 C 2 62, 3 32, 9 3 L 40 5"/></svg>
+          <span class="toc__num" aria-hidden="true">01</span>
+          <div>
+            <h3 class="toc__title"><a href="leccion.html"><span class="sr-only">01 · </span>Leer código</a> <span class="toc__badge">el capítulo central</span></h3>
+            <p class="toc__desc">Método para entrar en un repo desconocido, herramientas (LSP, ripgrep, debugger), arqueología con git, code review, leer código generado por IA, leer tipos, leer otros lenguajes e infraestructura, y las entrevistas de lectura de código (review contra design doc, Bug Squash).</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">02</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/02-fundamentos"><span class="sr-only">02 · </span>Fundamentos</a></h3>
+            <p class="toc__desc">Complejidad, estructuras de datos, algoritmos, cómo funciona un ordenador, concurrencia, redes, representación de datos, Git por dentro, paradigmas, y el estado de las entrevistas algorítmicas en 2026.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">03</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/03-backend"><span class="sr-only">03 · </span>Backend</a></h3>
+            <p class="toc__desc">El viaje de una petición, HTTP, diseño de APIs, autenticación y autorización, datos sensibles y RGPD, webhooks y pagos, colas y cron, bases de datos (índices, transacciones, N+1, migraciones), caché, escalado y robustez.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">04</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/04-arquitectura"><span class="sr-only">04 · </span>Arquitectura</a></h3>
+            <p class="toc__desc">Principios (SOLID, acoplamiento, Ley de Conway), patrones de diseño, estilos (capas, hexagonal, clean, monolito modular, microservicios, event-driven, CQRS, event sourcing...), patrones distribuidos, anti-patrones, ADRs y C4, y cómo identificar la arquitectura de un repo en 15 minutos.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">05</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/05-metodologias"><span class="sr-only">05 · </span>Metodologías</a></h3>
+            <p class="toc__desc">DDD, TDD, BDD, Spec-Driven Development, Observability/Outcome-Driven Development, Eval-Driven Development, API-first, Agile, Scrum, Kanban, Shape Up, DORA, trunk-based development y prácticas de equipo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">06</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/06-system-design"><span class="sr-only">06 · </span>System design</a></h3>
+            <p class="toc__desc">El framework de la entrevista, bloques de construcción, datos distribuidos (replicación, sharding, CAP), fiabilidad, sistemas en tiempo real con estado, diez problemas clásicos y diseño con LLMs.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">07</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/07-frontend-y-design-systems"><span class="sr-only">07 · </span>Frontend y design systems</a></h3>
+            <p class="toc__desc">Qué es un design system, design tokens a fondo (especificación DTCG, theming, pipeline Figma → código), componentes, accesibilidad, design-to-code con IA, y el frontend que necesitas para leer código: navegador, renderizado, frameworks, CSS y rendimiento.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">08</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/08-ingenieria-con-ia"><span class="sr-only">08 · </span>Ingeniería con IA</a></h3>
+            <p class="toc__desc">Niveles de uso y herramientas, context engineering, flujo de trabajo con agentes, verificar su trabajo, seguridad, qué dice la evidencia sobre productividad, construir productos con LLMs y cómo cambian las entrevistas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">09</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/09-calidad-operaciones-seguridad"><span class="sr-only">09 · </span>Calidad, operaciones y seguridad</a></h3>
+            <p class="toc__desc">Testing, CI/CD, despliegues, contenedores y Kubernetes, IaC y cloud, observabilidad, SRE e incidentes, depurar en producción, seguridad (OWASP, supply chain) y rendimiento.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num" aria-hidden="true">10</span>
+          <div>
+            <h3 class="toc__title"><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/tree/main/10-carrera-y-entrevistas"><span class="sr-only">10 · </span>Carrera y entrevistas</a></h3>
+            <p class="toc__desc">El proceso de entrevista en 2026, qué significa mid, senior y staff, behavioral, comunicar en la entrevista técnica, CV, negociación, los primeros 90 días, el trabajo diario de un senior y el mercado laboral.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Rutas -->
+    <section class="sheet" id="rutas" aria-labelledby="rutas-titulo">
+      <span class="margin-mark" aria-hidden="true">p. 4</span>
+      <h2 class="section-title" id="rutas-titulo">Elige tu ruta de estudio</h2>
+      <p class="section-lead">El playbook tiene más de 570 temas. No hace falta leerlos todos ni en orden. Elige la ruta que encaje con tu punto de partida y tu objetivo.</p>
+
+      <ul class="routes">
+        <li class="route">
+          <span class="clip" aria-hidden="true"></span>
+          <div class="route__head">
+            <span class="route__letter" aria-hidden="true">A</span>
+            <h3><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/blob/main/00-mentalidad/01-ruta-de-estudio.md#ruta-a-de-cero-a-tu-primer-trabajo-16-semanas"><span class="sr-only">Ruta A: </span>De cero a tu primer trabajo</a></h3>
+          </div>
+          <p class="route__meta">16 semanas · Junior o vienes de un bootcamp</p>
+          <p>Empieza por fundamentos y leer código. Complejidad y algoritmos escritos a mano, terminal y Git, el método de 90 minutos, backend, testing, code review y trabajar con agentes, hasta preparar entrevistas.</p>
+        </li>
+        <li class="route">
+          <span class="clip" aria-hidden="true"></span>
+          <div class="route__head">
+            <span class="route__letter" aria-hidden="true">B</span>
+            <h3><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/blob/main/00-mentalidad/01-ruta-de-estudio.md#ruta-b-de-mid-a-senior-12-semanas"><span class="sr-only">Ruta B: </span>De mid a senior</a></h3>
+          </div>
+          <p class="route__meta">12 semanas · Mid con 2-5 años</p>
+          <p>El salto a senior no es saber más sintaxis: es <span class="hl">decidir, justificar y hacer que otros trabajen mejor</span>. Arquitectura, metodologías, system design, observabilidad, seguridad y documentar con ADRs.</p>
+        </li>
+        <li class="route">
+          <span class="clip" aria-hidden="true"></span>
+          <div class="route__head">
+            <span class="route__letter" aria-hidden="true">C</span>
+            <h3><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/blob/main/00-mentalidad/01-ruta-de-estudio.md#ruta-c-entrevista-en-4-semanas"><span class="sr-only">Ruta C: </span>Entrevista en 4 semanas</a></h3>
+          </div>
+          <p class="route__meta">4 semanas · Tienes una entrevista pronto</p>
+          <p>Formato del proceso y behavioral, rondas de leer código (review contra design doc, Bug Squash), backend y system design en voz alta, y al final algoritmos, rondas con IA y negociación.</p>
+        </li>
+        <li class="route">
+          <span class="clip" aria-hidden="true"></span>
+          <div class="route__head">
+            <span class="route__letter" aria-hidden="true">D</span>
+            <h3><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/blob/main/00-mentalidad/01-ruta-de-estudio.md#ruta-d-acabas-de-entrar-en-una-empresa"><span class="sr-only">Ruta D: </span>Recién llegado a una empresa</a></h3>
+          </div>
+          <p class="route__meta">4 semanas · Acabas de entrar en una empresa grande</p>
+          <p>Primeros 90 días y el método para entrar en un repo, arquitectura y arqueología con git, observabilidad antes de tu primera guardia, y code review adaptado a las normas del equipo.</p>
+        </li>
+      </ul>
+
+      <p class="routes__rule">Cada semana supone unas 8-10 horas. La regla de las rutas: <strong class="hl hl--green">la mitad del tiempo, teoría; la otra mitad, leer un repositorio real</strong> con lo que acabas de estudiar en la cabeza.</p>
+    </section>
+
+    <!-- Formato de cada tema -->
+    <section class="sheet" aria-labelledby="formato">
+      <span class="margin-mark" aria-hidden="true">p. 5</span>
+      <h2 class="section-title" id="formato">Cómo está escrito cada tema</h2>
+      <p class="section-lead">Todos los temas siguen el mismo formato, para que puedas leer en diagonal.</p>
+
+      <div class="anatomy">
+        <div class="anatomy__page">
+          <ol>
+            <li><div><strong>Qué es</strong><span>La definición en pocas frases.</span></div></li>
+            <li><div><strong>Por qué importa</strong><span>Cuándo aparece en el trabajo y qué decisión te permite tomar.</span></div></li>
+            <li><div><strong>Cómo reconocerlo en el código</strong><span>Las señales que ves al leer un repositorio.</span></div></li>
+            <li><div><strong class="hl">Lo que te preguntan</strong><span>Preguntas típicas de entrevista y la idea de la respuesta.</span></div></li>
+            <li><div><strong>Dónde estudiarlo</strong><span>Enlaces comprobados a documentación oficial, libros y cursos, marcados como gratis o de pago.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="anatomy__levels">
+          <h3>Cada tema lleva una etiqueta de nivel</h3>
+          <ul class="levels-list">
+            <li><span class="level level--junior">Junior</span> lo mínimo para entrar</li>
+            <li><span class="level level--mid">Mid</span> para trabajar solo</li>
+            <li><span class="level level--senior">Senior</span> para decidir y enseñar</li>
+          </ul>
+          <div class="sticky taped anatomy__tip">
+            <p class="note-text">Si solo tienes cinco minutos, lee "Qué es" y "Lo que te preguntan".</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diccionario -->
+    <section class="sheet" aria-labelledby="diccionario">
+      <span class="margin-mark" aria-hidden="true">p. 6</span>
+      <h2 class="section-title" id="diccionario">Diccionario A-Z</h2>
+      <div class="dictionary">
+        <ul class="az-tabs" aria-hidden="true">
+          <li>A</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li><li>G</li><li>H</li><li>I</li><li>J</li><li>K</li><li>L</li><li>M</li><li>N</li><li>O</li><li>P</li><li>Q</li><li>R</li><li>S</li><li>T</li><li>U</li><li>V</li><li>W</li><li>X</li><li>Y</li><li>Z</li>
+        </ul>
+        <p class="dictionary__quote">Si no entiendes una palabra, <span class="hl">búscala en el diccionario</span>.</p>
+        <dl>
+          <div>
+            <dt>Entrypoint</dt>
+            <dd>El punto donde el sistema empieza a ejecutar tu código: <code>main</code>, el arranque del servidor HTTP, las rutas, el consumidor de una cola, un comando de CLI o un job programado.</dd>
+          </div>
+          <div>
+            <dt>Hotspot</dt>
+            <dd>Archivo grande que además cambia mucho. Ahí vivirán los bugs y los conflictos.</dd>
+          </div>
+          <div>
+            <dt>Idempotencia</dt>
+            <dd>Que una operación ejecutada dos veces seguidas deje el sistema igual que si se hubiera ejecutado una.</dd>
+          </div>
+          <div>
+            <dt>N+1</dt>
+            <dd>Una consulta en bucle: una para la lista y otra por cada elemento. El error que un agente te escribe y tú apruebas si no lo conoces.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cifras -->
+    <section class="sheet" aria-labelledby="cifras">
+      <span class="margin-mark" aria-hidden="true">p. 7</span>
+      <h2 class="section-title" id="cifras">En cifras</h2>
+      <ul class="tally">
+        <li><span class="tally__num">11</span><span class="tally__label">capítulos, del 00 al 10</span></li>
+        <li><span class="tally__num">573</span><span class="tally__label">temas con el mismo formato</span></li>
+        <li><span class="tally__num tally__num--small">dic. 2026</span><span class="tally__label">enlaces comprobados uno a uno</span></li>
+      </ul>
+    </section>
+
+    <!-- Cierre -->
+    <section class="sheet" aria-labelledby="empezar">
+      <span class="margin-mark" aria-hidden="true">p. 8</span>
+      <div class="closing">
+        <div>
+          <h2 class="section-title" id="empezar">Por dónde empezar</h2>
+          <p class="closing__text">Lee 00 · Mentalidad (5 minutos), elige tu ruta y abre el capítulo <span class="circled">01<svg class="scribble" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M30 6 C 60 0, 96 10, 96 30 C 96 52, 60 58, 40 56 C 14 54, 3 42, 5 28 C 7 14, 24 6, 46 5"/></svg></span>.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn-hand" href="leccion.html">Empezar a leer
+            <svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 12 C 14 9, 26 13, 40 11"/><path d="M31 4 L41 11 L31 18"/></svg>
+          </a>
+          <a class="link-hand" href="https://github.com/freddysae0/senior-engineer-playbook-2027">Ver en GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Playbook: Software Engineer Senior en 2027. Actualizado a diciembre de 2026.</p>
+      <ul>
+        <li><a href="leccion.html">Empezar a leer</a></li>
+        <li><a href="https://github.com/freddysae0/senior-engineer-playbook-2027">GitHub</a></li>
+        <li><a href="https://github.com/freddysae0/senior-engineer-playbook-2027/blob/main/CONTRIBUTING.md">Contribuir</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

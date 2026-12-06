@@ -4,6 +4,8 @@
 
 *n capas* → [Arquitectura en capas](A.md#arquitectura-en-capas)
 
+*N+1* → [Consulta N+1](C.md#consulta-n1)
+
 ### N+1 (redundancia)
 
 También: N+2, N+1 por zona
@@ -140,7 +142,7 @@ Tipo de TypeScript que no tiene ningún valor posible. Se usa para comprobar exh
 
 Aparece en: [01 · Leer tipos (con TypeScript como ejemplo)](../01-leer-codigo/06-leer-tipos-typescript.md), [01 · Aprender a leer código](../01-leer-codigo/README.md)
 
-*new Function* → [eval](E.md#eval)
+*new Function* → [Eval](E.md#eval)
 
 ### News feed
 
@@ -639,6 +641,8 @@ También: .tool-versions
 Archivos que fijan la versión del runtime de un proyecto: `.nvmrc` la de Node (para nvm) y `.tool-versions` la de varias herramientas (para asdf o mise).
 
 Aparece en: [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md)
+
+*NX* → [SET NX EX](S.md#set-nx-ex)
 
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)

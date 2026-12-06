@@ -50,6 +50,20 @@ Cada tema lleva una etiqueta de nivel: `Junior` (lo mínimo para entrar), `Mid` 
 - Los formatos de entrevista de empresas concretas vienen, salvo que se diga lo contrario, de relatos de candidatos y webs de preparación, no de anuncios oficiales. El texto lo indica en cada caso.
 - Las cifras de estudios (productividad con IA, código vulnerable, mercado laboral) llevan su fuente y sus límites. Muchas cambian cada pocos meses.
 
+## La web
+
+Todo el playbook se puede leer también como web, con aspecto de cuaderno de apuntes. Se genera a partir de estos mismos archivos markdown, así que cualquier cambio aquí se publica solo.
+
+Para verla en local:
+
+```bash
+pip install -r site/requirements.txt
+python site/build.py          # genera la web en _site/
+python -m http.server -d _site 8000
+```
+
+El diccionario se regenera con `python tools/diccionario/generar.py` a partir de las entradas de `tools/diccionario/entradas/`.
+
 ## Contribuir
 
 Las reglas de estilo están en [CONTRIBUTING.md](CONTRIBUTING.md). Las correcciones y los enlaces nuevos son bienvenidos por pull request.

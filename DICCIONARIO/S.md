@@ -2,11 +2,13 @@
 
 [Índice](README.md) · [0-9](0-9.md) · [A](A.md) · [B](B.md) · [C](C.md) · [D](D.md) · [E](E.md) · [F](F.md) · [G](G.md) · [H](H.md) · [I](I.md) · [J](J.md) · [K](K.md) · [L](L.md) · [M](M.md) · [N](N.md) · [O](O.md) · [P](P.md) · [Q](Q.md) · [R](R.md) · [S](S.md) · [T](T.md) · [U](U.md) · [V](V.md) · [W](W.md) · [X](X.md) · [Y](Y.md) · [Z](Z.md)
 
+*-S* → [git log](G.md#git-log)
+
 *s-maxage* → [Cache-Control](C.md#cache-control)
 
 ### S3
 
-*Simple Storage Service* · También: Amazon S3, almacenamiento de objetos, blob storage, Cloud Storage, bucket
+*Simple Storage Service* · También: Amazon S3, blob storage, object storage, Cloud Storage, bucket
 
 Almacenamiento de ficheros (objetos) por clave a través de una API HTTP: barato, casi ilimitado y muy duradero, pero con latencia de decenas de ms y sin modificar objetos por partes. Ejemplos: S3, R2, MinIO.
 
@@ -60,7 +62,13 @@ Momento en que una empresa empieza a cotizar en bolsa. Es una de las formas de q
 
 Aparece en: [10 · Negociar la oferta](../10-carrera-y-entrevistas/06-negociacion-de-oferta.md)
 
-*salida estándar* → [Flujos estándar](F.md#flujos-estándar)
+### Salida estándar
+
+También: stdout
+
+Salida estándar de un proceso. La Twelve-Factor App recomienda que la aplicación escriba sus logs ahí y que la plataforma los recoja.
+
+Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [09 · Observabilidad](../09-calidad-operaciones-seguridad/06-observabilidad.md)
 
 *saludo* → [Handshake](H.md#handshake)
 
@@ -260,7 +268,7 @@ Primera llamada corta (20-30 minutos) con el recruiter para filtrar candidatos. 
 
 Aparece en: [10 · El proceso de entrevista en 2026](../10-carrera-y-entrevistas/01-proceso-de-entrevista.md), [10 · Negociar la oferta](../10-carrera-y-entrevistas/06-negociacion-de-oferta.md), [10 · El mercado laboral de 2026 con IA](../10-carrera-y-entrevistas/09-mercado-laboral-2026.md)
 
-*<script defer>* → [defer](D.md#defer)
+*`<script defer>`* → [defer](D.md#defer)
 
 *script injection* → [Inyección de expresiones](I.md#inyección-de-expresiones)
 
@@ -272,7 +280,7 @@ Pequeño programa en Lua que Redis ejecuta de forma atómica. Se usa para lógic
 
 Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md)
 
-*<script setup>* → [Vue](V.md#vue)
+*`<script setup>`* → [Vue](V.md#vue)
 
 *scripts* → [package.json](P.md#packagejson)
 
@@ -326,6 +334,8 @@ Aparece en: [02 · Concurrencia](../02-fundamentos/05-concurrencia.md), [04 · P
 
 *SDL* → [GraphQL](G.md#graphql)
 
+*seam* → [Costura](C.md#costura)
+
 *seams* → [Costura](C.md#costura)
 
 *search params* → [Estado en la URL](E.md#estado-en-la-url)
@@ -349,6 +359,8 @@ Recurso de Kubernetes para datos sensibles (contraseñas, tokens). Ojo: por defe
 Aparece en: [09 · Contenedores y orquestación](../09-calidad-operaciones-seguridad/04-contenedores-y-kubernetes.md), [09 · Seguridad](../09-calidad-operaciones-seguridad/09-seguridad.md)
 
 *Secret Manager* → [Gestor de secretos](G.md#gestor-de-secretos)
+
+*secret scanning* → [Escaneo de secretos](E.md#escaneo-de-secretos)
 
 ### Secreto
 
@@ -546,8 +558,6 @@ Valor inicial de un generador de números aleatorios. Con la misma semilla se ob
 
 Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md)
 
-*SemVer* → [Versionado semántico](V.md#versionado-semántico)
-
 ### Señal
 
 También: signal, SIGTERM, SIGKILL, kill, señales, signals, signal(), reactividad de grano fino
@@ -672,7 +682,7 @@ Tipo de base de datos optimizada para valores con marca de tiempo (métricas, se
 
 Aparece en: [03 · Bases de datos](../03-backend/08-bases-de-datos.md), [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md)
 
-*server* → [location](L.md#location)
+*server* → [Location](L.md#location)
 
 *Server Components* → [RSC](R.md#rsc)
 
@@ -884,11 +894,13 @@ Biblioteca de iconos de Apple diseñada para combinar con su tipografía San Fra
 
 Aparece en: [07 · Design systems públicos de referencia](../07-frontend-y-design-systems/07-design-systems-de-referencia.md)
 
+*sg* → [ast-grep](A.md#ast-grep)
+
 *sgconfig.yml* → [ast-grep](A.md#ast-grep)
 
 ### SHA
 
-*Secure Hash Algorithm* · También: hash, <sha>
+*Secure Hash Algorithm* · También: hash, `<sha>`
 
 Identificador único de un commit (o de otro objeto en git), una cadena hexadecimal larga como `a1b2c3...`. También se usa para fijar una GitHub Action a una versión exacta.
 
@@ -960,7 +972,7 @@ Aparece en: [09 · CI/CD](../09-calidad-operaciones-seguridad/02-ci-cd.md)
 
 ### Sharding
 
-También: shard, particionado, shards, partición, particionar, particiones, partitioning
+También: shard, shards, partición, particionar, particiones, partitioning
 
 Dividir los datos en trozos (shards o particiones) repartidos entre nodos, para que ninguno tenga que guardar o servir todo. Permite escalar escrituras y almacenamiento, pero complica consultas y transacciones entre particiones.
 
@@ -990,7 +1002,7 @@ Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md)
 
 ### Shell
 
-También: consola, línea de comandos, bash, zsh, fish, PowerShell, intérprete de comandos
+También: consola, línea de comandos, terminal, bash, zsh, fish, PowerShell, intérprete de comandos
 
 Programa que interpreta los comandos que escribes en la terminal: lanza programas, los conecta con tuberías, redirige a ficheros y expande variables. Ejemplos: bash, zsh, fish, PowerShell.
 
@@ -1220,7 +1232,7 @@ Aparece en: [09 · Rendimiento](../09-calidad-operaciones-seguridad/10-rendimien
 
 ### Skill
 
-También: Agent Skills
+También: skills, Agent Skills
 
 Carpeta con un SKILL.md (nombre, descripción e instrucciones) y, opcionalmente, scripts. El agente solo ve la descripción hasta que la tarea la necesita y entonces carga el resto. Agent Skills es su formato abierto.
 
@@ -1558,21 +1570,9 @@ Aparece en: [06 · Bloques de construcción](../06-system-design/02-bloques-de-c
 
 *SPDX* → [CycloneDX](C.md#cyclonedx)
 
-### Spec
+*spec* → [Especificación](E.md#especificación)
 
-También: especificar, especificación para agentes, specs
-
-Descripción escrita y precisa de lo que hay que construir. Un agente de IA ejecuta muy bien una especificación, también una mala, así que la calidad de la spec importa más que nunca.
-
-Aparece en: [00 · Mentalidad: programar sin teclear](../00-mentalidad/README.md), [01 · Entrar en un repositorio desconocido](../01-leer-codigo/01-entrar-en-un-repo-desconocido.md), [01 · Herramientas para leer código](../01-leer-codigo/02-herramientas-de-lectura.md), [01 · Entrevistas basadas en leer código](../01-leer-codigo/10-entrevistas-de-lectura-de-codigo.md)
-
-### Spec Kit
-
-También: spec-kit
-
-Toolkit open source de GitHub (2025) para SDD. Su CLI `specify` prepara el repo con plantillas y comandos para unos cuarenta agentes: constitución, specify, plan, tasks, implement y converge.
-
-Aparece en: [05 · Spec-Driven Development (SDD)](../05-metodologias/04-spec-driven-development.md), [05 · Modos de desarrollo y metodologías](../05-metodologias/README.md), [08 · Flujo de trabajo serio con agentes](../08-ingenieria-con-ia/03-flujo-de-trabajo.md)
+*Spec Kit* → [GitHub Spec Kit](G.md#github-spec-kit)
 
 ### Spec-anchored
 
@@ -1600,6 +1600,8 @@ Nivel de SDD en el que escribes la spec antes de la tarea y, al terminar, se olv
 
 Aparece en: [05 · Spec-Driven Development (SDD)](../05-metodologias/04-spec-driven-development.md), [05 · Modos de desarrollo y metodologías](../05-metodologias/README.md), [08 · Flujo de trabajo serio con agentes](../08-ingenieria-con-ia/03-flujo-de-trabajo.md)
 
+*spec-kit* → [GitHub Spec Kit](G.md#github-spec-kit)
+
 ### SpecFlow
 
 Antigua herramienta de BDD para .NET, ya sin mantenimiento; su sucesora es Reqnroll.
@@ -1625,6 +1627,8 @@ También: specify CLI
 La herramienta de línea de comandos de GitHub Spec Kit que instala plantillas, scripts y slash commands en el repo.
 
 Aparece en: [05 · Spec-Driven Development (SDD)](../05-metodologias/04-spec-driven-development.md)
+
+*specs* → [Especificación](E.md#especificación)
 
 ### Speculative Generality
 
@@ -1684,7 +1688,7 @@ Aparece en: [01 · Code smells y refactoring como vocabulario](../01-leer-codigo
 
 ### Spring Boot
 
-También: @SpringBootApplication, Spring, @RestController, @GetMapping, Spring Framework
+También: @SpringBootApplication, @RestController, @GetMapping, Spring Framework
 
 Framework de Java estándar en grandes empresas, con anotaciones, inyección de dependencias, Spring Data y Spring Security. Spring Boot 4 salió en noviembre de 2025.
 
@@ -1764,6 +1768,8 @@ Doble de test que registra cómo se le llamó (argumentos, número de veces) par
 
 Aparece en: [05 · Test-Driven Development (TDD)](../05-metodologias/02-tdd.md), [09 · Testing](../09-calidad-operaciones-seguridad/01-testing.md), [09 · Rendimiento](../09-calidad-operaciones-seguridad/10-rendimiento.md), [09 · Calidad, operaciones y seguridad](../09-calidad-operaciones-seguridad/README.md)
 
+*SQL* → [Base de datos relacional](B.md#base-de-datos-relacional)
+
 *SQL distribuido* → [NewSQL](N.md#newsql)
 
 *SQL injection* → [Inyección SQL](I.md#inyección-sql)
@@ -1786,7 +1792,7 @@ Aparece en: [01 · Leer lo que no es código de aplicación](../01-leer-codigo/0
 
 ### SQS
 
-*Simple Queue Service* · También: Amazon SQS
+*Simple Queue Service*
 
 Servicio de colas gestionado de AWS. La versión estándar entrega at-least-once sin orden estricto; la FIFO garantiza orden por grupo y deduplica en una ventana de 5 minutos.
 
@@ -2082,8 +2088,6 @@ Aparece en: [03 · Stateless, stateful y escalado horizontal](../03-backend/10-s
 
 ### Stateless
 
-También: sin estado
-
 Servicio que no guarda nada propio entre una petición y la siguiente; el estado vive en una base de datos, caché o token. Cualquier instancia puede atender cualquier petición, lo que facilita escalar en horizontal.
 
 Aparece en: [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [03 · Stateless, stateful y escalado horizontal](../03-backend/10-stateless-y-escalado.md), [03 · Backend: todo lo que te preguntan](../03-backend/README.md), [06 · Bloques de construcción](../06-system-design/02-bloques-de-construccion.md)
@@ -2102,11 +2106,7 @@ Aparece en: [03 · Diseño de APIs](../03-backend/03-diseno-de-apis.md), [03 · 
 
 *stdin* → [Flujos estándar](F.md#flujos-estándar)
 
-### stdout
-
-Salida estándar de un proceso. La Twelve-Factor App recomienda que la aplicación escriba sus logs ahí y que la plataforma los recoja.
-
-Aparece en: [03 · Robustez: validación, errores, logs y límites](../03-backend/11-robustez.md), [09 · Observabilidad](../09-calidad-operaciones-seguridad/06-observabilidad.md)
+*stdout* → [Flujos estándar](F.md#flujos-estándar)
 
 ### Steering
 
@@ -2200,7 +2200,7 @@ Herramienta de Linux que muestra en vivo las syscalls que hace un proceso. Útil
 
 Aparece en: [02 · Cómo funciona un ordenador](../02-fundamentos/04-como-funciona-un-ordenador.md)
 
-### Strangler fig
+### Strangler Fig
 
 También: Strangler Fig Application, patrón estrangulador, higuera estranguladora, strangler
 
@@ -2526,7 +2526,7 @@ Aparece en: [05 · Domain-Driven Design (DDD)](../05-metodologias/01-ddd.md), [0
 
 ### Suspense
 
-También: <Suspense>
+También: `<Suspense>`
 
 Componente de React que muestra un contenido de reserva (`fallback`) mientras una parte del árbol espera datos o código. Es la base del streaming.
 
@@ -2634,7 +2634,7 @@ Aparece en: [02 · Cómo funciona un ordenador](../02-fundamentos/04-como-funcio
 
 ### System design
 
-También: diseño de sistemas, entrevista de system design
+También: entrevista de system design
 
 Entrevista de 45-60 minutos en la que diseñas un sistema a partir de un enunciado abierto (p. ej. un acortador de URLs): requisitos, estimaciones, API, datos, componentes, cuellos de botella y trade-offs. Es la ronda que más pesa para el nivel.
 
