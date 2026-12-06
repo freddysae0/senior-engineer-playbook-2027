@@ -3,6 +3,17 @@
    Los tokens viven en cuaderno.css; aquí solo se reutilizan.
    ========================================================================== */
 
+/* Zoom progresivo en pantallas grandes: el tamaño base crece desde 16px a 1440px de ancho
+   hasta 24px a 2400px. Como todo el diseño va en rem, la página escala entera. */
+:root {
+  --page-max: 75rem;
+  --grid-size: 1.5rem;
+}
+
+html {
+  font-size: clamp(1rem, 0.25rem + 0.8333vw, 1.5rem);
+}
+
 /* Tema (### en el markdown): título a mano con su etiqueta de nivel */
 .lesson h3 {
   font-family: var(--f-hand);
