@@ -1,0 +1,362 @@
+[
+  {
+    "id": "py-01",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Etiquetas por defecto",
+    "pregunta": "¿Qué imprime este código?",
+    "codigo": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\n\nurgent = add_tag(\"urgente\")\ninvoice = add_tag(\"factura\")\nprint(urgent, invoice, urgent is invoice)",
+    "opciones": [
+      "['urgente'] ['factura'] False",
+      "['urgente'] ['urgente', 'factura'] False",
+      "['urgente', 'factura'] ['urgente', 'factura'] True",
+      "['urgente', 'factura'] ['urgente', 'factura'] False"
+    ],
+    "correcta": 2,
+    "explicacion": "El valor por defecto `[]` se crea una sola vez, al definir la función, y todas las llamadas sin `tags` comparten esa misma lista. Por eso ambas variables apuntan al mismo objeto. Se arregla con `tags=None` y creando la lista dentro.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "py-02",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Handlers de eventos",
+    "pregunta": "¿Qué imprime este código? (cada línea separada por « / »)",
+    "codigo": "handlers = {}\n\nfor event in [\"created\", \"paid\", \"shipped\"]:\n    handlers[event] = lambda order_id: f\"{event}:{order_id}\"\n\nprint(handlers[\"created\"](42))\nprint(handlers[\"paid\"](42))",
+    "opciones": [
+      "shipped:42 / shipped:42",
+      "created:42 / paid:42",
+      "NameError: name 'event' is not defined",
+      "event:42 / event:42"
+    ],
+    "correcta": 0,
+    "explicacion": "La lambda captura la variable `event`, no su valor en cada vuelta; cuando se llama, el bucle ya terminó y `event` vale \"shipped\". Se arregla fijando el valor: `lambda order_id, event=event: ...`.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "py-03",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Configuración copiada a medias",
+    "pregunta": "¿Qué imprime este código?",
+    "codigo": "import copy\n\nDEFAULT_CONFIG = {\"retries\": 3, \"hosts\": [\"db1\"]}\n\n\ndef make_config(extra_host):\n    cfg = copy.copy(DEFAULT_CONFIG)\n    cfg[\"retries\"] = 5\n    cfg[\"hosts\"].append(extra_host)\n    return cfg\n\n\neu = make_config(\"db-eu\")\nus = make_config(\"db-us\")\nprint(DEFAULT_CONFIG)",
+    "opciones": [
+      "{'retries': 3, 'hosts': ['db1']}",
+      "{'retries': 5, 'hosts': ['db1', 'db-eu', 'db-us']}",
+      "{'retries': 3, 'hosts': ['db1', 'db-us']}",
+      "{'retries': 3, 'hosts': ['db1', 'db-eu', 'db-us']}"
+    ],
+    "correcta": 3,
+    "explicacion": "`copy.copy` hace una copia superficial: el dict es nuevo (reasignar `retries` no afecta al original), pero la lista `hosts` es la misma en todos. Cada llamada añade un host a la configuración global; hacía falta `copy.deepcopy`.",
+    "tema": "01-leer-codigo/04-code-review.md"
+  },
+  {
+    "id": "py-04",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Total del carrito",
+    "pregunta": "¿Qué imprime este código?",
+    "codigo": "cart = [(\"cafe\", 0.10), (\"azucar\", 0.20)]\n\ntotal = sum(price for _, price in cart)\n\nif total == 0.30:\n    print(\"total ok\")\nelse:\n    print(f\"descuadre: {total}\")",
+    "opciones": [
+      "total ok",
+      "descuadre: 0.30000000000000004",
+      "descuadre: 0.3",
+      "descuadre: 0.29999999999999999"
+    ],
+    "correcta": 1,
+    "explicacion": "0.1 y 0.2 no tienen representación exacta en binario (IEEE 754), así que la suma da 0.30000000000000004 y `==` falla. Para dinero se usan céntimos enteros o `Decimal`, y para floats se compara con tolerancia (`math.isclose`).",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "py-05",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Usuarios activos",
+    "pregunta": "¿Qué imprime este código? (cada línea separada por « / »)",
+    "codigo": "def active_ids(rows):\n    for row in rows:\n        if row[\"active\"]:\n            yield row[\"id\"]\n\n\nrows = [{\"id\": 1, \"active\": True}, {\"id\": 2, \"active\": True}, {\"id\": 3, \"active\": False}]\nids = active_ids(rows)\n\nprint(len(list(ids)))\nprint(2 in ids)\nprint(sum(ids))",
+    "opciones": [
+      "2 / True / 3",
+      "3 / False / 0",
+      "2 / False / 0",
+      "2 / True / 0"
+    ],
+    "correcta": 2,
+    "explicacion": "Un generador solo se puede recorrer una vez: `list(ids)` lo agota, así que después `2 in ids` no encuentra nada y `sum` suma una secuencia vacía. Si necesitas recorrerlo varias veces, guárdalo antes en una lista.",
+    "tema": ""
+  },
+  {
+    "id": "py-06",
+    "lang": "Python",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Timeout por configuración",
+    "pregunta": "¿Qué imprime este código? (cada línea separada por « / »)",
+    "codigo": "def get_timeout(config):\n    return config.get(\"timeout\") or 30\n\n\nprint(get_timeout({\"timeout\": 0}))\nprint(get_timeout({}))\nprint(get_timeout({\"timeout\": 5}))",
+    "opciones": [
+      "0 / 30 / 5",
+      "0 / None / 5",
+      "30 / None / 5",
+      "30 / 30 / 5"
+    ],
+    "correcta": 3,
+    "explicacion": "`or` devuelve el segundo valor cuando el primero es falsy, y 0 es falsy igual que None. Quien configura `timeout: 0` recibe 30 sin enterarse. Para distinguir \"no está\" de \"vale 0\" usa `config.get(\"timeout\", 30)` o compara con `is None`.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "py-07",
+    "lang": "Python",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Pedidos pagados y clientes",
+    "pregunta": "Este endpoint con SQLAlchemy va bien en local y tarda segundos en producción con 2.000 pedidos pagados. ¿Por qué?",
+    "codigo": "@app.get(\"/orders\")\ndef list_paid_orders(session: Session = Depends(get_session)):\n    orders = session.query(Order).filter(Order.status == \"paid\").all()\n    return [\n        {\n            \"id\": o.id,\n            \"customer\": o.customer.name,\n            \"items\": len(o.items),\n            \"total\": o.total_cents,\n        }\n        for o in orders\n    ]",
+    "opciones": [
+      "N+1: `o.customer` y `o.items` se cargan bajo demanda, dos consultas extra por cada pedido",
+      "`len(o.items)` recorre la lista entera y hace el endpoint cuadrático",
+      "El filtro por status se aplica en Python después de traer toda la tabla",
+      "Construir diccionarios en una list comprehension es lento con miles de filas"
+    ],
+    "correcta": 0,
+    "explicacion": "Las relaciones son lazy por defecto: la consulta inicial trae los pedidos y luego cada acceso a `customer` e `items` lanza otra consulta, unas 4.001 en total. Se arregla con `options(joinedload(Order.customer), selectinload(Order.items))`. El filtro sí va en el SQL.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "py-08",
+    "lang": "Python",
+    "tipo": "rendimiento",
+    "nivel": "Junior",
+    "titulo": "Importar suscriptores",
+    "pregunta": "Con 200.000 usuarios y un CSV de 100.000 filas, esta importación tarda horas. ¿Qué la hace lenta?",
+    "codigo": "def import_newsletter(csv_rows, db):\n    existing = [row.email for row in db.query(User.email).all()]\n    new_subscribers = []\n    for row in csv_rows:\n        email = row[\"email\"].strip().lower()\n        if email not in existing:\n            new_subscribers.append(email)\n    return new_subscribers",
+    "opciones": [
+      "Normalizar cada email con `strip().lower()` en el bucle",
+      "`in` sobre una lista es lineal: unos 100.000 × 200.000 comparaciones; con un set sería O(1)",
+      "Hace una consulta a la base de datos por cada fila del CSV",
+      "`append` copia la lista entera en cada iteración"
+    ],
+    "correcta": 1,
+    "explicacion": "Buscar en una lista recorre todos sus elementos, así que el bucle es O(n·m). Con `existing = {...}` (un set) cada búsqueda es O(1) de media y la importación baja a segundos. La consulta se hace una sola vez, fuera del bucle.",
+    "tema": "02-fundamentos/01-complejidad-y-estructuras-de-datos.md"
+  },
+  {
+    "id": "py-09",
+    "lang": "Python",
+    "tipo": "rendimiento",
+    "nivel": "Senior",
+    "titulo": "Exportar eventos a CSV",
+    "pregunta": "Con 20 millones de eventos este job de Django muere por falta de memoria. ¿Por qué, si escribe fila a fila?",
+    "codigo": "import csv\n\n\ndef export_events(year, out_file):\n    writer = csv.writer(out_file)\n    events = Event.objects.filter(created_at__year=year).order_by(\"id\")\n    for event in events:\n        writer.writerow([event.id, event.kind, event.user_id, event.payload])\n    return out_file",
+    "opciones": [
+      "`csv.writer` guarda todas las filas en memoria hasta cerrar el fichero",
+      "`order_by(\"id\")` obliga a Python a ordenar los 20 millones de objetos",
+      "Es un N+1: cada `event.user_id` lanza una consulta para traer el usuario",
+      "Iterar el QuerySet lo evalúa entero y cachea todos los objetos; hace falta `.iterator()` o lotes"
+    ],
+    "correcta": 3,
+    "explicacion": "Al recorrer un QuerySet, Django trae todas las filas y guarda todas las instancias en su caché de resultados antes de que avance el bucle. `.iterator(chunk_size=...)` o paginar por id las procesa en streaming. `user_id` es la columna de la FK y no lanza consulta.",
+    "tema": "09-calidad-operaciones-seguridad/10-rendimiento.md"
+  },
+  {
+    "id": "py-10",
+    "lang": "Python",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Token de restablecer contraseña",
+    "pregunta": "En CI (en UTC) los tests pasan, pero en el servidor de Madrid el enlace llega \"caducado\" nada más pedirlo. ¿Por qué?",
+    "codigo": "from datetime import datetime, timedelta\n\n\ndef create_reset_token(user):\n    return ResetToken(\n        user_id=user.id,\n        expires_at=datetime.utcnow() + timedelta(minutes=30),\n    )\n\n\ndef is_expired(token):\n    return datetime.now() > token.expires_at",
+    "opciones": [
+      "`timedelta(minutes=30)` se suma en segundos si no se indica la zona",
+      "`utcnow()` devuelve un datetime con zona y la comparación siempre da True",
+      "Crea la fecha en UTC y la compara con la hora local: en Madrid (UTC+1) el token nace caducado",
+      "Comparar datetimes con `>` solo compara la fecha, no la hora"
+    ],
+    "correcta": 2,
+    "explicacion": "Los dos datetimes son naive, así que Python los compara sin saber que uno es UTC y el otro hora local. En Madrid `now()` va una o dos horas por delante y supera los 30 minutos. Usa siempre `datetime.now(timezone.utc)` en ambos lados.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "py-11",
+    "lang": "Python",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Completar el pedido",
+    "pregunta": "La tarjeta de un cliente es rechazada y `gateway.charge` lanza una excepción. ¿Qué pasa con su pedido?",
+    "codigo": "def complete_order(order):\n    try:\n        payment = gateway.charge(order.total_cents, order.card_token)\n        order.payment_id = payment.id\n        warehouse.ship(order.id)\n    except Exception:\n        logger.info(\"order %s: problem\", order.id)\n\n    order.status = \"completed\"\n    order.save()\n    return order",
+    "opciones": [
+      "Queda \"completed\" sin cobro ni envío, y solo deja un log de nivel info sin el error",
+      "La excepción del gateway sube y el pedido conserva su estado anterior",
+      "Queda \"completed\" y el almacén lo envía igualmente",
+      "`order.save()` no se ejecuta porque el `except` termina la función"
+    ],
+    "correcta": 0,
+    "explicacion": "El `except Exception` se traga el error y la ejecución sigue: el pedido se guarda como completado aunque no se cobró ni se envió. Captura solo los errores que sabes manejar, registra la excepción (`logger.exception`) y no marques el estado final si falló un paso.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "py-12",
+    "lang": "Python",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Listado de productos paginado",
+    "pregunta": "El front pide `/products?page=1`, luego `?page=2`… ¿Qué ve el usuario?",
+    "codigo": "@app.get(\"/products\")\ndef list_products(page: int = 1, size: int = 20):\n    products = repo.list_sorted_by_name()\n    start = page * size\n    end = start + size\n    return {\"page\": page, \"items\": products[start:end]}",
+    "opciones": [
+      "La página 1 trae 21 productos porque el final del slice es inclusivo",
+      "Nunca ve los 20 primeros productos: `page=1` empieza en el índice 20",
+      "La última página lanza IndexError si no está completa",
+      "Todo correcto: el slicing de Python empieza a contar en 1"
+    ],
+    "correcta": 1,
+    "explicacion": "Las páginas empiezan en 1 pero el cálculo asume que empiezan en 0, así que la primera página se salta. Debe ser `start = (page - 1) * size`. El slice no es inclusivo y nunca lanza IndexError al pasarse.",
+    "tema": "03-backend/03-diseno-de-apis.md"
+  },
+  {
+    "id": "py-13",
+    "lang": "Python",
+    "tipo": "bug",
+    "nivel": "Senior",
+    "titulo": "Total de línea de factura",
+    "pregunta": "Este test de facturación falla. ¿Por qué?",
+    "codigo": "from decimal import Decimal\n\n\ndef line_total(unit_price: float, qty: int) -> Decimal:\n    return Decimal(unit_price) * qty\n\n\ndef test_line_total():\n    assert line_total(19.99, 3) == Decimal(\"59.97\")",
+    "opciones": [
+      "`Decimal * int` devuelve un float y se pierde precisión",
+      "`==` entre Decimals compara también el número de decimales",
+      "Decimal redondea por defecto a 2 decimales con redondeo bancario",
+      "`Decimal(19.99)` copia el error binario del float (19.98999…); hay que crearlo desde str"
+    ],
+    "correcta": 3,
+    "explicacion": "`Decimal(19.99)` convierte exactamente el float, que ya era 19.989999999999998…, y el resultado es 59.9699999…; `Decimal(\"19.99\") * 3` sí da 59.97. Usar Decimal no sirve de nada si el dinero ya entró como float: recíbelo como str o en céntimos.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "py-14",
+    "lang": "Python",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Buscador de usuarios",
+    "pregunta": "¿Cuál es el problema más grave de este endpoint?",
+    "codigo": "@app.get(\"/admin/users/search\")\ndef search_users(q: str, admin=Depends(require_admin), conn=Depends(get_conn)):\n    cur = conn.cursor()\n    cur.execute(\n        f\"SELECT id, email, role FROM users \"\n        f\"WHERE email LIKE '%{q}%' ORDER BY id LIMIT 50\"\n    )\n    return [dict(zip((\"id\", \"email\", \"role\"), r)) for r in cur.fetchall()]",
+    "opciones": [
+      "`LIMIT 50` sin OFFSET impide paginar los resultados",
+      "`LIKE` con `%` al principio no puede usar el índice de email",
+      "Inyección SQL: `q` entra en la consulta con un f-string; hay que pasarlo como parámetro",
+      "`fetchall()` carga todos los usuarios de la tabla en memoria"
+    ],
+    "correcta": 2,
+    "explicacion": "Con `q = %' UNION SELECT ...--` se puede leer cualquier tabla, y si la cuenta admin cae, todo queda expuesto. Se pasa como parámetro: `cur.execute(\"... LIKE %s\", (f\"%{q}%\",))`. Lo del índice es real, pero es un problema de rendimiento, no de seguridad.",
+    "tema": "02-fundamentos/10-seguridad-fundamentos.md"
+  },
+  {
+    "id": "py-15",
+    "lang": "Python",
+    "tipo": "seguridad",
+    "nivel": "Mid",
+    "titulo": "Descargar facturas",
+    "pregunta": "¿Qué puede conseguir un usuario logueado manipulando `?file=`?",
+    "codigo": "import os\nfrom flask import abort, request, send_file\n\nINVOICES_DIR = \"/srv/invoices\"\n\n\n@app.get(\"/invoices/download\")\n@login_required\ndef download_invoice():\n    filename = request.args.get(\"file\", \"\")\n    if not filename.endswith(\".pdf\"):\n        abort(400)\n    path = os.path.join(INVOICES_DIR, str(current_user.id), filename)\n    return send_file(path)",
+    "opciones": [
+      "Leer PDFs de otros usuarios con `../18/f.pdf` o una ruta absoluta: join no impide salir",
+      "Nada: `endswith(\".pdf\")` garantiza que solo descarga facturas",
+      "Ejecutar código en el servidor, porque `send_file` interpreta el fichero",
+      "Solo provocar un error 500 si el fichero no existe"
+    ],
+    "correcta": 0,
+    "explicacion": "`os.path.join` acepta `..` y, si el último trozo es absoluto, descarta todo lo anterior. Así se sale de la carpeta del usuario (path traversal). Hay que resolver la ruta y comprobar que sigue dentro de la carpeta, o usar `send_from_directory`.",
+    "tema": "09-calidad-operaciones-seguridad/09-seguridad.md"
+  },
+  {
+    "id": "py-16",
+    "lang": "Python",
+    "tipo": "concurrencia",
+    "nivel": "Mid",
+    "titulo": "Resumen de facturación",
+    "pregunta": "Cuando el servicio de billing tarda 3 segundos, todo este servicio deja de responder, incluido `/health`. ¿Por qué?",
+    "codigo": "import requests\nfrom fastapi import FastAPI\n\napp = FastAPI()\nBILLING_URL = \"http://billing.internal\"\n\n\n@app.get(\"/users/{user_id}/summary\")\nasync def user_summary(user_id: int):\n    resp = requests.get(f\"{BILLING_URL}/users/{user_id}/invoices\", timeout=10)\n    invoices = resp.json()\n    return {\n        \"user_id\": user_id,\n        \"pending\": sum(1 for i in invoices if i[\"status\"] == \"pending\"),\n    }",
+    "opciones": [
+      "El timeout de 10 s es demasiado alto; con 1 s se arreglaría",
+      "`requests` es bloqueante: dentro de `async def` congela el event loop y no atiende nada más",
+      "FastAPI ejecuta las funciones `async def` en un pool de un solo hilo",
+      "Falta `await` delante de `requests.get`"
+    ],
+    "correcta": 1,
+    "explicacion": "Una función `async def` corre en el event loop; una llamada síncrona dentro lo bloquea y ninguna otra petición avanza. Usa un cliente async (`httpx.AsyncClient` con `await`) o declara el endpoint con `def` para que FastAPI lo lleve a un hilo. Poner `await` a `requests.get` daría error.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "py-17",
+    "lang": "Python",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Reservar la última unidad",
+    "pregunta": "Con varios hilos atendiendo pedidos, a veces el stock acaba en -1 aunque hay un lock. ¿Por qué?",
+    "codigo": "import threading\n\nstock = {\"sku-42\": 1}\nlock = threading.Lock()\n\n\ndef reserve(sku: str, order_id: str) -> bool:\n    if stock[sku] > 0:\n        audit_log.write(f\"reserving {sku} for {order_id}\")\n        with lock:\n            stock[sku] -= 1\n        return True\n    return False",
+    "opciones": [
+      "El GIL impide que `threading.Lock` proteja los diccionarios",
+      "`stock[sku] -= 1` no es atómico ni siquiera dentro del `with lock`",
+      "`audit_log.write` libera el lock mientras escribe en disco",
+      "La comprobación está fuera del lock: dos hilos ven 1 y los dos restan (check-then-act)"
+    ],
+    "correcta": 3,
+    "explicacion": "El lock solo protege la resta, no la decisión. Dos hilos pueden pasar el `if` antes de que ninguno reste, y ambos reservan la misma unidad. La comprobación y la resta tienen que ir juntas dentro del mismo `with lock`.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "py-18",
+    "lang": "Python",
+    "tipo": "diseño",
+    "nivel": "Mid",
+    "titulo": "Tipo de cambio cacheado",
+    "pregunta": "El servicio lleva tres semanas sin reiniciarse. ¿Qué tipo de cambio usa hoy `price_in(\"USD\", ...)`?",
+    "codigo": "from functools import lru_cache\n\nimport requests\n\n\n@lru_cache(maxsize=None)\ndef get_exchange_rate(currency: str) -> float:\n    resp = requests.get(f\"{RATES_API}/latest\", params={\"to\": currency}, timeout=5)\n    resp.raise_for_status()\n    return resp.json()[\"rate\"]\n\n\ndef price_in(currency: str, amount_eur: float) -> float:\n    return round(amount_eur * get_exchange_rate(currency), 2)",
+    "opciones": [
+      "El de hoy: `lru_cache` invalida cada entrada a las 24 horas",
+      "El de hoy, porque `maxsize=None` desactiva la caché",
+      "El de la primera petición en USD tras arrancar: `lru_cache` no caduca nunca",
+      "Uno distinto en cada hilo, porque `lru_cache` guarda una caché por hilo"
+    ],
+    "correcta": 2,
+    "explicacion": "`lru_cache` no tiene TTL: guarda el resultado mientras viva el proceso, y `maxsize=None` significa sin límite de tamaño, no sin caché. Para datos que cambian hace falta una caché con caducidad (TTL) o invalidarla de forma explícita.",
+    "tema": "03-backend/09-cache.md"
+  },
+  {
+    "id": "py-19",
+    "lang": "Python",
+    "tipo": "diseño",
+    "nivel": "Junior",
+    "titulo": "Emitir una factura",
+    "pregunta": "Quieres un test unitario de `issue()` que no cobre ni envíe emails. ¿Qué lo impide?",
+    "codigo": "class InvoiceService:\n    def issue(self, order):\n        invoice = Invoice.from_order(order)\n        invoice.number = f\"F-{datetime.now():%Y}-{order.id:06d}\"\n        stripe = StripeClient(api_key=os.environ[\"STRIPE_KEY\"])\n        stripe.charge(order.customer_id, invoice.total_cents)\n        mailer = SmtpMailer(host=\"smtp.company.com\")\n        mailer.send(order.email, \"Tu factura\", invoice.render_pdf())\n        invoice.save()\n        return invoice",
+    "opciones": [
+      "Que sea un método de instancia en vez de una función suelta",
+      "Crea sus dependencias dentro (Stripe, SMTP, reloj); deberían inyectarse desde fuera",
+      "Que use un f-string para generar el número de factura",
+      "Que devuelva la factura en vez de no devolver nada"
+    ],
+    "correcta": 1,
+    "explicacion": "Como el método construye él mismo el cliente de pagos, el mailer y usa el reloj real, el test no puede pasarle dobles sin parchear módulos. Recibirlos en el constructor (inyección de dependencias) permite usar fakes y fijar la fecha.",
+    "tema": "04-arquitectura/01-principios.md"
+  },
+  {
+    "id": "py-20",
+    "lang": "Python",
+    "tipo": "diseño",
+    "nivel": "Senior",
+    "titulo": "Reintentos al cobrar",
+    "pregunta": "En hora punta el proveedor de pagos tarda 6 segundos en responder. ¿Qué puede pasar?",
+    "codigo": "import requests\nfrom tenacity import retry, retry_if_exception_type, stop_after_attempt\n\n\n@retry(stop=stop_after_attempt(3), retry=retry_if_exception_type(requests.Timeout))\ndef create_payment(order):\n    resp = requests.post(\n        f\"{PSP_URL}/v1/payments\",\n        json={\"amount\": order.total_cents, \"currency\": \"EUR\", \"source\": order.card_token},\n        timeout=5,\n    )\n    resp.raise_for_status()\n    return resp.json()[\"id\"]",
+    "opciones": [
+      "Cobrar al cliente hasta 3 veces: un timeout no implica que el cobro fallara y no hay clave de idempotencia",
+      "Nada grave: tenacity cancela la petición anterior en el proveedor antes de reintentar",
+      "El pedido se queda sin cobrar porque `requests.Timeout` no se reintenta",
+      "Lanza RetryError al primer intento porque `raise_for_status` no llega a ejecutarse"
+    ],
+    "correcta": 0,
+    "explicacion": "El timeout es del cliente: el proveedor puede haber procesado el cobro aunque la respuesta no llegara a tiempo, y cada reintento crea un pago nuevo. Los reintentos de operaciones no idempotentes necesitan una clave de idempotencia (p. ej. `Idempotency-Key: order.id`).",
+    "tema": "03-backend/06-webhooks-y-pagos.md"
+  }
+]

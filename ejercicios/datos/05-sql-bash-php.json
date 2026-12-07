@@ -1,0 +1,362 @@
+[
+  {
+    "id": "sql-01",
+    "lang": "SQL",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Usuarios fuera de España",
+    "pregunta": "Marketing quiere contar los usuarios que no son de España. ¿Qué devuelve esta consulta?",
+    "codigo": "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, country TEXT);\n\nINSERT INTO users VALUES\n    (1, 'ana@x.com', 'ES'),\n    (2, 'bob@x.com', 'FR'),\n    (3, 'cai@x.com', NULL),\n    (4, 'dan@x.com', 'PT'),\n    (5, 'eva@x.com', NULL);\n\nSELECT COUNT(*)\nFROM users\nWHERE country <> 'ES';",
+    "opciones": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "correcta": 1,
+    "explicacion": "NULL <> 'ES' no es verdadero sino desconocido (UNKNOWN), y el WHERE solo deja pasar lo verdadero: solo cuentan FR y PT. Si los NULL deben contar, usa country IS DISTINCT FROM 'ES' o añade OR country IS NULL.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-02",
+    "lang": "SQL",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Media de valoraciones",
+    "pregunta": "Una reseña todavía no tiene nota. ¿Qué devuelven las tres columnas?",
+    "codigo": "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER, rating INTEGER);\n\nINSERT INTO reviews VALUES\n    (1, 7, 5),\n    (2, 7, 3),\n    (3, 7, NULL),\n    (4, 7, 4);\n\nSELECT COUNT(*), COUNT(rating), AVG(rating)\nFROM reviews\nWHERE product_id = 7;",
+    "opciones": [
+      "COUNT(*) = 4, COUNT(rating) = 4, AVG = 3",
+      "COUNT(*) = 4, COUNT(rating) = 3, AVG = 3",
+      "COUNT(*) = 4, COUNT(rating) = 3, AVG = 4",
+      "COUNT(*) = 3, COUNT(rating) = 3, AVG = 4"
+    ],
+    "correcta": 2,
+    "explicacion": "COUNT(*) cuenta filas (4), pero COUNT(columna) y AVG ignoran los NULL: la media es (5 + 3 + 4) / 3 = 4, no 12 / 4 = 3. El motor puede mostrarla como 4.0, pero el valor es 4.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-03",
+    "lang": "SQL",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Clientes y pedidos de 2026",
+    "pregunta": "Quieres todos los clientes con sus pedidos de 2026, también los que no tienen ninguno. ¿Qué devuelve en realidad?",
+    "codigo": "INSERT INTO customers (id, name) VALUES\n    (1, 'Ana'), (2, 'Luis'), (3, 'Marta');\n\nINSERT INTO orders (id, customer_id, total, created_at) VALUES\n    (1, 1, 100, '2026-02-10'),\n    (2, 2, 40,  '2025-11-03');\n\nSELECT c.name, o.id AS order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.created_at >= '2026-01-01';",
+    "opciones": [
+      "Solo Ana: el WHERE descarta las filas con o.created_at NULL y el LEFT JOIN actúa como INNER",
+      "Ana con su pedido, y Luis y Marta con order_id NULL",
+      "Ana y Luis: Luis tiene un pedido, aunque sea de 2025",
+      "Ana y Marta: Marta no tiene pedidos y el LEFT JOIN la conserva"
+    ],
+    "correcta": 0,
+    "explicacion": "El LEFT JOIN conserva a Luis y Marta con columnas de orders a NULL, pero luego el WHERE compara NULL >= '2026-01-01', que no es verdadero, y los elimina. La condición sobre la tabla de la derecha va en el ON: LEFT JOIN orders o ON o.customer_id = c.id AND o.created_at >= '2026-01-01'.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-04",
+    "lang": "SQL",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Facturado y artículos por cliente",
+    "pregunta": "Quieres lo facturado y el número de artículos de cada cliente. ¿Qué devuelve la consulta?",
+    "codigo": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER);\nCREATE TABLE order_items (id INTEGER PRIMARY KEY, order_id INTEGER, sku TEXT);\n\nINSERT INTO orders VALUES (1, 10, 100), (2, 10, 50);\nINSERT INTO order_items VALUES\n    (1, 1, 'A'), (2, 1, 'B'), (3, 1, 'C'),\n    (4, 2, 'D');\n\nSELECT o.customer_id, SUM(o.total) AS facturado, COUNT(i.id) AS articulos\nFROM orders o\nJOIN order_items i ON i.order_id = o.id\nGROUP BY o.customer_id;",
+    "opciones": [
+      "10 | 150 | 4",
+      "10 | 150 | 2",
+      "10 | 350 | 2",
+      "10 | 350 | 4"
+    ],
+    "correcta": 3,
+    "explicacion": "El JOIN repite cada pedido una vez por artículo: el pedido 1 aparece 3 veces, así que SUM(o.total) suma 100 + 100 + 100 + 50 = 350. Para no inflar el total, agrega los artículos en una subconsulta por pedido antes de unir, o suma los pedidos por separado.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-05",
+    "lang": "SQL",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Pedidos por cliente",
+    "pregunta": "Luis no tiene ningún pedido. ¿Qué devuelve el informe?",
+    "codigo": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER);\n\nINSERT INTO customers VALUES (1, 'Ana'), (2, 'Luis'), (3, 'Marta');\nINSERT INTO orders VALUES (1, 1), (2, 1), (3, 3);\n\nSELECT c.name, COUNT(*) AS pedidos\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+    "opciones": [
+      "Ana 2, Luis 0, Marta 1",
+      "Ana 2, Luis 1, Marta 1",
+      "Ana 2, Marta 1 (Luis no aparece)",
+      "Ana 2, Luis NULL, Marta 1"
+    ],
+    "correcta": 1,
+    "explicacion": "El LEFT JOIN genera para Luis una fila con las columnas de orders a NULL, y COUNT(*) cuenta filas, no pedidos: le sale 1. Con COUNT(o.id) se ignoran los NULL y Luis tendría 0.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-06",
+    "lang": "SQL",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Login por email",
+    "pregunta": "Con 3 millones de usuarios, el login tarda cientos de milisegundos aunque hay índice en email. ¿Por qué?",
+    "codigo": "CREATE TABLE users (\n    id BIGINT PRIMARY KEY,\n    email VARCHAR(255) NOT NULL,\n    password_hash TEXT NOT NULL,\n    created_at TIMESTAMP NOT NULL\n);\n\nCREATE INDEX idx_users_email ON users (email);\n\nSELECT id, password_hash\nFROM users\nWHERE LOWER(email) = LOWER($1);",
+    "opciones": [
+      "El índice no sirve porque email es VARCHAR y debería ser TEXT",
+      "LOWER($1) se recalcula para cada fila y eso es lo que cuesta",
+      "El índice es sobre email, no sobre LOWER(email): la función obliga a recorrer toda la tabla",
+      "Falta LIMIT 1: sin él la base de datos lee la tabla entera aunque use el índice"
+    ],
+    "correcta": 2,
+    "explicacion": "El índice guarda los valores de email tal cual; al aplicar una función a la columna, la base de datos no puede buscar en él y hace un recorrido completo. Soluciones: un índice de expresión sobre LOWER(email) o guardar el email ya normalizado en minúsculas.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-07",
+    "lang": "SQL",
+    "tipo": "rendimiento",
+    "nivel": "Junior",
+    "titulo": "Buscar usuarios por dominio",
+    "pregunta": "Esta búsqueda del panel de admin va lenta con millones de usuarios aunque email tiene índice. ¿Por qué?",
+    "codigo": "CREATE INDEX idx_users_email ON users (email);\n\nSELECT id, email, created_at\nFROM users\nWHERE email LIKE '%@acme.com'\nORDER BY created_at DESC\nLIMIT 50;",
+    "opciones": [
+      "El comodín al principio impide usar el índice B-tree: tiene que revisar todas las filas",
+      "LIKE nunca usa índices; habría que usar = en su lugar",
+      "El índice no se usa porque la consulta puede devolver más de una fila",
+      "El ORDER BY created_at es lo único lento; sin él la búsqueda usaría el índice"
+    ],
+    "correcta": 0,
+    "explicacion": "Un B-tree está ordenado por el principio del texto, así que sirve para LIKE 'ana%' pero no para '%@acme.com'. Si buscar por dominio es habitual, guarda el dominio en su propia columna indexada (o, en PostgreSQL, usa un índice de trigramas con pg_trgm).",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-08",
+    "lang": "SQL",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Paginación de eventos",
+    "pregunta": "Hay índice en (created_at, id). La página 1 tarda 2 ms y la página 20 000 tarda 3 s. ¿Por qué?",
+    "codigo": "-- GET /events?page=N   (tabla events: 40 millones de filas)\nCREATE INDEX idx_events_created ON events (created_at, id);\n\nSELECT id, type, payload, created_at\nFROM events\nORDER BY created_at DESC, id DESC\nLIMIT 50 OFFSET (:page - 1) * 50;",
+    "opciones": [
+      "A partir de cierta página el índice deja de usarse y la base de datos cambia a un hash join",
+      "ORDER BY con dos columnas obliga a ordenar toda la tabla en cada petición",
+      "LIMIT se aplica antes del ORDER BY y hay que reordenar el resultado en memoria",
+      "OFFSET no salta filas gratis: en la página 20 000 lee y descarta 999 950 filas antes de devolver 50"
+    ],
+    "correcta": 3,
+    "explicacion": "Con OFFSET la base de datos recorre el índice desde el principio y tira todas las filas anteriores, así que cuanto más profunda es la página, más lee. La paginación por cursor (keyset), WHERE (created_at, id) < (:last_created_at, :last_id), salta directa con el índice.",
+    "tema": "03-backend/03-diseno-de-apis.md"
+  },
+  {
+    "id": "sql-09",
+    "lang": "SQL",
+    "tipo": "rendimiento",
+    "nivel": "Junior",
+    "titulo": "Log de consultas del blog",
+    "pregunta": "Este es el log de consultas de una sola petición a GET /blog. ¿Qué problema muestra?",
+    "codigo": "[12:00:01.002] SELECT id, title, author_id FROM posts ORDER BY id DESC LIMIT 100\n[12:00:01.010] SELECT id, name FROM authors WHERE id = 7\n[12:00:01.013] SELECT id, name FROM authors WHERE id = 3\n[12:00:01.016] SELECT id, name FROM authors WHERE id = 7\n[12:00:01.019] SELECT id, name FROM authors WHERE id = 12\n[12:00:01.022] SELECT id, name FROM authors WHERE id = 3\n[... 95 consultas más como estas ...]\n[12:00:01.320] GET /blog 200 (318 ms, 101 queries)",
+    "opciones": [
+      "Falta un índice en authors.id y cada consulta tarda demasiado",
+      "Un N+1: una consulta por post para traer su autor; se arregla con un JOIN o con WHERE id IN (...)",
+      "Un deadlock entre posts y authors que obliga a reintentar las consultas",
+      "El ORDER BY id DESC de posts es lo caro; con ASC iría rápido"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada consulta tarda unos 3 ms (authors.id es clave primaria, ya tiene índice); lo caro son las 100 idas y vueltas, una por post, incluso repitiendo el mismo autor. Una sola consulta con JOIN, o la carga anticipada del ORM (WHERE id IN (...)), lo deja en 1 o 2 consultas.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-10",
+    "lang": "SQL",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Retirada de saldo",
+    "pregunta": "Llegan a la vez dos retiradas de 30 € del mismo usuario, que tiene 100 €. ¿Qué puede pasar en PostgreSQL?",
+    "codigo": "BEGIN;  -- nivel por defecto: READ COMMITTED\n\nSELECT balance FROM wallets WHERE user_id = 42;\n-- la aplicación recibe 100, comprueba 100 >= 30 y calcula 100 - 30\n\nUPDATE wallets SET balance = 70 WHERE user_id = 42;\n\nINSERT INTO withdrawals (user_id, amount)\nVALUES (42, 30);\n\nCOMMIT;",
+    "opciones": [
+      "Nada: BEGIN/COMMIT hace que la segunda transacción espere a que termine la primera",
+      "La segunda transacción falla con un error de serialización y hay que reintentarla",
+      "Las dos leen 100 y escriben 70: quedan dos retiradas registradas pero solo se descuentan 30 €",
+      "El saldo queda en 40, porque el UPDATE de la segunda espera al COMMIT de la primera"
+    ],
+    "correcta": 2,
+    "explicacion": "En READ COMMITTED el SELECT no bloquea la fila: las dos transacciones pueden leer 100. El segundo UPDATE sí espera al primero, pero escribe el valor fijo 70 que calculó la aplicación (lost update). Arreglo: UPDATE wallets SET balance = balance - 30 WHERE user_id = 42 AND balance >= 30 comprobando las filas afectadas, o SELECT ... FOR UPDATE.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sql-11",
+    "lang": "SQL",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Login con texto concatenado",
+    "pregunta": "El backend monta la consulta concatenando lo que llega del formulario. Con este email, ¿qué devuelve la consulta?",
+    "codigo": "-- Lo que hace el backend:\n-- sql = \"SELECT id, role FROM users WHERE email = '\" + email +\n--       \"' AND password_hash = '\" + hash + \"'\"\n\n-- Campo email del formulario:\n--   admin@shop.com' --\n\n-- Consulta que llega a la base de datos:\nSELECT id, role\nFROM users\nWHERE email = 'admin@shop.com' --' AND password_hash = '9f86d081884c7d65'",
+    "opciones": [
+      "Nada: el hash de la contraseña no coincide",
+      "Un error de sintaxis por la comilla suelta del final",
+      "Todas las filas de la tabla users",
+      "La fila del admin sin comprobar la contraseña: el -- convierte el resto en comentario"
+    ],
+    "correcta": 3,
+    "explicacion": "La comilla del atacante cierra el string y -- comenta la comprobación de la contraseña, así que la consulta solo filtra por email. La defensa es la consulta parametrizada (WHERE email = $1 AND ...), no escapar a mano.",
+    "tema": "09-calidad-operaciones-seguridad/09-seguridad.md"
+  },
+  {
+    "id": "sql-12",
+    "lang": "SQL",
+    "tipo": "rendimiento",
+    "nivel": "Senior",
+    "titulo": "Migración en hora punta",
+    "pregunta": "Despliegas esta migración en PostgreSQL en horario laboral. ¿Qué parte va a dar problemas?",
+    "codigo": "-- Migración 2026_12_01 (PostgreSQL)\n-- orders: 80 millones de filas, ~400 escrituras por segundo\n\nALTER TABLE orders ADD COLUMN coupon_code TEXT;\n\nCREATE INDEX idx_orders_coupon_code ON orders (coupon_code);",
+    "opciones": [
+      "El CREATE INDEX: bloquea los INSERT/UPDATE/DELETE en orders mientras construye el índice",
+      "El ADD COLUMN: reescribe las 80 millones de filas para añadir la columna",
+      "Ninguna: en PostgreSQL ninguna de las dos operaciones bloquea la tabla",
+      "El CREATE INDEX: bloquea también todas las lecturas (SELECT) hasta que termina"
+    ],
+    "correcta": 0,
+    "explicacion": "CREATE INDEX normal toma un bloqueo que deja leer pero no escribir hasta que acaba, y con 80 millones de filas pueden ser minutos de escrituras en cola. Usa CREATE INDEX CONCURRENTLY (fuera de una transacción). Añadir una columna nullable sin DEFAULT solo cambia metadatos, no reescribe filas.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "sh-01",
+    "lang": "Bash",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Subir exportaciones CSV",
+    "pregunta": "En /srv/exports hay dos archivos: clientes.csv y «ventas enero.csv». ¿Qué imprime el script?",
+    "codigo": "#!/usr/bin/env bash\ncd /srv/exports\n\nfor f in $(ls *.csv); do\n  echo \"subiendo: $f\"\ndone",
+    "opciones": [
+      "Dos líneas: «subiendo: clientes.csv» y «subiendo: ventas enero.csv»",
+      "Una línea: «subiendo: clientes.csv ventas enero.csv»",
+      "Tres líneas: «subiendo: clientes.csv», «subiendo: ventas» y «subiendo: enero.csv»",
+      "Un error: ls no admite archivos con espacios en el nombre"
+    ],
+    "correcta": 2,
+    "explicacion": "$(ls ...) sin comillas se parte por espacios (word splitting), así que «ventas enero.csv» se convierte en dos palabras. Lo correcto es for f in *.csv; do ... \"$f\"; done, que entrega cada nombre entero.",
+    "tema": "02-fundamentos/08-terminal-linux-y-git.md"
+  },
+  {
+    "id": "sh-02",
+    "lang": "Bash",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Cargar config antes de desplegar",
+    "pregunta": "El archivo /etc/miapp/config.env no existe en el servidor. ¿Qué hace el script?",
+    "codigo": "#!/usr/bin/env bash\nset -e\n\nCONFIG=/etc/miapp/config.env\n\ncat \"$CONFIG\" | sort > ./config.sorted\necho \"config cargada\"\necho \"desplegando con $(wc -l < ./config.sorted) variables\"",
+    "opciones": [
+      "Se para en la línea de cat con código 1, porque set -e corta al primer error",
+      "Muestra el error de cat y sigue: imprime «config cargada» y «desplegando con 0 variables»",
+      "Se para en la línea de wc, porque config.sorted no llega a crearse",
+      "Sigue sin mostrar ningún error, porque la salida de error de cat también va a sort"
+    ],
+    "correcta": 1,
+    "explicacion": "El código de salida de un pipe es el del último comando, y sort termina bien con la entrada vacía (y crea el archivo), así que set -e no ve el fallo. Con set -o pipefail el script se pararía en esa línea.",
+    "tema": "02-fundamentos/08-terminal-linux-y-git.md"
+  },
+  {
+    "id": "sh-03",
+    "lang": "Bash",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Limpiar la caché",
+    "pregunta": "Alguien borra la línea cache_dir= del app.ini. ¿Qué pasa la próxima vez que se ejecuta el script?",
+    "codigo": "#!/usr/bin/env bash\nset -e\n\nCACHE_DIR=$(grep '^cache_dir=' /etc/miapp/app.ini | cut -d= -f2)\n\necho \"Limpiando caché en $CACHE_DIR\"\nrm -rf \"$CACHE_DIR\"/*\n\nsystemctl restart miapp",
+    "opciones": [
+      "set -e para el script en la línea de grep, porque no encuentra nada",
+      "rm -rf falla con «No such file or directory» y no borra nada",
+      "Las comillas lo protegen: con CACHE_DIR vacío, rm no recibe ningún argumento",
+      "CACHE_DIR queda vacío y se ejecuta rm -rf /*: borra todo lo que ese usuario pueda borrar"
+    ],
+    "correcta": 3,
+    "explicacion": "El estado de la asignación es el del pipe, es decir, el de cut (0), así que set -e no salta y CACHE_DIR queda vacío; \"\"/* se expande a /bin, /etc, /home... Protégelo con rm -rf \"${CACHE_DIR:?}\"/*, que aborta si la variable está vacía, y con set -o pipefail.",
+    "tema": "02-fundamentos/08-terminal-linux-y-git.md"
+  },
+  {
+    "id": "sh-04",
+    "lang": "Bash",
+    "tipo": "salida",
+    "nivel": "Senior",
+    "titulo": "Leer el token del servicio",
+    "pregunta": "En este servidor /etc/miapp/token no existe. ¿Qué imprime el script?",
+    "codigo": "#!/usr/bin/env bash\nleer_token() {\n  local token=$(cat /etc/miapp/token 2>/dev/null)\n  if [ $? -ne 0 ]; then\n    echo \"sin token\"\n    return 1\n  fi\n  echo \"token: '$token'\"\n}\n\nleer_token\necho \"exit: $?\"",
+    "opciones": [
+      "«token: ''» y luego «exit: 0»",
+      "«sin token» y luego «exit: 1»",
+      "Solo «exit: 1»: el 2>/dev/null silencia también el echo",
+      "«sin token» y luego «exit: 0»"
+    ],
+    "correcta": 0,
+    "explicacion": "$? recoge el código de local, que siempre termina bien, no el de cat: el fallo se pierde y la función sigue con el token vacío. Declara y asigna por separado: local token; token=$(cat ...) || { echo \"sin token\"; return 1; }.",
+    "tema": "02-fundamentos/08-terminal-linux-y-git.md"
+  },
+  {
+    "id": "php-01",
+    "lang": "PHP",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Listado de facturas pendientes",
+    "pregunta": "Con 2 000 facturas pendientes este endpoint de Laravel tarda varios segundos. ¿Cuál es la causa principal?",
+    "codigo": "public function index()\n{\n    $invoices = Invoice::where('status', 'pending')\n        ->orderBy('due_date')\n        ->get();\n\n    return $invoices->map(fn ($invoice) => [\n        'number'   => $invoice->number,\n        'customer' => $invoice->customer->name,\n        'total'    => $invoice->lines->sum('amount'),\n    ]);\n}",
+    "opciones": [
+      "orderBy('due_date') sin índice obliga a Eloquent a ordenar las facturas en PHP",
+      "map() sobre una colección de Eloquent recorre la colección entera por cada elemento",
+      "sum('amount') lanza una consulta SUM agregada por factura, que es muy lenta",
+      "N+1: cada factura dispara dos consultas más (customer y lines); falta with(['customer', 'lines'])"
+    ],
+    "correcta": 3,
+    "explicacion": "$invoice->customer y $invoice->lines se cargan de forma perezosa, una consulta cada vez: 1 + 2 × 2 000 = 4 001 consultas. Con ->with(['customer', 'lines']) son 3 consultas; y withSum('lines', 'amount') ni siquiera trae las líneas. Ojo: sum() sobre la colección ya cargada suma en PHP, no lanza SQL.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "php-02",
+    "lang": "PHP",
+    "tipo": "seguridad",
+    "nivel": "Mid",
+    "titulo": "Buscador de productos",
+    "pregunta": "¿Qué problema grave tiene este endpoint de búsqueda?",
+    "codigo": "public function search(Request $request)\n{\n    $q = $request->input('q');\n    $sort = $request->input('sort', 'name');\n\n    $products = DB::select(\n        \"SELECT id, name, price FROM products\n         WHERE name LIKE '%\" . $q . \"%'\n         ORDER BY \" . $sort . \"\n         LIMIT 20\"\n    );\n\n    return response()->json($products);\n}",
+    "opciones": [
+      "Inyección SQL: q y sort van concatenados; q debe ir como parámetro y sort contra una lista de columnas permitidas",
+      "Ninguno grave: Laravel escapa automáticamente lo que se pasa a DB::select",
+      "Solo es peligroso sort; q va entre comillas y no puede salir de ellas",
+      "El riesgo es XSS, porque devuelve los nombres de producto sin escapar en el JSON"
+    ],
+    "correcta": 0,
+    "explicacion": "DB::select solo protege los valores que pasas como bindings (segundo argumento); aquí todo va concatenado, y una comilla en q cierra el string. sort no se puede parametrizar porque es un nombre de columna, así que hay que comprobarlo contra una lista blanca.",
+    "tema": "09-calidad-operaciones-seguridad/09-seguridad.md"
+  },
+  {
+    "id": "php-03",
+    "lang": "PHP",
+    "tipo": "seguridad",
+    "nivel": "Senior",
+    "titulo": "Token de restablecer contraseña",
+    "pregunta": "¿Qué problema de seguridad tiene la comparación del token?",
+    "codigo": "// Enlace del email: /reset?email=...&token=...\npublic function reset(Request $request)\n{\n    $user = User::where('email', $request->query('email'))->firstOrFail();\n\n    $expected = md5($user->email . $user->reset_secret);\n\n    if ($request->query('token') == $expected) {\n        return view('auth.new-password', ['user' => $user]);\n    }\n\n    abort(403);\n}",
+    "opciones": [
+      "Ninguno: desde PHP 8, == entre dos strings siempre los compara carácter a carácter",
+      "md5 es reversible, así que cualquiera puede sacar reset_secret a partir del token",
+      "Si los dos strings son numéricos, == los compara como números: el token «0» vale para un hash «0e1234…»",
+      "== convierte el token a entero, así que cualquier token que empiece por un dígito es válido"
+    ],
+    "correcta": 2,
+    "explicacion": "PHP 8 cambió la comparación entre número y string no numérico, pero dos strings numéricos se siguen comparando como números: un md5 del tipo «0e» seguido solo de dígitos vale 0, igual que «0». Usa hash_equals($expected, $token), que además compara en tiempo constante.",
+    "tema": "02-fundamentos/10-seguridad-fundamentos.md"
+  },
+  {
+    "id": "php-04",
+    "lang": "PHP",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Reseñas de producto",
+    "pregunta": "Las reseñas las escriben los clientes. ¿Qué riesgo tiene esta vista Blade?",
+    "codigo": "{{-- resources/views/products/show.blade.php --}}\n<h1>{{ $product->name }}</h1>\n\n<section class=\"reviews\">\n    @foreach ($product->reviews as $review)\n        <article>\n            <strong>{{ $review->author_name }}</strong>\n            <p>{!! nl2br($review->body) !!}</p>\n        </article>\n    @endforeach\n</section>",
+    "opciones": [
+      "Ninguno: Blade escapa todo lo que se imprime en una vista",
+      "XSS: {!! !!} no escapa, así que una reseña con <script> se ejecuta en el navegador de cada visitante",
+      "XSS en el nombre del producto, porque {{ }} no escapa las comillas",
+      "Ninguno en body, porque nl2br ya escapa el HTML; el riesgo está en author_name"
+    ],
+    "correcta": 1,
+    "explicacion": "{{ }} escapa con htmlspecialchars, pero {!! !!} imprime el HTML tal cual, y nl2br solo añade <br>, no escapa nada. Lo correcto es escapar primero y luego añadir los saltos: {!! nl2br(e($review->body)) !!}.",
+    "tema": "07-frontend-y-design-systems/12-rendimiento-y-seguridad.md"
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "go-01",
+    "lang": "Go",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Pedidos con nombre de cliente",
+    "pregunta": "Este endpoint tarda casi un segundo aunque las dos tablas tienen índices. ¿Cuál es el problema principal?",
+    "codigo": "func ListarPedidos(db *sql.DB) ([]PedidoDTO, error) {\n    rows, err := db.Query(\"SELECT id, cliente_id, total FROM pedidos ORDER BY id DESC LIMIT 500\")\n    if err != nil {\n        return nil, err\n    }\n    defer rows.Close()\n\n    var out []PedidoDTO\n    for rows.Next() {\n        var p PedidoDTO\n        if err := rows.Scan(&p.ID, &p.ClienteID, &p.Total); err != nil {\n            return nil, err\n        }\n        err := db.QueryRow(\"SELECT nombre FROM clientes WHERE id = $1\", p.ClienteID).Scan(&p.Cliente)\n        if err != nil {\n            return nil, err\n        }\n        out = append(out, p)\n    }\n    return out, rows.Err()\n}",
+    "opciones": [
+      "LIMIT 500 sin OFFSET obliga a leer la tabla entera",
+      "defer rows.Close() mantiene la conexión abierta demasiado tiempo",
+      "Hace una consulta a clientes por cada pedido: hasta 501 viajes a la base de datos (N+1)",
+      "append sin capacidad inicial copia el slice entero en cada iteración"
+    ],
+    "correcta": 2,
+    "explicacion": "Por cada fila de pedidos lanza otro QueryRow: 1 + 500 viajes de red, cada uno con su latencia. Se arregla con un JOIN o con un único WHERE id = ANY($1). El append amortiza su crecimiento y no es el cuello de botella.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "go-02",
+    "lang": "Go",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Límite de paginación",
+    "pregunta": "Un cliente llama a /productos sin el parámetro limite (o con limite=abc). ¿Qué recibe?",
+    "codigo": "func (s *Servidor) ListarProductos(w http.ResponseWriter, r *http.Request) {\n    limite, _ := strconv.Atoi(r.URL.Query().Get(\"limite\"))\n    if limite > 100 {\n        limite = 100\n    }\n    rows, err := s.db.QueryContext(r.Context(),\n        \"SELECT id, nombre FROM productos ORDER BY id LIMIT $1\", limite)\n    if err != nil {\n        http.Error(w, \"error interno\", http.StatusInternalServerError)\n        return\n    }\n    defer rows.Close()\n\n    productos := []Producto{}\n    for rows.Next() {\n        var p Producto\n        if err := rows.Scan(&p.ID, &p.Nombre); err != nil {\n            http.Error(w, \"error interno\", http.StatusInternalServerError)\n            return\n        }\n        productos = append(productos, p)\n    }\n    json.NewEncoder(w).Encode(productos)\n}",
+    "opciones": [
+      "Un 200 con la lista vacía: Atoi devuelve 0 al fallar y la consulta hace LIMIT 0",
+      "Un 400, porque el error de Atoi corta la petición",
+      "Los 100 primeros productos, porque el límite se ajusta al máximo",
+      "Un panic, porque Atoi no puede convertir una cadena vacía"
+    ],
+    "correcta": 0,
+    "explicacion": "El error de Atoi se descarta con _, y en ese caso Atoi devuelve 0. La consulta se ejecuta con LIMIT 0 y el cliente recibe [] con un 200, sin ninguna pista del fallo. Hay que comprobar el error y responder 400 o aplicar un valor por defecto.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "go-03",
+    "lang": "Go",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Importar miles de ficheros",
+    "pregunta": "Con 20 ficheros funciona, pero con 50 000 falla con \"too many open files\". ¿Por qué?",
+    "codigo": "func ImportarFacturas(rutas []string) error {\n    for _, ruta := range rutas {\n        f, err := os.Open(ruta)\n        if err != nil {\n            return fmt.Errorf(\"abrir %s: %w\", ruta, err)\n        }\n        defer f.Close()\n\n        facturas, err := parsearCSV(f)\n        if err != nil {\n            return fmt.Errorf(\"parsear %s: %w\", ruta, err)\n        }\n        if err := guardar(facturas); err != nil {\n            return err\n        }\n    }\n    return nil\n}",
+    "opciones": [
+      "os.Open deja el fichero bloqueado hasta que el proceso termina",
+      "parsearCSV lee el fichero entero en memoria y agota la RAM",
+      "Envolver el error con %w mantiene vivo el descriptor del fichero",
+      "defer se ejecuta al salir de la función, no al final de cada vuelta: todos los ficheros siguen abiertos"
+    ],
+    "correcta": 3,
+    "explicacion": "Los defer se acumulan y solo se ejecutan cuando ImportarFacturas retorna, así que los 50 000 ficheros siguen abiertos a la vez hasta superar el límite de descriptores. La solución es cerrar al final de cada iteración, por ejemplo moviendo el cuerpo del bucle a una función propia.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "go-04",
+    "lang": "Go",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Recordatorios programados",
+    "pregunta": "El módulo declara go 1.21 en go.mod. Con tres clientes (ana, luis, eva, en ese orden), ¿a quién se envían los recordatorios?",
+    "codigo": "// go.mod: go 1.21\n\nfunc programarRecordatorios(clientes []Cliente) []func() error {\n    var tareas []func() error\n    for _, c := range clientes {\n        tareas = append(tareas, func() error {\n            return enviarRecordatorio(c.Email)\n        })\n    }\n    return tareas\n}\n\nfunc ejecutar(clientes []Cliente) {\n    for _, t := range programarRecordatorios(clientes) {\n        if err := t(); err != nil {\n            log.Println(err)\n        }\n    }\n}",
+    "opciones": [
+      "A ana, luis y eva, uno a cada uno",
+      "Tres veces a eva: todas las closures comparten la misma variable c",
+      "Tres veces a ana: la closure copia c en la primera iteración",
+      "A los tres, pero en orden aleatorio"
+    ],
+    "correcta": 1,
+    "explicacion": "Hasta Go 1.21 el bucle usa una única variable c que se reescribe en cada vuelta; las closures la capturan por referencia y, cuando se ejecutan, c vale el último cliente. Desde Go 1.22 (según la versión de go.mod) cada iteración tiene su propia variable y el bug desaparece.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "go-05",
+    "lang": "Go",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Limitador de intentos por IP",
+    "pregunta": "¿Qué pasa la primera vez que se llama a Permitir?",
+    "codigo": "type Limitador struct {\n    mu       sync.Mutex\n    intentos map[string]int\n    maximo   int\n}\n\nfunc NuevoLimitador(maximo int) *Limitador {\n    return &Limitador{maximo: maximo}\n}\n\nfunc (l *Limitador) Permitir(ip string) bool {\n    l.mu.Lock()\n    defer l.mu.Unlock()\n    l.intentos[ip]++\n    return l.intentos[ip] <= l.maximo\n}",
+    "opciones": [
+      "Devuelve true: el contador empieza en 0 y sube a 1",
+      "Devuelve false, porque un map nil no tiene ninguna clave",
+      "Panic \"assignment to entry in nil map\": intentos nunca se inicializa con make",
+      "Deadlock, porque el defer Unlock se ejecuta antes de leer el map"
+    ],
+    "correcta": 2,
+    "explicacion": "El constructor no inicializa intentos, así que es un map nil. Leer de un map nil devuelve el valor cero, pero escribir en él provoca panic. Falta intentos: make(map[string]int) en NuevoLimitador.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "go-06",
+    "lang": "Go",
+    "tipo": "bug",
+    "nivel": "Senior",
+    "titulo": "Permisos por rol",
+    "pregunta": "¿Qué imprime la línea de admin?",
+    "codigo": "func conPermiso(base []string, extra string) []string {\n    return append(base, extra)\n}\n\nfunc main() {\n    base := make([]string, 0, 8)\n    base = append(base, \"leer\", \"comentar\")\n\n    admin := conPermiso(base, \"borrar\")\n    editor := conPermiso(base, \"editar\")\n\n    fmt.Println(\"admin:\", admin)\n    fmt.Println(\"editor:\", editor)\n}",
+    "opciones": [
+      "admin: [leer comentar editar], porque los dos append escriben en el mismo array (base tiene capacidad libre)",
+      "admin: [leer comentar borrar], porque append siempre devuelve un slice nuevo",
+      "admin: [leer comentar borrar editar], porque los dos append se acumulan en base",
+      "admin: [leer comentar], porque append no modifica el slice que recibe la función"
+    ],
+    "correcta": 0,
+    "explicacion": "base tiene longitud 2 y capacidad 8, así que append no reserva memoria: escribe en la posición 2 del mismo array. El segundo append sobrescribe \"borrar\" con \"editar\" y admin y editor comparten ese array. Para evitarlo hay que copiar (slices.Clone) antes de añadir.",
+    "tema": "02-fundamentos/01-complejidad-y-estructuras-de-datos.md"
+  },
+  {
+    "id": "go-07",
+    "lang": "Go",
+    "tipo": "concurrencia",
+    "nivel": "Junior",
+    "titulo": "Envío del boletín",
+    "pregunta": "El log dice \"boletín enviado a 12000 suscriptores\", pero casi nadie lo recibe. ¿Por qué?",
+    "codigo": "func main() {\n    suscriptores, err := cargarSuscriptores(\"suscriptores.csv\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    for _, s := range suscriptores {\n        go func(email string) {\n            if err := enviarBoletin(email); err != nil {\n                log.Printf(\"fallo %s: %v\", email, err)\n            }\n        }(s.Email)\n    }\n\n    log.Printf(\"boletín enviado a %d suscriptores\", len(suscriptores))\n}",
+    "opciones": [
+      "Todas las goroutines capturan s y envían el boletín al último suscriptor",
+      "log.Printf no es seguro entre goroutines y aborta los envíos",
+      "Lanzar 12000 goroutines agota la memoria y el runtime las cancela",
+      "main termina tras el bucle y el programa sale sin esperar a las goroutines: falta un sync.WaitGroup"
+    ],
+    "correcta": 3,
+    "explicacion": "Cuando main retorna, el proceso acaba y mata todas las goroutines que siguen en marcha. Hay que esperarlas con un sync.WaitGroup (o errgroup, idealmente con un límite de concurrencia). La captura de s no es el problema: el email se pasa como argumento.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "go-08",
+    "lang": "Go",
+    "tipo": "concurrencia",
+    "nivel": "Mid",
+    "titulo": "Contador de visitas",
+    "pregunta": "En local funciona, pero en producción, con tráfico, el proceso muere de vez en cuando. ¿Por qué?",
+    "codigo": "var visitas = map[string]int{}\n\nfunc contarVisita(next http.Handler) http.Handler {\n    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        visitas[r.URL.Path]++\n        next.ServeHTTP(w, r)\n    })\n}\n\nfunc verVisitas(w http.ResponseWriter, r *http.Request) {\n    w.Header().Set(\"Content-Type\", \"application/json\")\n    json.NewEncoder(w).Encode(visitas)\n}",
+    "opciones": [
+      "json.Encoder no sabe serializar un map[string]int",
+      "Cada petición corre en su propia goroutine y escribir en un map sin lock provoca \"fatal error: concurrent map writes\"",
+      "visitas[r.URL.Path]++ hace panic cuando la clave todavía no existe",
+      "Llamar a next.ServeHTTP después de modificar el map bloquea el servidor"
+    ],
+    "correcta": 1,
+    "explicacion": "net/http atiende cada petición en una goroutine distinta, y los maps de Go no son seguros para escrituras concurrentes: el runtime lo detecta y aborta el proceso con un fatal error que no se puede recuperar. Hay que protegerlo con un sync.Mutex o usar contadores atómicos.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "go-09",
+    "lang": "Go",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "El proveedor más rápido",
+    "pregunta": "Tras unos días en producción, el número de goroutines no para de crecer. ¿Qué lo provoca?",
+    "codigo": "func MejorPrecio(ctx context.Context, proveedores []Proveedor, sku string) (Precio, error) {\n    resultados := make(chan Precio)\n    for _, p := range proveedores {\n        go func(p Proveedor) {\n            precio, err := p.Cotizar(ctx, sku)\n            if err == nil {\n                resultados <- precio\n            }\n        }(p)\n    }\n\n    select {\n    case precio := <-resultados:\n        return precio, nil\n    case <-time.After(2 * time.Second):\n        return Precio{}, errors.New(\"sin respuesta de proveedores\")\n    }\n}",
+    "opciones": [
+      "Cada time.After crea un temporizador que nunca se libera",
+      "Pasar p como argumento crea una copia que el recolector no puede liberar",
+      "El canal no tiene buffer: solo se lee un resultado y las demás goroutines se bloquean para siempre al enviar",
+      "El select sin default bloquea la goroutine principal para siempre"
+    ],
+    "correcta": 2,
+    "explicacion": "Solo se recibe un valor del canal; el resto de goroutines que consiguen precio se quedan bloqueadas en resultados <- precio porque nadie volverá a leer, y se acumulan en cada llamada. Un canal con buffer len(proveedores) (o cancelar y que el envío use select con ctx.Done()) lo evita.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "go-10",
+    "lang": "Go",
+    "tipo": "concurrencia",
+    "nivel": "Mid",
+    "titulo": "Informe de ventas lento",
+    "pregunta": "Esta consulta tarda 40 s. Los usuarios se cansan, cierran la pestaña y reintentan. ¿Qué pasa en la base de datos?",
+    "codigo": "func (h *Handler) Informe(w http.ResponseWriter, r *http.Request) {\n    desde := r.URL.Query().Get(\"desde\")\n\n    rows, err := h.db.QueryContext(context.Background(),\n        `SELECT cliente_id, SUM(total)\n           FROM pedidos\n          WHERE creado_en >= $1\n          GROUP BY cliente_id`, desde)\n    if err != nil {\n        http.Error(w, \"error interno\", http.StatusInternalServerError)\n        return\n    }\n    defer rows.Close()\n\n    escribirCSV(w, rows)\n}",
+    "opciones": [
+      "Las consultas siguen hasta el final aunque nadie espere el resultado: usan context.Background() en vez de r.Context()",
+      "Se cancelan solas: database/sql detecta que el cliente HTTP se ha desconectado",
+      "El servidor mata la goroutine del handler y la consulta queda a medias con un lock abierto",
+      "defer rows.Close() cancela la consulta en cuanto el usuario cierra la pestaña"
+    ],
+    "correcta": 0,
+    "explicacion": "r.Context() se cancela cuando el cliente se desconecta, pero aquí la consulta usa context.Background(), que nunca se cancela. Cada reintento suma otra consulta pesada a la base de datos. Pasar r.Context() (con un timeout) propaga la cancelación al driver.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "go-11",
+    "lang": "Go",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Buscador de usuarios",
+    "pregunta": "¿Qué problema de seguridad tiene este handler?",
+    "codigo": "func (s *Servidor) BuscarUsuarios(w http.ResponseWriter, r *http.Request) {\n    nombre := r.URL.Query().Get(\"nombre\")\n    q := fmt.Sprintf(\n        \"SELECT id, email FROM usuarios WHERE nombre LIKE '%%%s%%'\", nombre)\n\n    rows, err := s.db.QueryContext(r.Context(), q)\n    if err != nil {\n        http.Error(w, \"error interno\", http.StatusInternalServerError)\n        return\n    }\n    defer rows.Close()\n\n    escribirJSON(w, rows)\n}",
+    "opciones": [
+      "LIKE con comodín inicial no usa índices, y eso permite un ataque de denegación de servicio",
+      "Falta escapar los emails con html.EscapeString antes de devolverlos en JSON",
+      "%%%s%% es un formato inválido y Sprintf devuelve una cadena vacía",
+      "Inyección SQL: nombre se pega en la consulta (' UNION SELECT ... --); hay que usar un parámetro $1"
+    ],
+    "correcta": 3,
+    "explicacion": "El texto del usuario forma parte del SQL, así que una comilla le permite cerrar la cadena y añadir lo que quiera, por ejemplo un UNION para leer otras tablas. La defensa es la consulta parametrizada: LIKE $1 pasando \"%\"+nombre+\"%\" como argumento. %% en Sprintf es solo un % literal.",
+    "tema": "09-calidad-operaciones-seguridad/09-seguridad.md"
+  },
+  {
+    "id": "go-12",
+    "lang": "Go",
+    "tipo": "seguridad",
+    "nivel": "Mid",
+    "titulo": "Descarga de adjuntos",
+    "pregunta": "¿Qué puede hacer un usuario autenticado con este endpoint?",
+    "codigo": "func (s *Servidor) DescargarAdjunto(w http.ResponseWriter, r *http.Request) {\n    if !s.autenticado(r) {\n        http.Error(w, \"no autorizado\", http.StatusUnauthorized)\n        return\n    }\n\n    nombre := r.URL.Query().Get(\"archivo\")\n    ruta := filepath.Join(\"/srv/adjuntos\", nombre)\n\n    f, err := os.Open(ruta)\n    if err != nil {\n        http.NotFound(w, r)\n        return\n    }\n    defer f.Close()\n    io.Copy(w, f)\n}",
+    "opciones": [
+      "Nada grave: filepath.Join limpia la ruta y la deja siempre dentro de /srv/adjuntos",
+      "Leer cualquier fichero que el proceso pueda abrir: con archivo=../../etc/passwd la ruta resuelve a /etc/passwd",
+      "Ejecutar comandos, porque os.Open interpreta la ruta en un shell",
+      "Solo descargar sus propios adjuntos, porque autenticado() ya comprueba el dueño"
+    ],
+    "correcta": 1,
+    "explicacion": "filepath.Join limpia la ruta resolviendo los \"..\", así que /srv/adjuntos/../../etc/passwd queda en /etc/passwd: es un path traversal. Hay que rechazar nombres con separadores o \"..\" (filepath.IsLocal, os.Root) y además comprobar que el adjunto pertenece al usuario.",
+    "tema": "09-calidad-operaciones-seguridad/09-seguridad.md"
+  },
+  {
+    "id": "go-13",
+    "lang": "Go",
+    "tipo": "tipos",
+    "nivel": "Senior",
+    "titulo": "Validación de pedidos",
+    "pregunta": "Con un pedido válido (Cantidad: 3), ¿qué hace CrearPedido?",
+    "codigo": "type ErrValidacion struct {\n    Campo string\n}\n\nfunc (e *ErrValidacion) Error() string { return \"campo inválido: \" + e.Campo }\n\nfunc validarPedido(p Pedido) error {\n    var verr *ErrValidacion\n    if p.Cantidad <= 0 {\n        verr = &ErrValidacion{Campo: \"cantidad\"}\n    }\n    return verr\n}\n\nfunc CrearPedido(p Pedido) error {\n    if err := validarPedido(p); err != nil {\n        return err\n    }\n    return guardar(p)\n}",
+    "opciones": [
+      "Guarda el pedido, porque verr sigue siendo nil",
+      "Panic por desreferenciar un puntero nil al compararlo con nil",
+      "No compila: no se puede devolver un *ErrValidacion como error",
+      "Devuelve un error sin guardar: la interfaz contiene un *ErrValidacion nil y una interfaz con tipo no es nil"
+    ],
+    "correcta": 3,
+    "explicacion": "Al devolver verr como error, la interfaz guarda el par (tipo *ErrValidacion, valor nil); solo es nil si tipo y valor lo son, así que err != nil es verdadero y el pedido nunca se guarda. Hay que devolver un nil literal en el camino feliz.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "rs-01",
+    "lang": "Rust",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Límite leído de configuración",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "fn leer_limite() -> &'static str {\n    \"10\"\n}\n\nfn main() {\n    let limite = leer_limite();\n    let limite: u32 = limite.parse().unwrap();\n    let limite = limite * 2;\n    {\n        let limite = limite + 5;\n        println!(\"lote: {}\", limite);\n    }\n    println!(\"total: {}\", limite);\n}",
+    "opciones": [
+      "lote: 25 y luego total: 20",
+      "lote: 25 y luego total: 25",
+      "No compila: no se puede volver a declarar limite con otro tipo",
+      "lote: 15 y luego total: 10"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada let crea una variable nueva que oculta (shadowing) a la anterior, aunque cambie de tipo: \"10\" pasa a 10 y luego a 20. El let del bloque interior vale 25 solo dentro de las llaves; al salir vuelve a verse el limite de fuera, que sigue valiendo 20.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "rs-02",
+    "lang": "Rust",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Cierre de conexiones",
+    "pregunta": "¿En qué orden aparecen las líneas al ejecutar el programa?",
+    "codigo": "struct Conexion(&'static str);\n\nimpl Drop for Conexion {\n    fn drop(&mut self) {\n        println!(\"cerrar {}\", self.0);\n    }\n}\n\nfn main() {\n    let _db = Conexion(\"db\");\n    let _cache = Conexion(\"cache\");\n    let _ = Conexion(\"metricas\");\n    println!(\"procesando\");\n}",
+    "opciones": [
+      "procesando, cerrar db, cerrar cache, cerrar metricas",
+      "procesando, cerrar metricas, cerrar cache, cerrar db",
+      "cerrar metricas, procesando, cerrar cache, cerrar db",
+      "cerrar metricas, procesando, cerrar db, cerrar cache"
+    ],
+    "correcta": 2,
+    "explicacion": "let _ = no enlaza el valor a ninguna variable, así que metricas se destruye al terminar esa misma sentencia. _db y _cache sí son variables y se destruyen al final de main en orden inverso al de declaración: primero cache, luego db.",
+    "tema": "02-fundamentos/09-paradigmas-y-tipos.md"
+  },
+  {
+    "id": "rs-03",
+    "lang": "Rust",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Suma de lotes en u8",
+    "pregunta": "Lo compilas con rustc main.rs (modo debug, sin -O) y lo ejecutas. ¿Qué pasa?",
+    "codigo": "fn total_unidades(lotes: &[u8]) -> u8 {\n    let mut total = 0;\n    for l in lotes {\n        total += l;\n    }\n    total\n}\n\nfn main() {\n    let lotes = vec![100, 100, 60];\n    println!(\"total: {}\", total_unidades(&lotes));\n}",
+    "opciones": [
+      "Imprime total: 260",
+      "El programa hace panic con \"attempt to add with overflow\"",
+      "Imprime total: 4, porque u8 da la vuelta al pasar de 255",
+      "No compila: el compilador detecta que 260 no cabe en un u8"
+    ],
+    "correcta": 1,
+    "explicacion": "total es u8 (máximo 255) y 100 + 100 + 60 se pasa. En debug Rust comprueba el desbordamiento y hace panic; en release (-O) daría la vuelta en silencio e imprimiría 4. Si se quiere un comportamiento concreto hay que pedirlo: u32, checked_add o wrapping_add.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "rs-04",
+    "lang": "Rust",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Paginación de pedidos",
+    "pregunta": "Un cliente llama a /pedidos?tamano=50, sin el parámetro pagina. ¿Qué pasa?",
+    "codigo": "use std::collections::HashMap;\n\nfn parsear_paginacion(query: &HashMap<String, String>) -> (u32, u32) {\n    let pagina: u32 = query.get(\"pagina\").unwrap().parse().unwrap();\n    let tamano: u32 = query\n        .get(\"tamano\")\n        .map(|t| t.parse().unwrap())\n        .unwrap_or(20);\n    (pagina, tamano.min(100))\n}\n\nfn listar_pedidos(query: HashMap<String, String>) -> Respuesta {\n    let (pagina, tamano) = parsear_paginacion(&query);\n    let pedidos = repo::pedidos(pagina, tamano);\n    Respuesta::ok(pedidos)\n}",
+    "opciones": [
+      "Devuelve la página 0 con 50 pedidos, porque un u32 sin valor vale 0",
+      "Devuelve un 400, porque Rust convierte el fallo de parse() en una respuesta de error",
+      "No compila: unwrap() no se puede usar sobre un Option",
+      "Hace panic en unwrap() sobre un None: la petición muere en vez de devolver un 400"
+    ],
+    "correcta": 3,
+    "explicacion": "get(\"pagina\") devuelve None y unwrap() sobre None hace panic; lo mismo pasaría con tamano=abc. Cualquier cliente puede tumbar la petición con una URL mal formada. Lo correcto es devolver Result (o usar valores por defecto) y responder 400.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "rs-05",
+    "lang": "Rust",
+    "tipo": "rendimiento",
+    "nivel": "Junior",
+    "titulo": "Comisiones por país",
+    "pregunta": "Con 200 000 pedidos y una tabla de 250 países, esta función es lentísima. ¿Por qué?",
+    "codigo": "use std::collections::HashMap;\n\nstruct Pedido {\n    pais: String,\n    importe_cents: u64,\n}\n\nfn aplicar_comisiones(pedidos: &[Pedido], comisiones: &HashMap<String, u64>) -> Vec<u64> {\n    let mut totales = Vec::with_capacity(pedidos.len());\n    for p in pedidos {\n        let tabla = comisiones.clone();\n        let comision = tabla.get(&p.pais).copied().unwrap_or(0);\n        totales.push(p.importe_cents + comision);\n    }\n    totales\n}",
+    "opciones": [
+      "Copia el HashMap entero (250 Strings) en cada vuelta; basta con comisiones.get(&p.pais)",
+      "Vec::with_capacity reserva demasiada memoria de golpe",
+      "copied() copia cada importe al heap",
+      "Iterar sobre &[Pedido] mueve cada pedido y lo libera al final de la vuelta"
+    ],
+    "correcta": 0,
+    "explicacion": "clone() de un HashMap reserva memoria y duplica cada clave String: 200 000 × 250 copias para leer un solo valor. La referencia que ya recibe la función sirve para consultar. copied() solo copia un u64 en la pila y with_capacity evita realojos.",
+    "tema": "09-calidad-operaciones-seguridad/10-rendimiento.md"
+  },
+  {
+    "id": "rs-06",
+    "lang": "Rust",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Caché de tipos de cambio",
+    "pregunta": "La API externa tarda unos 300 ms. Bajo carga, hasta las monedas ya cacheadas tardan segundos. ¿Por qué?",
+    "codigo": "struct AppState {\n    tasas: tokio::sync::Mutex<HashMap<String, f64>>,\n    cliente: ClienteDivisas,\n}\n\nasync fn tasa_de_cambio(state: Arc<AppState>, moneda: String) -> Result<f64, Error> {\n    let mut tasas = state.tasas.lock().await;\n    if let Some(t) = tasas.get(&moneda) {\n        return Ok(*t);\n    }\n\n    let t = state.cliente.consultar(&moneda).await?;\n    tasas.insert(moneda, t);\n    Ok(t)\n}",
+    "opciones": [
+      "tokio::sync::Mutex es más lento que std::sync::Mutex y añade latencia a cada lock",
+      "El lock sigue tomado durante el await a la API externa: todas las peticiones hacen cola detrás",
+      "Clonar el Arc<AppState> en cada petición copia el HashMap",
+      "El ? retorna antes de insertar, así que la caché nunca se llena"
+    ],
+    "correcta": 1,
+    "explicacion": "El guard tasas vive hasta el final de la función, incluida la llamada de 300 ms, así que cualquier otra petición, aunque su moneda esté en caché, espera a que termine. Hay que soltar el lock antes del await (leer, liberar, consultar y volver a bloquear para insertar). Clonar un Arc solo incrementa un contador.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "rs-07",
+    "lang": "Rust",
+    "tipo": "concurrencia",
+    "nivel": "Mid",
+    "titulo": "Estadísticas por ruta",
+    "pregunta": "Las rutas conocidas se cuentan bien, pero el servicio se cuelga la primera vez que llega una ruta nueva. ¿Por qué?",
+    "codigo": "use std::collections::HashMap;\nuse std::sync::RwLock;\n\nfn registrar_visita(stats: &RwLock<HashMap<String, u64>>, ruta: &str) {\n    let visitas = stats.read().unwrap();\n    if visitas.contains_key(ruta) {\n        drop(visitas);\n        *stats.write().unwrap().get_mut(ruta).unwrap() += 1;\n        return;\n    }\n    stats.write().unwrap().insert(ruta.to_string(), 1);\n}",
+    "opciones": [
+      "insert() con una clave nueva redimensiona el HashMap y eso bloquea el RwLock",
+      "write().unwrap() hace panic porque el lock está envenenado",
+      "El guard de lectura visitas sigue vivo al pedir write(): el hilo espera a que se suelte su propia lectura",
+      "ruta.to_string() reserva memoria dentro de la sección crítica y bloquea a los lectores"
+    ],
+    "correcta": 2,
+    "explicacion": "En la rama de ruta nueva no se llama a drop(visitas), así que el mismo hilo pide escritura mientras mantiene la lectura: write() espera a que no haya lectores y nunca termina (la documentación avisa de que puede bloquearse o hacer panic). Hay que soltar la lectura antes, o usar directamente write() con entry().or_insert(0).",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  }
+]

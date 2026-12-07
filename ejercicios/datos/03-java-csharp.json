@@ -1,0 +1,362 @@
+[
+  {
+    "id": "java-01",
+    "lang": "Java",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Comprobar el rol del usuario",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "public class Main {\n    static boolean esAdmin(String rol) {\n        return rol == \"admin\";\n    }\n\n    public static void main(String[] args) {\n        String header = \"user:admin\";\n        String rol = header.split(\":\")[1];\n        System.out.println(esAdmin(\"admin\"));\n        System.out.println(esAdmin(rol));\n        System.out.println(rol.equals(\"admin\"));\n    }\n}",
+    "opciones": [
+      "true / true / true",
+      "true / false / true",
+      "false / false / true",
+      "true / true / false"
+    ],
+    "correcta": 1,
+    "explicacion": "`==` compara referencias, no contenido. El literal \"admin\" está internado y coincide consigo mismo, pero `split` crea un String nuevo, así que `==` da false aunque el texto sea igual. Para comparar contenido se usa `equals`.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "java-02",
+    "lang": "Java",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Comparar stock entre almacenes",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> madrid = new HashMap<>();\n        Map<String, Integer> sevilla = new HashMap<>();\n        madrid.put(\"teclado\", 100);\n        sevilla.put(\"teclado\", 100);\n        madrid.put(\"cable\", 1000);\n        sevilla.put(\"cable\", 1000);\n\n        System.out.println(madrid.get(\"teclado\") == sevilla.get(\"teclado\"));\n        System.out.println(madrid.get(\"cable\") == sevilla.get(\"cable\"));\n    }\n}",
+    "opciones": [
+      "true / true",
+      "false / false",
+      "true / false",
+      "Lanza NullPointerException"
+    ],
+    "correcta": 2,
+    "explicacion": "Los mapas guardan `Integer`, y `==` compara referencias. El autoboxing reutiliza objetos cacheados entre -128 y 127, por eso 100 da true; 1000 crea dos objetos distintos y da false. Con `equals` (o `intValue()`) ambos serían true.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "java-03",
+    "lang": "Java",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Normalizar el email al registrarse",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "public class Main {\n    static String normalizarEmail(String email) {\n        email.trim();\n        email.toLowerCase();\n        return email;\n    }\n\n    public static void main(String[] args) {\n        String email = normalizarEmail(\"  Ana@Mail.COM \");\n        System.out.println(\"[\" + email + \"]\");\n    }\n}",
+    "opciones": [
+      "[  Ana@Mail.COM ]",
+      "[ana@mail.com]",
+      "[  ana@mail.com ]",
+      "[Ana@Mail.COM]"
+    ],
+    "correcta": 0,
+    "explicacion": "String es inmutable: `trim()` y `toLowerCase()` devuelven un String nuevo que aquí se descarta. El método devuelve el valor original intacto; habría que hacer `return email.trim().toLowerCase();`.",
+    "tema": "02-fundamentos/09-paradigmas-y-tipos.md"
+  },
+  {
+    "id": "java-04",
+    "lang": "Java",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Quitar un pedido de pendientes",
+    "pregunta": "Se llama a `marcarEnviado` con el pedido 1. ¿Qué imprime?",
+    "codigo": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static void marcarEnviado(List<Integer> pendientes, int pedidoId) {\n        pendientes.remove(pedidoId);\n    }\n\n    public static void main(String[] args) {\n        List<Integer> pendientes = new ArrayList<>(List.of(7, 3, 9, 1));\n        marcarEnviado(pendientes, 1);\n        System.out.println(pendientes);\n    }\n}",
+    "opciones": [
+      "[7, 3, 9]",
+      "[7, 3, 9, 1]",
+      "Lanza IndexOutOfBoundsException",
+      "[7, 9, 1]"
+    ],
+    "correcta": 3,
+    "explicacion": "Con un `int`, Java elige la sobrecarga `remove(int index)` y borra la posición 1 (el pedido 3), no el valor 1. Para borrar por valor hay que pasar un objeto: `remove(Integer.valueOf(pedidoId))`.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "java-05",
+    "lang": "Java",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Informe de pedidos con JPA",
+    "pregunta": "Con 2.000 pedidos este informe hace miles de consultas a la base de datos. ¿Por qué?",
+    "codigo": "@Entity\npublic class Pedido {\n    @Id Long id;\n    BigDecimal total;\n    @ManyToOne(fetch = FetchType.LAZY)\n    Cliente cliente;\n}\n\n@Transactional(readOnly = true)\npublic List<FilaInforme> informeDelMes(YearMonth mes) {\n    List<Pedido> pedidos = pedidoRepository.findByMes(mes);\n    List<FilaInforme> filas = new ArrayList<>();\n    for (Pedido p : pedidos) {\n        filas.add(new FilaInforme(p.getId(), p.getTotal(),\n                p.getCliente().getNombre()));\n    }\n    return filas;\n}",
+    "opciones": [
+      "`readOnly = true` desactiva la caché de primer nivel de Hibernate",
+      "Cada `getCliente().getNombre()` dispara una consulta para cargar el cliente perezoso (N+1)",
+      "`ArrayList` sin tamaño inicial obliga a re-consultar al redimensionar",
+      "`findByMes` se vuelve a ejecutar en cada vuelta del bucle"
+    ],
+    "correcta": 1,
+    "explicacion": "Con `LAZY`, el cliente es un proxy que se carga al tocarlo: 1 consulta para los pedidos + 1 por cada cliente distinto. Se arregla con `JOIN FETCH`, un `@EntityGraph` o una proyección DTO que traiga el nombre en la misma consulta.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "java-06",
+    "lang": "Java",
+    "tipo": "rendimiento",
+    "nivel": "Junior",
+    "titulo": "Exportar clientes a CSV",
+    "pregunta": "Con 200.000 clientes la exportación tarda minutos y dispara la CPU. ¿Cuál es la causa principal?",
+    "codigo": "public String exportarCsv(List<Cliente> clientes) {\n    String csv = \"id,nombre,email\\n\";\n    for (Cliente c : clientes) {\n        csv += c.getId() + \",\" + c.getNombre() + \",\" + c.getEmail() + \"\\n\";\n    }\n    return csv;\n}",
+    "opciones": [
+      "El `for-each` crea un iterador por cada elemento",
+      "Los getters se llaman tres veces por cliente",
+      "`csv +=` copia todo el texto acumulado en cada vuelta: coste cuadrático",
+      "Falta escapar comas en los nombres, lo que ralentiza el parseo"
+    ],
+    "correcta": 2,
+    "explicacion": "String es inmutable: cada `+=` crea un String nuevo copiando todo lo anterior, así que el trabajo crece con el cuadrado del número de filas. Un único `StringBuilder` (o escribir a un `Writer` en streaming) lo deja lineal.",
+    "tema": "02-fundamentos/01-complejidad-y-estructuras-de-datos.md"
+  },
+  {
+    "id": "java-07",
+    "lang": "Java",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Deduplicar suscriptores con HashSet",
+    "pregunta": "El job importa dos veces el mismo email y el `Set` acaba con dos suscriptores iguales. ¿Por qué?",
+    "codigo": "public class Suscriptor {\n    private final String email;\n\n    public Suscriptor(String email) { this.email = email.toLowerCase(); }\n\n    @Override\n    public boolean equals(Object o) {\n        if (!(o instanceof Suscriptor)) return false;\n        return email.equals(((Suscriptor) o).email);\n    }\n}\n\nSet<Suscriptor> unicos = new HashSet<>();\nunicos.add(new Suscriptor(\"ana@mail.com\"));\nunicos.add(new Suscriptor(\"ANA@mail.com\"));\nSystem.out.println(unicos.size());",
+    "opciones": [
+      "Sobrescribe `equals` pero no `hashCode`, así que caen en cubetas distintas",
+      "`toLowerCase()` en el constructor no se aplica al segundo email",
+      "`instanceof` falla porque los dos objetos son instancias distintas",
+      "`HashSet` solo deduplica tipos primitivos y String"
+    ],
+    "correcta": 0,
+    "explicacion": "`HashSet` mira primero `hashCode` y solo llama a `equals` dentro de la misma cubeta. Sin sobrescribirlo, cada objeto tiene un hash de identidad distinto, así que imprime 2. Regla: si sobrescribes `equals`, sobrescribe `hashCode` (o usa un `record`).",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "java-08",
+    "lang": "Java",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Paginar resultados en memoria",
+    "pregunta": "Hay 45 productos y `size = 20`. ¿Qué pasa al pedir la página 2 (la tercera)?",
+    "codigo": "@GetMapping(\"/productos\")\npublic List<Producto> listar(@RequestParam int page,\n                             @RequestParam int size) {\n    List<Producto> todos = productoService.buscarActivos();\n    int desde = page * size;\n    int hasta = desde + size;\n    return todos.subList(desde, hasta);\n}",
+    "opciones": [
+      "Devuelve los productos 40 a 44 sin problema",
+      "Devuelve una lista vacía",
+      "Devuelve los productos 20 a 39 otra vez",
+      "Lanza IndexOutOfBoundsException porque `hasta` vale 60 y solo hay 45"
+    ],
+    "correcta": 3,
+    "explicacion": "`subList` exige que `hasta` no supere el tamaño; la última página casi nunca está completa. Hay que usar `Math.min(desde + size, todos.size())` y controlar `desde` fuera de rango (o mejor, paginar en la consulta).",
+    "tema": "03-backend/03-diseno-de-apis.md"
+  },
+  {
+    "id": "java-09",
+    "lang": "Java",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Buscar facturas por cliente",
+    "pregunta": "¿Cuál es el problema más grave de este repositorio?",
+    "codigo": "public List<Factura> buscarPorCliente(String nombreCliente) throws SQLException {\n    String sql = \"SELECT id, total, fecha FROM facturas \"\n               + \"WHERE cliente = '\" + nombreCliente + \"' ORDER BY fecha DESC\";\n    try (Statement st = conexion.createStatement();\n         ResultSet rs = st.executeQuery(sql)) {\n        List<Factura> res = new ArrayList<>();\n        while (rs.next()) {\n            res.add(new Factura(rs.getLong(\"id\"), rs.getBigDecimal(\"total\"),\n                    rs.getDate(\"fecha\").toLocalDate()));\n        }\n        return res;\n    }\n}",
+    "opciones": [
+      "No cierra el `ResultSet` si hay una excepción",
+      "`ORDER BY` sin índice hace un full scan",
+      "Inyección SQL: el nombre se concatena en la consulta; con `' OR '1'='1` saca todas las facturas",
+      "`getDate` pierde la zona horaria de la fecha"
+    ],
+    "correcta": 2,
+    "explicacion": "Cualquier texto del usuario pasa a formar parte del SQL. La solución es `PreparedStatement` con `?` y `setString`, que envía el valor como dato y nunca como código. El try-with-resources sí cierra ambos recursos.",
+    "tema": "02-fundamentos/10-seguridad-fundamentos.md"
+  },
+  {
+    "id": "java-10",
+    "lang": "Java",
+    "tipo": "concurrencia",
+    "nivel": "Mid",
+    "titulo": "Caché de tipos de cambio",
+    "pregunta": "En producción, con mucho tráfico, la caché a veces pierde entradas o se corrompe. ¿Por qué?",
+    "codigo": "@Service\npublic class TipoCambioService {\n    private final Map<String, BigDecimal> cache = new HashMap<>();\n    private final ProveedorDivisas proveedor;\n\n    public TipoCambioService(ProveedorDivisas proveedor) {\n        this.proveedor = proveedor;\n    }\n\n    public BigDecimal tipo(String par) {\n        BigDecimal t = cache.get(par);\n        if (t == null) {\n            t = proveedor.consultar(par);\n            cache.put(par, t);\n        }\n        return t;\n    }\n}",
+    "opciones": [
+      "`BigDecimal` no es inmutable y dos hilos lo modifican a la vez",
+      "El `@Service` es un singleton y varios hilos escriben a la vez en un `HashMap`, que no es thread-safe",
+      "Spring crea una instancia del servicio por petición y la caché nunca se comparte",
+      "El constructor debería ser `@Autowired` para que la caché se inicialice"
+    ],
+    "correcta": 1,
+    "explicacion": "Los beans de Spring son singletons compartidos por todos los hilos del servidor. Escrituras concurrentes en un `HashMap` pueden corromper su estructura interna (entradas perdidas, bucles). Usa `ConcurrentHashMap` con `computeIfAbsent` o una librería de caché.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "java-11",
+    "lang": "Java",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Reservar un asiento único",
+    "pregunta": "El mapa es concurrente y aun así a veces dos usuarios reciben el mismo asiento. ¿Por qué?",
+    "codigo": "private final ConcurrentHashMap<String, Long> asientos = new ConcurrentHashMap<>();\n\npublic boolean reservar(String asiento, long usuarioId) {\n    if (asientos.containsKey(asiento)) {\n        return false;\n    }\n    cobrar(usuarioId, asiento);\n    asientos.put(asiento, usuarioId);\n    enviarEntrada(usuarioId, asiento);\n    return true;\n}",
+    "opciones": [
+      "Comprobar y escribir son dos operaciones separadas: dos hilos pueden pasar el `containsKey` antes del `put`",
+      "`ConcurrentHashMap` no garantiza la visibilidad de `put` entre hilos",
+      "`Long` se compara por referencia y dos usuarios parecen el mismo",
+      "`containsKey` en `ConcurrentHashMap` devuelve siempre false mientras hay escrituras"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada operación del mapa es atómica, pero la secuencia comprobar-y-luego-actuar no lo es. Hay que reservar de forma atómica antes de cobrar: `if (asientos.putIfAbsent(asiento, usuarioId) != null) return false;` (y en un sistema real, una restricción única en la base de datos).",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "java-12",
+    "lang": "Java",
+    "tipo": "diseño",
+    "nivel": "Senior",
+    "titulo": "Transacción en el mismo servicio",
+    "pregunta": "`importar` falla a mitad de la lista. ¿Qué pasa con los clientes ya guardados?",
+    "codigo": "@Service\npublic class ImportacionService {\n\n    public void importar(List<ClienteDto> lote) {\n        for (ClienteDto dto : lote) {\n            guardarConAuditoria(dto);\n        }\n    }\n\n    @Transactional\n    public void guardarConAuditoria(ClienteDto dto) {\n        clienteRepository.save(dto.toEntity());\n        auditoriaRepository.save(new Auditoria(\"ALTA\", dto.email()));\n    }\n}",
+    "opciones": [
+      "Se deshace todo el lote, porque cada guardado es transaccional",
+      "Se deshace solo el cliente que falla y su auditoría; los anteriores quedan",
+      "Spring lanza un error al arrancar por llamar a un método `@Transactional` desde otro",
+      "La llamada interna no pasa por el proxy: no hay transacción y cliente y auditoría pueden quedar a medias"
+    ],
+    "correcta": 3,
+    "explicacion": "`@Transactional` funciona con un proxy que envuelve el bean; una llamada `this.guardarConAuditoria()` no pasa por él, así que se ignora la anotación. Cada `save` va en su propia transacción del repositorio. Hay que mover el método a otro bean o anotar el método público que se llama desde fuera.",
+    "tema": "03-backend/12-frameworks.md"
+  },
+  {
+    "id": "cs-01",
+    "lang": "C#",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Sumar al saldo en una lista",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "var saldos = new List<Saldo> { new Saldo { Valor = 100 } };\nvar cuentas = new List<Cuenta> { new Cuenta { Valor = 100 } };\n\nvar s = saldos[0];\ns.Valor += 50;\n\nvar c = cuentas[0];\nc.Valor += 50;\n\nConsole.WriteLine($\"{saldos[0].Valor} {cuentas[0].Valor}\");\n\nstruct Saldo { public decimal Valor; }\nclass Cuenta { public decimal Valor; }",
+    "opciones": [
+      "150 150",
+      "100 100",
+      "100 150",
+      "150 100"
+    ],
+    "correcta": 2,
+    "explicacion": "`Saldo` es un struct (tipo valor): `saldos[0]` devuelve una copia y se modifica la copia. `Cuenta` es una clase (tipo referencia): `c` apunta al mismo objeto que hay en la lista, así que el cambio se ve.",
+    "tema": "02-fundamentos/09-paradigmas-y-tipos.md"
+  },
+  {
+    "id": "cs-02",
+    "lang": "C#",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Pedidos grandes con LINQ",
+    "pregunta": "¿Qué imprime este programa?",
+    "codigo": "var pedidos = new List<decimal> { 50, 120, 80 };\ndecimal umbral = 100;\n\nvar grandes = pedidos.Where(p => p > umbral);\n\numbral = 60;\npedidos.Add(300);\n\nConsole.WriteLine(string.Join(\",\", grandes));",
+    "opciones": [
+      "120",
+      "120,300",
+      "120,80",
+      "120,80,300"
+    ],
+    "correcta": 3,
+    "explicacion": "`Where` no se ejecuta al declararlo: se evalúa al recorrerlo en `string.Join`. Para entonces la lambda lee el `umbral` actual (60) y la lista ya tiene el 300. Si se quiere una foto en ese momento, hay que materializar con `.ToList()`.",
+    "tema": "01-leer-codigo/07-leer-lenguajes-que-no-dominas.md"
+  },
+  {
+    "id": "cs-03",
+    "lang": "C#",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Listado de envíos con EF Core",
+    "pregunta": "Con lazy loading activado, esta página hace cientos de consultas. ¿Qué la arregla mejor?",
+    "codigo": "public async Task<List<EnvioDto>> ListarAsync(DateOnly dia)\n{\n    var envios = await _db.Envios\n        .Where(e => e.Fecha == dia)\n        .ToListAsync();\n\n    return envios.Select(e => new EnvioDto\n    {\n        Id = e.Id,\n        Repartidor = e.Repartidor.Nombre,\n        Destino = e.Direccion.Ciudad\n    }).ToList();\n}",
+    "opciones": [
+      "Proyectar en la consulta (`Select` antes de `ToListAsync`) o usar `Include` para traerlo todo de una vez",
+      "Cambiar `ToListAsync` por `ToList` para evitar el cambio de hilo",
+      "Añadir `AsNoTracking()` y mantener el resto igual",
+      "Convertir el `Select` final en un `foreach` con `Add`"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada acceso a `e.Repartidor` y `e.Direccion` dispara una consulta perezosa por envío (N+1). Proyectando el DTO dentro de la consulta, EF genera un único SQL con JOIN. `AsNoTracking` ahorra memoria pero no elimina la carga perezosa.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "cs-04",
+    "lang": "C#",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Notificar pedido tras guardarlo",
+    "pregunta": "Si el servidor SMTP falla, ¿qué ocurre?",
+    "codigo": "public async Task<IActionResult> Crear(PedidoDto dto)\n{\n    var pedido = await _pedidos.GuardarAsync(dto);\n    try\n    {\n        EnviarConfirmacion(pedido);\n    }\n    catch (SmtpException ex)\n    {\n        _log.LogWarning(ex, \"No se pudo enviar el email\");\n    }\n    return Ok(pedido.Id);\n}\n\nprivate async void EnviarConfirmacion(Pedido pedido)\n{\n    var html = await _plantillas.RenderAsync(\"confirmacion\", pedido);\n    await _smtp.SendAsync(pedido.Email, \"Pedido recibido\", html);\n}",
+    "opciones": [
+      "El `catch` registra el aviso y la petición devuelve 200",
+      "El `catch` no la captura: la excepción de un `async void` se relanza fuera y puede tumbar el proceso",
+      "La petición espera al envío y devuelve 500",
+      "La excepción queda guardada en una `Task` que nadie observa y se ignora sin más"
+    ],
+    "correcta": 1,
+    "explicacion": "Un `async void` no devuelve `Task`, así que el llamador no puede esperarlo ni capturar sus errores: la excepción nunca vuelve al try del llamador y se lanza en el contexto de sincronización/pool de hilos, lo que en ASP.NET Core termina el proceso. Debe ser `async Task` y hacer `await` (o encolarlo en un trabajo en segundo plano).",
+    "tema": "03-backend/07-trabajo-asincrono.md"
+  },
+  {
+    "id": "cs-05",
+    "lang": "C#",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Descargar una factura",
+    "pregunta": "Cualquier usuario autenticado puede descargar esta factura. ¿Qué falla?",
+    "codigo": "[Authorize]\n[HttpGet(\"api/facturas/{id:int}/pdf\")]\npublic async Task<IActionResult> Descargar(int id)\n{\n    var factura = await _db.Facturas.FindAsync(id);\n    if (factura is null)\n        return NotFound();\n\n    var pdf = await _pdfService.GenerarAsync(factura);\n    return File(pdf, \"application/pdf\", $\"factura-{id}.pdf\");\n}",
+    "opciones": [
+      "`[Authorize]` debería ir en la clase y no en el método",
+      "Falta validar que `id` sea positivo",
+      "El nombre del archivo permite path traversal",
+      "No comprueba que la factura sea del usuario: cambiando el id se leen facturas ajenas (IDOR)"
+    ],
+    "correcta": 3,
+    "explicacion": "`[Authorize]` solo verifica que hay sesión, no que el recurso te pertenezca. Hay que filtrar por el dueño (`f.Id == id && f.ClienteId == usuarioActual`) y devolver 404 si no coincide. El id es un entero de la ruta, así que no hay path traversal.",
+    "tema": "03-backend/04-autenticacion-y-autorizacion.md"
+  },
+  {
+    "id": "cs-06",
+    "lang": "C#",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Caducidad del enlace de reseteo",
+    "pregunta": "El token se guarda con `CreadoEn = DateTime.UtcNow`. En el servidor de Madrid, ¿qué pasa con los enlaces?",
+    "codigo": "public bool EsValido(TokenReseteo token)\n{\n    if (token.Usado)\n        return false;\n\n    var caducaEn = token.CreadoEn.AddMinutes(30);\n    return DateTime.Now < caducaEn;\n}",
+    "opciones": [
+      "Funciona bien porque `DateTime` convierte la zona al comparar",
+      "Lanza una excepción al comparar fechas de distinta `Kind`",
+      "Se rechazan todos nada más crearse: la hora local va 1-2 h por delante de la UTC guardada",
+      "Siguen siendo válidos 1-2 horas más de la cuenta"
+    ],
+    "correcta": 2,
+    "explicacion": "`DateTime` compara solo los ticks e ignora `Kind`, así que se compara la hora local con una UTC. En Madrid `Now` va 1-2 h por delante, que es más que los 30 minutos de margen: el token parece caducado desde el primer momento. Hay que usar `DateTime.UtcNow` (o `DateTimeOffset`/`TimeProvider`) en ambos lados.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "cs-07",
+    "lang": "C#",
+    "tipo": "diseño",
+    "nivel": "Junior",
+    "titulo": "Relanzar el error del pago",
+    "pregunta": "Al revisar los logs de un fallo, ¿qué información se ha perdido?",
+    "codigo": "public async Task<Recibo> CobrarAsync(Pedido pedido)\n{\n    try\n    {\n        var cargo = await _pasarela.CrearCargoAsync(pedido.Total, pedido.Tarjeta);\n        return await _recibos.EmitirAsync(pedido, cargo);\n    }\n    catch (Exception ex)\n    {\n        _log.LogError(\"Fallo al cobrar el pedido {Id}\", pedido.Id);\n        throw ex;\n    }\n}",
+    "opciones": [
+      "El mensaje de la excepción, que `throw ex` vacía",
+      "El stack trace original: `throw ex` lo reinicia en este método; además `LogError` no recibe `ex`",
+      "El tipo de la excepción, que pasa a ser `Exception`",
+      "Nada: `throw ex` y `throw` son equivalentes"
+    ],
+    "correcta": 1,
+    "explicacion": "`throw ex;` relanza la excepción reescribiendo su stack trace desde esta línea, así que no sabrás si falló la pasarela o los recibos. Usa `throw;` y pasa `ex` al logger (`LogError(ex, ...)`). El mensaje y el tipo se conservan.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "cs-08",
+    "lang": "C#",
+    "tipo": "diseño",
+    "nivel": "Senior",
+    "titulo": "Servicio singleton con DbContext",
+    "pregunta": "Este código funciona en local con un usuario. ¿Qué problema aparece en producción?",
+    "codigo": "builder.Services.AddDbContext<TiendaDb>(o => o.UseSqlServer(cs));\nbuilder.Services.AddSingleton<CatalogoService>();\n\npublic class CatalogoService\n{\n    private readonly TiendaDb _db;\n\n    public CatalogoService(TiendaDb db) => _db = db;\n\n    public Task<List<Producto>> DestacadosAsync() =>\n        _db.Productos.Where(p => p.Destacado).ToListAsync();\n}",
+    "opciones": [
+      "Un singleton captura un DbContext scoped: lo comparten peticiones concurrentes y no es thread-safe",
+      "`AddDbContext` registra el contexto como transient y abre una conexión por consulta",
+      "`ToListAsync` en un singleton bloquea el hilo hasta que termina",
+      "El singleton se crea en cada petición y la caché de EF nunca se reutiliza"
+    ],
+    "correcta": 0,
+    "explicacion": "Es una dependencia cautiva: el DbContext (scoped) vive tanto como el singleton, lo usan varias peticiones a la vez y lanza errores de concurrencia, además de ir acumulando entidades rastreadas. En Development la validación de scopes lo detecta al arrancar; la solución es registrar el servicio como scoped o usar `IDbContextFactory`.",
+    "tema": "04-arquitectura/02-patrones-de-diseno.md"
+  }
+]

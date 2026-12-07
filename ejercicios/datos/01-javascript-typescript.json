@@ -1,0 +1,362 @@
+[
+  {
+    "id": "js-01",
+    "lang": "JavaScript",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Orden de logs al crear pedido",
+    "pregunta": "¿En qué orden aparecen los mensajes en la consola?",
+    "codigo": "function logAudit(event) {\n  setTimeout(() => console.log(\"audit:\", event), 0);\n}\n\nasync function createOrder(id) {\n  console.log(\"start\", id);\n  logAudit(\"order_created\");\n  await Promise.resolve();\n  console.log(\"saved\", id);\n  return id;\n}\n\ncreateOrder(1).then(() => console.log(\"responded\"));\nconsole.log(\"next request\");",
+    "opciones": [
+      "start 1 → saved 1 → responded → audit: order_created → next request",
+      "start 1 → next request → audit: order_created → saved 1 → responded",
+      "start 1 → next request → saved 1 → responded → audit: order_created",
+      "start 1 → saved 1 → next request → responded → audit: order_created"
+    ],
+    "correcta": 2,
+    "explicacion": "Lo síncrono va primero (start, next request). Después del await se ejecutan las microtareas (saved, responded) y solo al final la macrotarea de setTimeout, aunque tenga 0 ms.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "js-02",
+    "lang": "JavaScript",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Configuración por defecto compartida",
+    "pregunta": "¿Qué imprime el último console.log?",
+    "codigo": "const DEFAULT_CONFIG = {\n  timeout: 5000,\n  headers: { \"Content-Type\": \"application/json\" },\n};\n\nfunction buildConfig(token) {\n  const config = { ...DEFAULT_CONFIG };\n  config.headers.Authorization = `Bearer ${token}`;\n  return config;\n}\n\nconst adminConfig = buildConfig(\"tokenA\");\nconst publicConfig = { ...DEFAULT_CONFIG };\nconsole.log(publicConfig.headers.Authorization);",
+    "opciones": [
+      "Bearer tokenA",
+      "undefined",
+      "Bearer undefined",
+      "Lanza TypeError porque headers no existe"
+    ],
+    "correcta": 0,
+    "explicacion": "El spread hace una copia superficial: config.headers es el mismo objeto que DEFAULT_CONFIG.headers. Al añadir Authorization se modifica el objeto por defecto y cualquier copia posterior arrastra el token de otro usuario.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "js-03",
+    "lang": "JavaScript",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "El pedido más caro",
+    "pregunta": "¿Qué imprime este código?",
+    "codigo": "const orders = [\n  { id: \"A\", total: 100 },\n  { id: \"B\", total: 25 },\n  { id: \"C\", total: 9 },\n  { id: \"D\", total: 1200 },\n];\n\nconst totals = orders.map((o) => o.total).sort();\nconst maxTotal = totals[totals.length - 1];\nconsole.log(maxTotal);",
+    "opciones": [
+      "1200",
+      "100",
+      "25",
+      "9"
+    ],
+    "correcta": 3,
+    "explicacion": "sort() sin comparador convierte los elementos a texto y los ordena alfabéticamente: \"100\", \"1200\", \"25\", \"9\". El último es 9. Con números hay que pasar (a, b) => a - b.",
+    "tema": "02-fundamentos/07-representacion-de-datos.md"
+  },
+  {
+    "id": "js-04",
+    "lang": "JavaScript",
+    "tipo": "salida",
+    "nivel": "Junior",
+    "titulo": "Cantidad cero en el carrito",
+    "pregunta": "El cliente pone la cantidad a 0 para quitar el producto. ¿Qué imprime?",
+    "codigo": "function parseCartItem(input) {\n  return {\n    sku: input.sku,\n    quantity: input.quantity || 1,\n    discount: input.discount ?? 0.1,\n    note: input.note || \"sin nota\",\n  };\n}\n\nconsole.log(parseCartItem({ sku: \"X1\", quantity: 0, discount: 0, note: \"\" }));",
+    "opciones": [
+      "{ sku: 'X1', quantity: 0, discount: 0, note: '' }",
+      "{ sku: 'X1', quantity: 1, discount: 0, note: 'sin nota' }",
+      "{ sku: 'X1', quantity: 1, discount: 0.1, note: 'sin nota' }",
+      "{ sku: 'X1', quantity: 0, discount: 0.1, note: 'sin nota' }"
+    ],
+    "correcta": 1,
+    "explicacion": "|| sustituye cualquier valor falsy (0 y \"\" incluidos), así que la cantidad 0 pasa a 1. ?? solo sustituye null o undefined, por eso discount conserva el 0.",
+    "tema": "01-leer-codigo/05-leer-codigo-generado-por-ia.md"
+  },
+  {
+    "id": "js-05",
+    "lang": "JavaScript",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Seguimiento de envíos en bucle",
+    "pregunta": "Con 5 pedidos va bien; con 300 la página tarda 30 segundos. ¿Cuál es la causa principal?",
+    "codigo": "async function enrichOrders(orders) {\n  const result = [];\n  for (const order of orders) {\n    const res = await fetch(`https://shipping.internal/api/tracking/${order.id}`);\n    const tracking = await res.json();\n    result.push({ ...order, status: tracking.status });\n  }\n  return result;\n}\n\napp.get(\"/orders\", async (req, res) => {\n  const orders = await db.orders.findMany({ where: { userId: req.user.id } });\n  res.json(await enrichOrders(orders));\n});",
+    "opciones": [
+      "Hace una petición HTTP por pedido y en serie: el tiempo crece con cada pedido",
+      "El spread { ...order } copia cada objeto y eso es lo que más tarda",
+      "findMany trae los pedidos de todos los usuarios porque no tiene límite",
+      "res.json serializa de forma síncrona y bloquea el event loop con 300 objetos"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada iteración espera a la anterior: 300 pedidos son 300 viajes de red seguidos (unos 100 ms cada uno). Lo correcto es pedir los estados en lote o lanzar las peticiones en paralelo con un límite de concurrencia.",
+    "tema": "09-calidad-operaciones-seguridad/10-rendimiento.md"
+  },
+  {
+    "id": "js-06",
+    "lang": "JavaScript",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Facturas mensuales enviadas",
+    "pregunta": "El job siempre registra sent: 0 aunque los clientes reciben su factura. ¿Por qué?",
+    "codigo": "async function sendInvoices(customers) {\n  let sent = 0;\n  customers.forEach(async (customer) => {\n    const pdf = await renderInvoice(customer.id);\n    await mailer.send(customer.email, pdf);\n    sent++;\n  });\n  await jobs.markDone(\"monthly-invoices\", { sent });\n  return sent;\n}",
+    "opciones": [
+      "sent++ no es atómico y los incrementos simultáneos se pierden",
+      "mailer.send falla en silencio y el código nunca llega a sent++",
+      "forEach no espera a los callbacks async: markDone se ejecuta antes de que acabe ningún envío",
+      "Cada callback trabaja con su propia copia de sent"
+    ],
+    "correcta": 2,
+    "explicacion": "forEach ignora las promesas que devuelve el callback, así que la función sigue sin esperar. Hay que usar for...of con await o await Promise.all(customers.map(...)); además, así los errores dejan de perderse como rechazos sin manejar.",
+    "tema": "03-backend/07-trabajo-asincrono.md"
+  },
+  {
+    "id": "js-07",
+    "lang": "JavaScript",
+    "tipo": "bug",
+    "nivel": "Mid",
+    "titulo": "Registro que siempre falla",
+    "pregunta": "Tras el despliegue nadie consigue registrarse: todos reciben 409. ¿Qué pasa?",
+    "codigo": "async function emailExists(email) {\n  const result = await db.query(\"SELECT 1 FROM users WHERE email = $1\", [email]);\n  return result.rowCount > 0;\n}\n\nasync function register(req, res) {\n  const { email, password } = req.body;\n  if (emailExists(email)) {\n    return res.status(409).json({ error: \"Email ya registrado\" });\n  }\n  const user = await createUser(email, password);\n  res.status(201).json({ id: user.id });\n}",
+    "opciones": [
+      "La consulta está mal parametrizada y siempre encuentra una fila",
+      "rowCount vale undefined y la comparación siempre da true",
+      "Falta un try/catch y el error de createUser se convierte en 409",
+      "Falta await: emailExists devuelve una Promise, que siempre es truthy"
+    ],
+    "correcta": 3,
+    "explicacion": "Una función async devuelve una Promise, y un objeto siempre es truthy, así que el if entra siempre. Con await emailExists(email) se compara el booleano real. Reglas como no-misused-promises detectan este fallo.",
+    "tema": "03-backend/07-trabajo-asincrono.md"
+  },
+  {
+    "id": "js-08",
+    "lang": "JavaScript",
+    "tipo": "seguridad",
+    "nivel": "Junior",
+    "titulo": "Lista de comentarios",
+    "pregunta": "¿Qué riesgo de seguridad tiene este código de frontend?",
+    "codigo": "async function renderComments(postId) {\n  const res = await fetch(`/api/posts/${postId}/comments`);\n  const comments = await res.json();\n  const list = document.querySelector(\"#comments\");\n  list.innerHTML = comments\n    .map((c) => `<li><strong>${c.author}</strong>: ${c.text}</li>`)\n    .join(\"\");\n}",
+    "opciones": [
+      "CSRF: el fetch no envía token y cualquiera puede leer los comentarios",
+      "XSS: el texto de los usuarios entra en innerHTML sin escapar y puede ejecutar código",
+      "Inyección SQL a través de postId en la URL",
+      "Ninguno: res.json() ya sanea el contenido que recibe"
+    ],
+    "correcta": 1,
+    "explicacion": "Un comentario como <img src=x onerror=...> se ejecuta en el navegador de cada lector y puede robar su sesión. Hay que usar textContent o crear los nodos con el DOM, o sanear con una librería como DOMPurify.",
+    "tema": "07-frontend-y-design-systems/12-rendimiento-y-seguridad.md"
+  },
+  {
+    "id": "js-09",
+    "lang": "JavaScript",
+    "tipo": "concurrencia",
+    "nivel": "Senior",
+    "titulo": "Cupón canjeado de más",
+    "pregunta": "Un cupón de 100 usos se canjeó más de 400 veces en un evento con mucho tráfico. ¿Por qué?",
+    "codigo": "app.post(\"/coupons/:code/redeem\", async (req, res) => {\n  const coupon = await db.coupons.findOne({ code: req.params.code });\n  if (!coupon || coupon.usesLeft <= 0) {\n    return res.status(410).json({ error: \"Cupón agotado\" });\n  }\n  await payments.applyDiscount(req.user.id, coupon.amount);\n  await db.coupons.update(\n    { code: coupon.code },\n    { usesLeft: coupon.usesLeft - 1 }\n  );\n  res.json({ ok: true });\n});",
+    "opciones": [
+      "Lee y escribe en pasos separados con awaits en medio: muchas peticiones ven el mismo usesLeft",
+      "Solo puede pasar con varios servidores; con un proceso de Node es imposible",
+      "La condición debería ser usesLeft < 0: el off-by-one deja canjear de más",
+      "applyDiscount lanza excepciones que se tragan y el contador no baja"
+    ],
+    "correcta": 0,
+    "explicacion": "Node es monohilo, pero en cada await atiende otras peticiones: todas leen usesLeft = 100, aplican el descuento y escriben 99. Hay que hacer una actualización atómica (UPDATE ... SET uses_left = uses_left - 1 WHERE code = ? AND uses_left > 0) y aplicar el descuento solo si afectó a una fila.",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "js-10",
+    "lang": "JavaScript",
+    "tipo": "diseño",
+    "nivel": "Senior",
+    "titulo": "Caché de tipos de cambio",
+    "pregunta": "La primera petición del día para USD llegó durante una caída de 30 segundos del proveedor. ¿Qué pasa después con USD?",
+    "codigo": "const cache = new Map();\n\nfunction getExchangeRate(currency) {\n  if (!cache.has(currency)) {\n    cache.set(\n      currency,\n      fetch(`https://rates.example.com/${currency}`).then((res) => {\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        return res.json();\n      })\n    );\n  }\n  return cache.get(currency);\n}",
+    "opciones": [
+      "Se recupera sola: la siguiente llamada vuelve a pedir el tipo al proveedor",
+      "Solo fallan las llamadas simultáneas a la caída; las siguientes van bien",
+      "Devuelve el último tipo bueno conocido que guardaba el Map",
+      "Sigue fallando hasta reiniciar el proceso: la promesa rechazada queda en caché"
+    ],
+    "correcta": 3,
+    "explicacion": "Se guarda la promesa, no el valor, y nunca se borra: si se rechaza, todas las llamadas reciben el mismo rechazo. Hay que borrar la entrada en el catch y ponerle un TTL (los tipos de cambio caducan igualmente).",
+    "tema": "03-backend/09-cache.md"
+  },
+  {
+    "id": "js-11",
+    "lang": "JavaScript",
+    "tipo": "diseño",
+    "nivel": "Mid",
+    "titulo": "Reintentos en el cobro",
+    "pregunta": "¿Qué problema de diseño tiene usar withRetry de esta forma?",
+    "codigo": "async function withRetry(fn, attempts = 5) {\n  for (let i = 1; i <= attempts; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      if (i === attempts) throw err;\n      await sleep(200 * i);\n    }\n  }\n}\n\nawait withRetry(() =>\n  http.post(\"/payments/charge\", { orderId, amount })\n);",
+    "opciones": [
+      "Hace un intento menos de los configurados porque el bucle empieza en 1",
+      "El backoff es lineal en lugar de exponencial y por eso nunca se recupera",
+      "Reintenta cualquier error en un POST no idempotente: un timeout tras cobrar acaba en doble cobro",
+      "Si fallan todos los intentos devuelve undefined en vez de lanzar el error"
+    ],
+    "correcta": 2,
+    "explicacion": "Si el cobro se hizo pero la respuesta se perdió, cada reintento vuelve a cobrar; además reintenta errores que nunca van a cambiar, como un 400. Solo hay que reintentar errores transitorios y mandar una clave de idempotencia. El bucle sí hace 5 intentos y lanza el último error.",
+    "tema": "03-backend/11-robustez.md"
+  },
+  {
+    "id": "ts-01",
+    "lang": "TypeScript",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Opciones de reintento por defecto",
+    "pregunta": "Con la configuración por defecto de TypeScript, si la variable de entorno RETRIES no está definida, ¿qué imprime?",
+    "codigo": "type RetryOptions = { retries: number; delayMs: number };\n\nconst DEFAULTS: RetryOptions = { retries: 3, delayMs: 200 };\n\nfunction withDefaults(opts: Partial<RetryOptions>): RetryOptions {\n  return { ...DEFAULTS, ...opts };\n}\n\nconst fromEnv: Partial<RetryOptions> = {\n  retries: process.env.RETRIES ? Number(process.env.RETRIES) : undefined,\n};\n\nconst opts = withDefaults(fromEnv);\nconsole.log(opts.retries, opts.delayMs);",
+    "opciones": [
+      "3 200",
+      "undefined 200",
+      "NaN 200",
+      "No compila: retries no puede ser undefined"
+    ],
+    "correcta": 1,
+    "explicacion": "Partial permite poner la propiedad a undefined de forma explícita, y el spread copia esa clave aunque valga undefined, pisando el 3 por defecto. Compila sin errores salvo que actives exactOptionalPropertyTypes.",
+    "tema": "01-leer-codigo/06-leer-tipos-typescript.md"
+  },
+  {
+    "id": "ts-02",
+    "lang": "TypeScript",
+    "tipo": "tipos",
+    "nivel": "Junior",
+    "titulo": "Ciudad del usuario",
+    "pregunta": "La API devuelve usuarios sin address cuando no han completado el perfil. ¿Qué pasa?",
+    "codigo": "interface User {\n  id: string;\n  name: string;\n  address: { city: string; zip: string };\n}\n\nasync function getUserCity(id: string): Promise<string> {\n  const res = await fetch(`/api/users/${id}`);\n  const user = (await res.json()) as User;\n  return user.address.city.toUpperCase();\n}",
+    "opciones": [
+      "Compila sin errores y en runtime lanza TypeError al leer city de undefined",
+      "No compila porque address puede faltar en la respuesta",
+      "as User valida la respuesta y lanza un error claro si falta un campo",
+      "Devuelve la cadena \"UNDEFINED\" sin lanzar nada"
+    ],
+    "correcta": 0,
+    "explicacion": "as solo le dice al compilador que confíe; no comprueba nada en runtime. Los datos que vienen de fuera hay que validarlos (por ejemplo con zod) o tipar address como opcional.",
+    "tema": "01-leer-codigo/06-leer-tipos-typescript.md"
+  },
+  {
+    "id": "ts-03",
+    "lang": "TypeScript",
+    "tipo": "tipos",
+    "nivel": "Junior",
+    "titulo": "Total del carrito con envío",
+    "pregunta": "El backend empieza a mandar total como texto (\"20.00\"). ¿Qué vale withShipping?",
+    "codigo": "interface CartSummary {\n  total: number;\n  items: number;\n}\n\nasync function loadSummary(): Promise<CartSummary> {\n  const data: any = await fetch(\"/api/cart\").then((r) => r.json());\n  return { total: data.total, items: data.items };\n}\n\nconst summary = await loadSummary();\nconst withShipping = summary.total + 4.99;",
+    "opciones": [
+      "24.99, porque TypeScript convierte el texto a number",
+      "Nada: da error de compilación en loadSummary",
+      "\"20.004.99\", porque any desactiva la comprobación y + concatena",
+      "NaN, porque sumar texto y número da NaN"
+    ],
+    "correcta": 2,
+    "explicacion": "Un valor any se puede asignar a cualquier tipo sin quejas, así que total es una cadena aunque el tipo diga number, y + concatena. Usa unknown y valida, o convierte con Number() en el borde.",
+    "tema": "01-leer-codigo/06-leer-tipos-typescript.md"
+  },
+  {
+    "id": "ts-04",
+    "lang": "TypeScript",
+    "tipo": "tipos",
+    "nivel": "Senior",
+    "titulo": "Permiso para borrar proyectos",
+    "pregunta": "Los clientes nuevos se guardan con role: \"customer\". ¿Qué pasa al llamar a canDeleteProject con uno?",
+    "codigo": "type Customer = { id: string; role?: \"customer\" | \"admin\"; email: string };\ntype Admin = Customer & { role: \"admin\"; permissions: string[] };\n\nfunction isAdmin(u: Customer): u is Admin {\n  return \"role\" in u;\n}\n\nfunction canDeleteProject(u: Customer): boolean {\n  if (isAdmin(u)) {\n    return u.permissions.includes(\"projects:delete\");\n  }\n  return false;\n}",
+    "opciones": [
+      "No compila porque el guard no comprueba el valor de role",
+      "Devuelve false porque role no es \"admin\"",
+      "Devuelve true por la intersección de tipos",
+      "Lanza TypeError: el guard dice que es Admin, pero permissions es undefined"
+    ],
+    "correcta": 3,
+    "explicacion": "TypeScript se cree el predicado u is Admin sin comprobarlo. \"role\" in u es true para cualquier cliente con role, así que entra en el if y permissions no existe. El guard debería ser u.role === \"admin\".",
+    "tema": "02-fundamentos/09-paradigmas-y-tipos.md"
+  },
+  {
+    "id": "ts-05",
+    "lang": "TypeScript",
+    "tipo": "salida",
+    "nivel": "Mid",
+    "titulo": "Precios cargados en paralelo",
+    "pregunta": "¿Qué imprime este código?",
+    "codigo": "const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));\n\nasync function fetchPrice(id: number): Promise<number> {\n  await sleep(id === 1 ? 30 : 10);\n  return id * 100;\n}\n\nasync function loadPrices(ids: number[]): Promise<number[]> {\n  const prices: number[] = [];\n  await Promise.all(\n    ids.map(async (id) => {\n      prices.push(await fetchPrice(id));\n    })\n  );\n  return prices;\n}\n\nloadPrices([1, 2, 3]).then((p) => console.log(p));",
+    "opciones": [
+      "[ 100, 200, 300 ]",
+      "[ 200, 300, 100 ]",
+      "[ 300, 200, 100 ]",
+      "[]"
+    ],
+    "correcta": 1,
+    "explicacion": "Promise.all mantiene el orden en el array que devuelve, pero aquí se ignora y se hace push al terminar cada petición: la del id 1 tarda más y queda la última. Lo correcto es usar el resultado: const prices = await Promise.all(ids.map(fetchPrice)).",
+    "tema": "02-fundamentos/05-concurrencia.md"
+  },
+  {
+    "id": "ts-06",
+    "lang": "TypeScript",
+    "tipo": "rendimiento",
+    "nivel": "Mid",
+    "titulo": "Pedidos con su cliente",
+    "pregunta": "Al subir limit a 500, el endpoint tarda varios segundos y la base de datos se queja de exceso de consultas. ¿Por qué?",
+    "codigo": "async function getOrdersWithCustomer(limit = 50) {\n  const orders = await prisma.order.findMany({\n    orderBy: { createdAt: \"desc\" },\n    take: limit,\n  });\n  return Promise.all(\n    orders.map(async (o) => ({\n      ...o,\n      customer: await prisma.customer.findFirst({\n        where: { id: o.customerId, deletedAt: null },\n      }),\n    }))\n  );\n}",
+    "opciones": [
+      "Ordenar por createdAt obliga a recorrer la tabla entera en cada llamada",
+      "Promise.all ejecuta las consultas una detrás de otra",
+      "take sin skip vuelve a leer siempre las mismas filas",
+      "Es un N+1: una consulta para los pedidos y otra más por cada pedido para su cliente"
+    ],
+    "correcta": 3,
+    "explicacion": "Con 500 pedidos son 501 consultas, todas peleando por el pool de conexiones. Se arregla con include: { customer: true } o con una sola consulta where: { id: { in: ids } } y un Map.",
+    "tema": "03-backend/08-bases-de-datos.md"
+  },
+  {
+    "id": "ts-07",
+    "lang": "TypeScript",
+    "tipo": "bug",
+    "nivel": "Junior",
+    "titulo": "Podio y tabla de jugadores",
+    "pregunta": "La tabla debía mostrar a los jugadores por orden de inscripción, pero sale ordenada por puntos. ¿Por qué?",
+    "codigo": "interface Player {\n  name: string;\n  score: number;\n}\n\nfunction topThree(players: Player[]): Player[] {\n  return players.sort((a, b) => b.score - a.score).slice(0, 3);\n}\n\nfunction renderLeaderboard(players: Player[]) {\n  const podium = topThree(players);\n  renderPodium(podium);\n  renderTable(players);\n}",
+    "opciones": [
+      "sort ordena el array en su sitio: topThree modifica el players que recibe",
+      "slice(0, 3) recorta el array original y lo reordena",
+      "renderPodium reordena los datos porque recibe una referencia",
+      "El comparador b.score - a.score está al revés"
+    ],
+    "correcta": 0,
+    "explicacion": "Array.prototype.sort muta el array y además lo devuelve, así que el llamador ve su lista reordenada. slice sí devuelve una copia. Usa players.toSorted(...) o [...players].sort(...).",
+    "tema": "01-leer-codigo/09-code-smells-y-refactoring.md"
+  },
+  {
+    "id": "ts-08",
+    "lang": "TypeScript",
+    "tipo": "seguridad",
+    "nivel": "Mid",
+    "titulo": "Descargar una factura",
+    "pregunta": "¿Qué fallo de seguridad tiene este endpoint?",
+    "codigo": "router.get(\"/invoices/:id\", requireAuth, async (req, res) => {\n  const invoice = await db.invoice.findUnique({\n    where: { id: Number(req.params.id) },\n  });\n\n  if (!invoice) {\n    return res.status(404).json({ error: \"Not found\" });\n  }\n\n  res.json(invoice);\n});",
+    "opciones": [
+      "Inyección SQL: req.params.id llega a la consulta sin escapar",
+      "IDOR: cualquier usuario autenticado lee facturas ajenas cambiando el id",
+      "Responder 404 en vez de 403 revela qué facturas existen",
+      "Number() puede devolver NaN y saltarse requireAuth"
+    ],
+    "correcta": 1,
+    "explicacion": "requireAuth comprueba quién eres, pero nadie comprueba que la factura sea tuya, y los ids secuenciales se pueden recorrer. Filtra por dueño (where: { id, userId: req.user.id }); el ORM ya parametriza la consulta, y el 404 es justo lo recomendable.",
+    "tema": "03-backend/04-autenticacion-y-autorizacion.md"
+  },
+  {
+    "id": "ts-09",
+    "lang": "TypeScript",
+    "tipo": "diseño",
+    "nivel": "Senior",
+    "titulo": "Etiquetas de estado de pago",
+    "pregunta": "Otro equipo añade \"refunded\" a PaymentStatus. ¿Qué pasa con statusLabel?",
+    "codigo": "type PaymentStatus = \"pending\" | \"paid\" | \"failed\";\n\nfunction statusLabel(status: PaymentStatus): string {\n  switch (status) {\n    case \"pending\":\n      return \"Pendiente\";\n    case \"paid\":\n      return \"Pagado\";\n    default:\n      return \"Fallido\";\n  }\n}",
+    "opciones": [
+      "TypeScript da error en statusLabel porque falta un case",
+      "Lanza una excepción en runtime al recibir un valor desconocido",
+      "Compila sin avisos y los pagos reembolsados se muestran como \"Fallido\"",
+      "Devuelve undefined para \"refunded\""
+    ],
+    "correcta": 2,
+    "explicacion": "El default se traga cualquier estado nuevo, así que el compilador no tiene nada que avisar. Pon case \"failed\" explícito y en el default asigna a never (const x: never = status) para que añadir un estado rompa la compilación.",
+    "tema": "02-fundamentos/09-paradigmas-y-tipos.md"
+  }
+]

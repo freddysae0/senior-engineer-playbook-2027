@@ -50,6 +50,12 @@ Cada tema lleva una etiqueta de nivel: `Junior` (lo mínimo para entrar), `Mid` 
 - Los formatos de entrevista de empresas concretas vienen, salvo que se diga lo contrario, de relatos de candidatos y webs de preparación, no de anuncios oficiales. El texto lo indica en cada caso.
 - Las cifras de estudios (productividad con IA, código vulnerable, mercado laboral) llevan su fuente y sus límites. Muchas cambian cada pocos meses.
 
+## Ejercicios de lectura de código
+
+100 preguntas de opción múltiple en JavaScript, TypeScript, Python, Java, C#, Go, Rust, SQL, Bash y PHP. Ninguna es de memorizar sintaxis: todas son de leer código y darte cuenta de qué hace, qué imprime o qué está mal (N+1, bugs, seguridad, concurrencia, tipos). Cada una trae su explicación y el enlace al tema que la cubre. Se hacen en la [web](https://freddysae0.github.io/senior-engineer-playbook-2027/ejercicios/), que guarda tu progreso en el navegador.
+
+Las preguntas viven en `ejercicios/datos/*.json`; `python tools/ejercicios/validar.py` comprueba el formato antes de publicar.
+
 ## La web
 
 Todo el playbook se puede leer también como web, con aspecto de cuaderno de apuntes. Se genera a partir de estos mismos archivos markdown, así que cualquier cambio aquí se publica solo.

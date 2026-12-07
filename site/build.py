@@ -291,6 +291,7 @@ def header(root, current):
           {item(root + "index.html", "Inicio", "home")}
           {item(root + "index.html#capitulos", "Capítulos", "chapters")}
           {item(root + "00-mentalidad/01-ruta-de-estudio.html", "Rutas", "routes")}
+          {item(root + "ejercicios/index.html", "Ejercicios", "exercises")}
           {item(root + "DICCIONARIO/index.html", "Diccionario", "dict")}
           {item(REPO_URL, "GitHub", "gh")}
         </ul>
@@ -305,6 +306,7 @@ def footer(root):
       <p>Playbook: Software Engineer Senior en 2027. Actualizado a diciembre de 2026.</p>
       <ul>
         <li><a href="{root}index.html">Inicio</a></li>
+        <li><a href="{root}ejercicios/index.html">Ejercicios</a></li>
         <li><a href="{root}DICCIONARIO/index.html">Diccionario</a></li>
         <li><a href="{REPO_URL}">GitHub</a></li>
         <li><a href="{root}CONTRIBUTING.html">Contribuir</a></li>
@@ -444,6 +446,7 @@ def landing():
     s = s.replace('href="styles.css"', 'href="assets/cuaderno.css">\n  <link rel="stylesheet" href="assets/site.css"')
     s = s.replace('href="leccion.html"', f'href="{first}"')
     s = s.replace(f'<li><a href="{REPO_URL}">GitHub</a></li>',
+                  f'<li><a href="ejercicios/index.html">Ejercicios</a></li>\n          '
                   f'<li><a href="DICCIONARIO/index.html">Diccionario</a></li>\n          <li><a href="{REPO_URL}">GitHub</a></li>', 1)
     s = re.sub(re.escape(REPO_URL) + r"/tree/main/([\w-]+)", r"\1/index.html", s)
     s = re.sub(re.escape(REPO_URL) + r"/blob/main/([\w/-]+)\.md", r"\1.html", s)
@@ -459,7 +462,213 @@ def landing():
     return s
 
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#fffdf5"/><path d="M14 0v64" stroke="#c43a3a" stroke-opacity=".6" stroke-width="3"/><path d="M22 40c8-3 16-4 30-5" stroke="#ffe84a" stroke-width="10" stroke-linecap="round"/><text x="22" y="44" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1a47a3">27</text></svg>"""
+# ---------------------------------------------------------------------------
+# Ejercicios de lectura de código (quiz con progreso en el navegador)
+# ---------------------------------------------------------------------------
+
+import json
+
+TIPOS = {
+    "salida": "¿Qué imprime?", "rendimiento": "Rendimiento", "bug": "Bug",
+    "seguridad": "Seguridad", "concurrencia": "Concurrencia", "diseño": "Diseño", "tipos": "Tipos",
+}
+LANG_ORDER = ["JavaScript", "TypeScript", "Python", "Java", "C#", "Go", "Rust", "SQL", "Bash", "PHP"]
+
+
+def load_exercises():
+    items = []
+    for f in sorted((ROOT / "ejercicios" / "datos").glob("*.json")):
+        items.extend(json.loads(f.read_text(encoding="utf-8")))
+    ids = [e["id"] for e in items]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        raise SystemExit(f"Ejercicios con id repetido: {sorted(dup)}")
+    for e in items:
+        assert len(e["opciones"]) == 4 and 0 <= e["correcta"] <= 3, e["id"]
+        assert e["tipo"] in TIPOS and e["nivel"] in ("Junior", "Mid", "Senior"), e["id"]
+    items.sort(key=lambda e: (LANG_ORDER.index(e["lang"]) if e["lang"] in LANG_ORDER else 99,
+                              int(re.sub(r"\D", "", e["id"]) or 0)))
+    return items
+
+
+def inline_md(text):
+    """Escapa el texto y convierte `código` en <code>."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
+
+
+def exercise_card(e, n):
+    esc = html.escape
+    opts = []
+    for i, o in enumerate(e["opciones"]):
+        opts.append(f'<li><label><input type="radio" name="q-{esc(e["id"])}" value="{i}"> '
+                    f'<span class="quiz__opt">{inline_md(o)}</span></label></li>')
+    tema = ""
+    if e.get("tema") and e["tema"] in by_rel:
+        href = link("ejercicios/index.html", by_rel[e["tema"]]["out"])
+        tema = f' <a class="quiz__tema" href="{href}">Repasar el tema</a>'
+    lvl = e["nivel"]
+    return f"""<form class="quiz" id="{esc(e['id'])}" data-id="{esc(e['id'])}" data-correct="{e['correcta']}"
+      data-lang="{esc(e['lang'])}" data-tipo="{esc(e['tipo'])}" data-nivel="{lvl}">
+  <fieldset>
+    <legend>
+      <span class="quiz__num">{n}</span>
+      <span class="quiz__title">{esc(e['titulo'])}</span>
+      <span class="quiz__tags"><span class="quiz__lang">{esc(e['lang'])}</span> · {TIPOS[e['tipo']]}
+        <span class="level level--{lvl.lower()}">{lvl}</span></span>
+    </legend>
+    <p class="quiz__q">{inline_md(e["pregunta"])}</p>
+    <figure class="chalkboard"><figcaption class="chalkboard__label">{esc(e['lang'])}</figcaption>
+      <pre tabindex="0"><code>{esc(e['codigo'])}</code></pre></figure>
+    <ol class="quiz__opts" type="A">{''.join(opts)}</ol>
+    <div class="quiz__actions">
+      <button type="submit" class="quiz__check">Comprobar</button>
+      <button type="button" class="quiz__retry" hidden>Volver a intentarlo</button>
+      <a class="quiz__anchor" href="#{esc(e['id'])}" aria-label="Enlace a esta pregunta">#{esc(e['id'])}</a>
+    </div>
+    <div class="quiz__result" aria-live="polite"></div>
+    <details class="quiz__explain">
+      <summary>Ver la respuesta</summary>
+      <p><strong>Respuesta {'ABCD'[e['correcta']]}.</strong> {inline_md(e["explicacion"])}{tema}</p>
+    </details>
+  </fieldset>
+</form>"""
+
+
+QUIZ_JS = r"""<script>
+(function () {
+  var KEY = 'playbook-ejercicios-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  var forms = Array.prototype.slice.call(document.querySelectorAll('form.quiz'));
+  var LETTERS = 'ABCD';
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function paint(form) {
+    var id = form.dataset.id, s = state[id], correct = +form.dataset.correct;
+    var labels = form.querySelectorAll('.quiz__opts label');
+    var result = form.querySelector('.quiz__result');
+    var explain = form.querySelector('.quiz__explain');
+    form.classList.remove('is-ok', 'is-ko');
+    labels.forEach(function (l) { l.classList.remove('opt--ok', 'opt--ko'); });
+    form.querySelectorAll('input').forEach(function (i) { i.disabled = !!s; i.checked = s ? +i.value === s.choice : false; });
+    form.querySelector('.quiz__check').hidden = !!s;
+    form.querySelector('.quiz__retry').hidden = !s;
+    if (!s) { result.textContent = ''; explain.open = false; explain.hidden = true; return; }
+    labels[correct].classList.add('opt--ok');
+    if (!s.ok) labels[s.choice].classList.add('opt--ko');
+    form.classList.add(s.ok ? 'is-ok' : 'is-ko');
+    result.textContent = s.ok ? '¡Bien! Es la ' + LETTERS[correct] + '.'
+                              : 'No. Elegiste la ' + LETTERS[s.choice] + ', la correcta es la ' + LETTERS[correct] + '.';
+    explain.hidden = false; explain.open = true;
+  }
+
+  function progress() {
+    var visible = forms.filter(function (f) { return !f.hidden; });
+    var done = forms.filter(function (f) { return state[f.dataset.id]; });
+    var ok = done.filter(function (f) { return state[f.dataset.id].ok; });
+    document.getElementById('p-done').textContent = done.length;
+    document.getElementById('p-ok').textContent = ok.length;
+    document.getElementById('p-total').textContent = forms.length;
+    document.getElementById('p-visible').textContent = visible.length;
+    var bar = document.getElementById('p-bar');
+    bar.value = done.length; bar.max = forms.length;
+  }
+
+  function filter() {
+    var v = function (n) { return document.getElementById(n).value; };
+    var lang = v('f-lang'), tipo = v('f-tipo'), nivel = v('f-nivel'), estado = v('f-estado');
+    forms.forEach(function (f) {
+      var s = state[f.dataset.id];
+      var st = !s ? 'pendientes' : (s.ok ? 'acertadas' : 'falladas');
+      f.hidden = (lang && f.dataset.lang !== lang) || (tipo && f.dataset.tipo !== tipo) ||
+                 (nivel && f.dataset.nivel !== nivel) || (estado && st !== estado);
+    });
+    progress();
+  }
+
+  forms.forEach(function (form) {
+    form.querySelector('.quiz__explain').hidden = true;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var picked = form.querySelector('input:checked');
+      if (!picked) { form.querySelector('.quiz__result').textContent = 'Elige una opción primero.'; return; }
+      state[form.dataset.id] = { choice: +picked.value, ok: +picked.value === +form.dataset.correct };
+      save(); paint(form); progress();
+    });
+    form.querySelector('.quiz__retry').addEventListener('click', function () {
+      delete state[form.dataset.id]; save(); paint(form); progress();
+      form.querySelector('input').focus();
+    });
+    paint(form);
+  });
+
+  ['f-lang', 'f-tipo', 'f-nivel', 'f-estado'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', filter);
+  });
+  document.getElementById('p-reset').addEventListener('click', function () {
+    if (!confirm('¿Borrar todo tu progreso de los ejercicios? No se puede deshacer.')) return;
+    state = {}; save(); forms.forEach(paint); filter();
+  });
+  document.documentElement.classList.add('quiz-js');
+  filter();
+})();
+</script>"""
+
+
+def exercises_page(items):
+    out = "ejercicios/index.html"
+    root = up(out)
+    langs = [l for l in LANG_ORDER if any(e["lang"] == l for e in items)]
+    count = lambda key, val: sum(1 for e in items if e[key] == val)
+    opt = lambda val, label, n: f'<option value="{html.escape(val)}">{html.escape(label)} ({n})</option>'
+    lang_opts = "".join(opt(l, l, count("lang", l)) for l in langs)
+    tipo_opts = "".join(opt(t, lbl, count("tipo", t)) for t, lbl in TIPOS.items() if count("tipo", t))
+    nivel_opts = "".join(opt(n, n, count("nivel", n)) for n in ("Junior", "Mid", "Senior"))
+    cards = "\n".join(exercise_card(e, i + 1) for i, e in enumerate(items))
+    lang_list = ", ".join(langs[:-1]) + " y " + langs[-1]
+
+    sidebar_html = f"""    <aside class="chapter-nav quiz-panel" aria-label="Tu progreso y filtros">
+      <p class="chapter-nav__title">Tu progreso</p>
+      <p class="quiz-panel__score"><span id="p-done">0</span> de <span id="p-total">{len(items)}</span> hechas
+        · <span id="p-ok">0</span> bien</p>
+      <progress id="p-bar" value="0" max="{len(items)}" aria-label="Preguntas respondidas"></progress>
+      <p class="quiz-panel__note">Se guarda en este navegador.</p>
+      <p class="chapter-nav__sub">Filtrar</p>
+      <label class="quiz-filter">Lenguaje<select id="f-lang"><option value="">Todos</option>{lang_opts}</select></label>
+      <label class="quiz-filter">Tipo<select id="f-tipo"><option value="">Todos</option>{tipo_opts}</select></label>
+      <label class="quiz-filter">Nivel<select id="f-nivel"><option value="">Todos</option>{nivel_opts}</select></label>
+      <label class="quiz-filter">Estado<select id="f-estado"><option value="">Todas</option>
+        <option value="pendientes">Pendientes</option><option value="falladas">Falladas</option>
+        <option value="acertadas">Acertadas</option></select></label>
+      <p class="quiz-panel__note">Mostrando <span id="p-visible">{len(items)}</span>.</p>
+      <button type="button" id="p-reset" class="quiz-panel__reset">Borrar mi progreso</button>
+    </aside>"""
+
+    desc = f"{len(items)} ejercicios de lectura de código en {lang_list}: qué imprime, N+1, bugs, seguridad y concurrencia."
+    return f"""{head("Ejercicios de lectura de código · Playbook senior 2027", desc, root)}
+{header(root, "exercises")}
+  <div class="lesson-layout page--quiz">
+{sidebar_html}
+    <main id="main">
+      <article class="lesson">
+        <nav class="breadcrumbs" aria-label="Estás en"><ol><li><a href="{root}index.html">Playbook</a></li><li aria-current="page">Ejercicios</li></ol></nav>
+        <h1><span class="chapter-no">Practica</span>Ejercicios de lectura de código</h1>
+        <p class="intro">{len(items)} preguntas en {lang_list}. Ninguna es de memorizar sintaxis: todas son de <span class="hl">leer código y darte cuenta</span> de qué hace, qué imprime o qué está mal, que es justo lo que tienes que hacer con el código que te entrega un agente.</p>
+        <p>Elige una opción y pulsa <strong>Comprobar</strong>. Verás la explicación y un enlace al tema del playbook que la cubre. Tu progreso se guarda en este navegador: puedes cerrar la página y seguir otro día.</p>
+        <noscript><p class="pencil-note">Sin JavaScript no se pueden comprobar las respuestas, pero puedes abrir "Ver la respuesta" en cada pregunta.</p></noscript>
+        {cards}
+      </article>
+    </main>
+  </div>
+{footer(root)}
+{QUIZ_JS}
+</body>
+</html>
+"""
+
+
+FAVICON ="""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#fffdf5"/><path d="M14 0v64" stroke="#c43a3a" stroke-opacity=".6" stroke-width="3"/><path d="M22 40c8-3 16-4 30-5" stroke="#ffe84a" stroke-width="10" stroke-linecap="round"/><text x="22" y="44" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1a47a3">27</text></svg>"""
 
 
 def main():
@@ -476,8 +685,16 @@ def main():
         dest = OUT / p["out"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content_page(p), encoding="utf-8")
+    extra = 0
+    if (ROOT / "ejercicios" / "datos").exists():
+        items = load_exercises()
+        if items:
+            (OUT / "ejercicios").mkdir(exist_ok=True)
+            (OUT / "ejercicios" / "index.html").write_text(exercises_page(items), encoding="utf-8")
+            extra = 1
+            print(f"{len(items)} ejercicios")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"{len(all_pages) + 1} páginas en {OUT}")
+    print(f"{len(all_pages) + 1 + extra} páginas en {OUT}")
 
 
 if __name__ == "__main__":
